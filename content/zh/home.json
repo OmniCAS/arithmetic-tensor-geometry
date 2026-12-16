@@ -5,8 +5,12 @@
   "about": "按问题串读 OpenAI 三组 12 篇预印本、此前的 7 篇几何与复杂度论文、后续的 4 篇高次幂论文和独立研究。",
   "actions": [
     {
-      "label": "从例子读起 →",
+      "label": "学习路线 →",
       "primary": true,
+      "href": "#/learn"
+    },
+    {
+      "label": "共享比特入门",
       "href": "#/read/first-steps"
     },
     {

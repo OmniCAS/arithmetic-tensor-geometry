@@ -5,8 +5,12 @@
   "about": "Explore the 12 papers of 12 December alongside seven earlier geometry and complexity papers, four later papers on powers and independent research.",
   "actions": [
     {
-      "label": "Start with an example →",
+      "label": "Study paths →",
       "primary": true,
+      "href": "#/learn"
+    },
+    {
+      "label": "Shared bits",
       "href": "#/read/first-steps"
     },
     {

@@ -73,6 +73,7 @@ export function papersHTML(data, id, params) {
     title = t.title;
     const source = 'https://raw.githubusercontent.com/openai/math/'+commit+'/preprints/'+paper.slug+'/paper.pdf';
     const peers = subset(family);
+    const routes = Object.entries(data.learn).filter(([,g]) => g.papers.includes(id));
     const read = data.articles.find(a => a.id === paper.chapter);
     const section = read.toc.filter(t => t.level === 2)[paper.section - 1];
     const related = paper.related.map(k => items.find(p => p.id === k));
@@ -85,6 +86,7 @@ export function papersHTML(data, id, params) {
         <h2>${e(t.question)}</h2><p>${inlineHTML(t.result)}</p>
         <h3>${tr('这一步为什么重要','Why this step matters')}</h3><p>${inlineHTML(t.bridge)}</p>
         <p><a href="${e(routeURL('/read/'+read.id,{section:section.id}))}">${tr('读解说','Read the discussion')} · ${inlineHTML(section.title)} →</a></p>
+        <div class="study-links"><strong>${tr('补读背景','Background')}</strong>${routes.map(([key,g]) => `<a href="#/learn?goal=${e(key)}">${e(g.label)} →</a>`).join('')}</div>
         <section class="paper-source">
           <strong>${e(paper.locator)}</strong>
           <p>${out(source+'#page='+paper.page, 'PDF · p. '+paper.page)}　${out(base+'/preprints/'+paper.slug+'/build/main.tex','TeX')}　${out(base+'/preprints/'+paper.slug+'/README.md',tr('原文说明','Notes'))}</p>

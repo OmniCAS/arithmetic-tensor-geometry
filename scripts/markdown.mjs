@@ -91,6 +91,18 @@ export function renderMarkdown(source) {
       continue;
     }
 
+    // A question is visible on first reading. Only its worked solution folds away.
+    const check = line.match(/^> (自测：|Check: )(.+)$/);
+    if (check) {
+      let j = i + 1;
+      while (j < lines.length && !lines[j].trim()) j++;
+      const sol = lines[j]?.match(/^> (解答：|Solution: )(.+)$/);
+      const zh = check[1].startsWith('自');
+      if (!sol || zh !== sol[1].startsWith('解')) throw Error('Missing solution for ' + line);
+      out.push(`<section class="self-check"><strong>${zh ? '自测' : 'Check'}</strong><p>${inlineHTML(check[2])}</p><details><summary>${zh ? '查看推导' : 'Show solution'}</summary><p>${inlineHTML(sol[2])}</p></details></section>`);
+      i = j + 1;
+      continue;
+    }
     if (line.startsWith('> ')) {
       const buf = [];
       while (i < lines.length && lines[i].startsWith('> ')) { buf.push(lines[i].slice(2)); i++; }

@@ -70,7 +70,7 @@
     "intuition": "整矩阵模素数 $p$ 约化会掉秩。把所有素数上按尺度 $\\lambda$ 加权的损失加起来，总和不超过无穷远处的 $\\lambda \\ln ‖T‖_F$：这是高阶张量同时阿代尔比较定理在 2 阶矩阵上的显式原型。",
     "input": "整矩阵的非零 Smith 因子 $(d_1, \\dots, d_q)$、尺度 $\\lambda > 0$ 与 Frobenius 范数 $‖T‖_F$",
     "output": "各素数 $p$ 的局部损失 $\\ln(q / \\sum_j |d_j|_p^{\\lambda})$、阿代尔总损失与阿基米德上界 $\\lambda \\ln ‖T‖_F$",
-    "conditions": "对任意秩 $q > 0$ 的整矩阵与任意尺度 $\\lambda > 0$ 成立；$q = 1$ 时两端相等，就是经典乘积公式。输入 Smith 因子时，本页以 $\\operatorname{diag}(d_1, \\dots, d_q)$ 的 Frobenius 范数作右端。",
+    "conditions": "对任意秩 $q > 0$ 的整矩阵与任意尺度 $\\lambda > 0$ 成立；单个非零整数构成的矩阵取等号，得到乘积公式。一般秩一矩阵也可能是严格不等式。输入 Smith 因子时，本页以 $\\operatorname{diag}(d_1, \\dots, d_q)$ 的 Frobenius 范数作右端。",
     "githubPath": "atglab/adelic.py",
     "labPreset": "adelic",
     "math": [
@@ -106,7 +106,7 @@
       },
       {
         "title": "与阿基米德高度对撞",
-        "body": "计算右端 $\\lambda \\ln ‖T‖_F$，检查总损失不超过它（$q = 1$ 时余量为 0）。"
+        "body": "计算右端 $\\lambda \\ln ‖T‖_F$，检查总损失不超过它（输入单个 Smith 因子并使用对应的一阶对角矩阵时余量为 0）。"
       }
     ],
     "example": {

@@ -4,6 +4,12 @@ OmniCAS 面向**欧氏 / $\mathrm{CAT}(0)$ 张量谱几何**与**算术张量几
 
 调研窗口为 2026-10-16 至 2026-12-16。核心文献取自 [OpenAI 发布记录](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/history.md) 中的 23 篇预印本，包含 11 月 24 日的 7 篇、12 月 12 日的 8 + 3 + 1 篇和 12 月 14 日的 4 篇。另收录外部论文、讲解与复核。每个新结果按来源及条件陈述，数学论证、来源、外部核验和本地实验分开记录。
 
+## 研究生阅读路线
+
+入口为 `#/learn`。默认读者熟悉代数和分析。可以按问题直接进入论文，或先读[从双线性算法到渐近谱](docs/book/zh/tensor-basics.md)和[从乘积公式到局部损失](docs/book/zh/local-basics.md)。后三讲按方向选读，分别是[周期与单值群](docs/book/zh/period-basics.md)、[显式公式与素数超额](docs/book/zh/prime-basics.md)和[射影高度与接触重数](docs/book/zh/height-basics.md)。各讲配有可展开的自测推导。
+
+在 `content/{zh,en}/learn.json` 同步维护两种语言的路线。每步的 section 和 until 是从 1 开始的二级标题序号，含首尾。切换语言时用对应章节的小节定位，读完指定范围可直接进入下一步。阅读顺序不代表定理的引用顺序。
+
 ## 阅读路径
 
 - 从 [一个比特与素数](docs/book/zh/first-steps.md) 入门。站内可拖动指数，对比模 2 的秩和局部损失。
@@ -31,7 +37,7 @@ site.config.json          站点元数据与双语品牌配置
 content/papers.json       固定提交、各篇题名、页码、相关论文及讲解小节序号
 content/audits.json       逐项审计版本、检查器结果与边界说明
 content/{zh,en}/          首页、地图、三个机制和逐篇导读的双语内容
-docs/book/{zh,en}/        十篇中英双语讲解与审计章节
+docs/book/{zh,en}/        十五篇中英双语讲解与审计章节
 docs/AUTHORING.md         OmniCAS 制图与四维证据写作规范
 atglab/                   Python 教学与数值核验模块（零第三方依赖）
 tests/                    Python 单元测试；tests/fixtures/atg_vectors.json 是 Python 与浏览器两套实现共用的向量

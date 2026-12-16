@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setLang, localizedData} from '../web/i18n.js';
 import {mathHTML, inlineHTML, parseRoute, routeURL, githubBlobURL} from '../web/lib.js';
-import {bookModel, homeHTML, contentsHTML, algorithmsIndexHTML, algorithmPageHTML, articlePageHTML, frame} from '../web/book.js';
+import {bookModel, homeHTML, learnHTML, contentsHTML, algorithmsIndexHTML, algorithmPageHTML, articlePageHTML, frame} from '../web/book.js';
 import {paperMatches, papersHTML} from '../web/papers.js';
 import {paintPrimeDepth, algorithmDiagramHTML, FIGURE_SMITH, FIGURE_TWO_LAYER, FIGURE_TRIANGLE} from '../web/diagrams.js';
 import {labPageHTML, bindLab, LAB_PRESETS} from '../web/lab.js';
@@ -14,6 +14,7 @@ import {renderMarkdown, summarize} from './markdown.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const raw = JSON.parse(await fs.readFile(path.join(root, 'dist/data.json'), 'utf8'));
 const vectors = JSON.parse(await fs.readFile(path.join(root, 'tests/fixtures/atg_vectors.json'), 'utf8'));
+const SEMINAR = ['tensor-basics','local-basics','period-basics','prime-basics','height-basics'];
 const ARTICLES = ['first-steps', 'genealogy', 'euclidean-cat0', 'adelic-comparison', 'number-theory-bridges', 'periods', 'zeta-and-heights', 'spectral-height', 'follow-ups', 'verification-audit'];
 const MECHANISMS = ['mean-width-pricing', 'adelic-smith-comparison', 'spectral-height-beal'];
 const text = html => html.replace(/<pre>[\s\S]*?<\/pre>/g, ' ').replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/<[^>]+>/g, '');
@@ -35,7 +36,8 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
         if (['genealogy','euclidean-cat0','adelic-comparison','number-theory-bridges','verification-audit'].includes(id)) assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: no figure`);
         pages[id] = frame(model, page.chapter, page.html, page);
       }
-      for (const id of ARTICLES) {
+      for (const goal of Object.keys(d.learn)) pages['learn-'+goal] = learnHTML(d,goal).html;
+      for (const id of [...SEMINAR,...ARTICLES]) {
         const page = articlePageHTML(model, d, id);
         assert.ok(page && page.chapter, `missing ${lang} article ${id}`);
         if (['genealogy','euclidean-cat0','adelic-comparison','number-theory-bridges','verification-audit'].includes(id)) assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: chapter has hydrated visual SVG`);
@@ -69,6 +71,7 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
           const {path: route, params} = parseRoute(m[1].replaceAll('&amp;', '&'));
           const [, head, id] = route.split('/');
           const ok = route === '/' || ['contents', 'algorithms', 'search'].includes(head)
+            || (head === 'learn' && (!params.has('goal') || Object.hasOwn(d.learn,params.get('goal'))))
             || (head === 'papers' && (!id || d.papers.items.some(p => p.id === id)))
             || (head === 'lab' && (!params.has('preset') || LAB_PRESETS.includes(params.get('preset'))))
             || (head === 'part' && model.part(id)) || (head === 'algorithm' && model.chapter('algorithm', id)) || (head === 'read' && model.chapter('article', id));
@@ -76,7 +79,7 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
         }
       }
       // Previous/next navigation covers the whole book in order.
-      assert.deepEqual(model.chapters.map(c => c.ref), [...ARTICLES.slice(0, 4), ...MECHANISMS, ...ARTICLES.slice(4)]);
+      assert.deepEqual(model.chapters.map(c => c.ref), [...SEMINAR, ...ARTICLES.slice(0, 4), ...MECHANISMS, ...ARTICLES.slice(4)]);
     });
   }
 });
@@ -284,4 +287,36 @@ test('local loss separates equal mod-two ranks at different depths', () => {
     assert.ok(fields['.depth-bars'].innerHTML.includes('<b>'+expected+'</b>'));
     assert.ok(fields['.depth-bars'].innerHTML.includes('<b>'+(m ? 1 : 2)+'</b>'));
   }
+});
+
+test('all study paths traverse the intended section ranges and reconnect to the literature', () => {
+  for (const lang of ['zh','en']) withLang(lang, d => {
+    const book = bookModel(d);
+    const papers = new Set();
+    for (const [key,g] of Object.entries(d.learn)) {
+      const page = learnHTML(d,key);
+      const links = [...page.html.matchAll(/href="(#\/read\/[^"]+via=[^"]+)"/g)];
+      assert.equal(links.length, g.steps.length);
+      for (const [i,step] of g.steps.entries()) {
+        const {path,params} = parseRoute(links[i][1].replaceAll('&amp;','&'));
+        assert.equal(path,'/read/'+step.article);
+        assert.equal(params.get('via'),key);
+        const page = articlePageHTML(book,d,step.article,params);
+        const sections = d.articles.find(a=>a.id===step.article).toc.filter(t=>t.level===2);
+        if (step.section>1) assert.equal(params.get('section'),sections[step.section-1].id);
+        const pos = page.html.indexOf('study-resume');
+        assert.ok(pos>page.html.indexOf('<h2 id="'+sections[step.until-1].id+'"'),key+' after assigned range');
+        if (step.until<sections.length) assert.ok(pos<page.html.indexOf('<h2 id="'+sections[step.until].id+'"'),key+' before next section');
+      }
+      for (const pid of g.papers) {
+        papers.add(pid);
+        assert.ok(papersHTML(d,pid,new URLSearchParams()).html.includes('#/learn?goal='+key));
+      }
+    }
+    assert.equal(papers.size,d.papers.items.length);
+    for (const a of d.articles.filter(a=>SEMINAR.includes(a.id))) {
+      assert.ok((a.html.match(/class="self-check"/g)||[]).length>=2);
+      assert.doesNotMatch(a.html,/Solution:|解答：/);
+    }
+  });
 });

@@ -1,0 +1,264 @@
+{
+  "core": {
+    "label": "Shared ideas",
+    "title": "How does a tensor cost become an arithmetic bound?",
+    "problem": "If an integer matrix of fixed rank loses rank at many primes, how large must its norm be? How can we ask the same question of a multilinear map?",
+    "reason": "Fix the linear operations each party can perform. A quantity that cannot increase under those operations bounds the cost of a decomposition. Placing the legs of a tensor gives shared indices a geometric price. Taking divisibility into account lets us compare losses at primes with sizes at complex embeddings. The last move depends on the problem. One has to encode a period relation, a prime-counting error or a power equation in a tensor that the bound can detect.",
+    "recall": "S ≼ T means T yields S. Products combine independent resources. Direct sums split all factors into blocks. Spectral points multiply on products and add on direct sums. Prices use logarithms.",
+    "later": "Assume graduate algebra, linear algebra and real and complex analysis. Read the four steps, then choose one problem. Hodge theory, analytic number theory and period rings enter only where needed.",
+    "steps": [
+      {
+        "article": "tensor-basics",
+        "section": 1,
+        "task": "Express bilinear rank as restriction and construct a spectral point.",
+        "until": 4
+      },
+      {
+        "article": "euclidean-cat0",
+        "section": 2,
+        "task": "Use the prices of common and pairwise labels to constrain conversions.",
+        "until": 2
+      },
+      {
+        "article": "local-basics",
+        "section": 1,
+        "task": "Prove the matrix bound and identify what flattening loses.",
+        "until": 5
+      },
+      {
+        "article": "adelic-comparison",
+        "section": 1,
+        "task": "Separate the roles of two-error stability, local functionals and simultaneous comparison.",
+        "until": 3
+      }
+    ],
+    "papers": [
+      "379-1",
+      "382-1",
+      "382-2",
+      "385-3"
+    ]
+  },
+  "matrix": {
+    "label": "Matrix multiplication",
+    "title": "Can matrix multiplication approach quadratic time?",
+    "problem": "The exponent ω is the infimum of attainable arithmetic cost exponents. Why does every single flattening stop at 2?",
+    "reason": "Each of three indices is shared by a pair. Divide the total edge price by the common three-way price to bound the exponent. In the plane the ratio is 2. A common price of 8/3 on a unit tripod would give 9/4. The preprint argues that a faster algorithm would rule out this critical configuration, then derives a contradiction by network compression. The ratio alone merely locates the threshold.",
+    "recall": "Asymptotic rank is the limit of the corresponding roots of ranks of powers. In a CAT(0) space, distances between points on triangle sides are bounded above by the corresponding Euclidean comparison distances. Metric trees are examples.",
+    "later": "Use spectrum duality as given. To study the lower bound, return to rectangular multiplication, polynomial multiplication rigidity and trivalent network compression. Skip all arithmetic chapters.",
+    "steps": [
+      {
+        "article": "tensor-basics",
+        "section": 2,
+        "task": "Identify what seven products can establish.",
+        "until": 3
+      },
+      {
+        "article": "tensor-basics",
+        "section": 4,
+        "task": "Extend three leaves by a center and compare the two spaces.",
+        "until": 4
+      },
+      {
+        "article": "euclidean-cat0",
+        "section": 3,
+        "task": "Find the direction in which the contradiction uses the critical price.",
+        "until": 3
+      },
+      {
+        "article": "euclidean-cat0",
+        "section": 4,
+        "task": "See what square exponents leave undecided.",
+        "until": 4
+      }
+    ],
+    "papers": [
+      "379-6",
+      "379-1",
+      "379-2",
+      "379-3",
+      "379-4",
+      "379-5",
+      "379-7"
+    ]
+  },
+  "period": {
+    "label": "Schanuel and periods",
+    "title": "Why count the arguments of exponentials too?",
+    "problem": "Schanuel predicts that the transcendence degree of the arguments together with their exponentials is at least the rational rank of the arguments. For 1 and iπ the outputs are e and −1, so it would imply algebraic independence of e and π.",
+    "reason": "Start with an algebraic endpoint. Integrating du/u gives a logarithm, and circling zero adds 2πi. In a comparison matrix, ask whether a polynomial relation persists along an arithmetic group orbit. If so, orbit dimension bounds transcendence degree from below. General Schanuel permits arbitrary complex endpoints and requires varying them and new vanishing estimates.",
+    "recall": "Transcendence degree counts elements of a transcendence basis. Loops describe topological monodromy. The Zariski closure of an ℓ-adic Galois image defines arithmetic monodromy. Relating them takes work.",
+    "later": "First identify the filtered line in dimension two. For proofs, study mixed Hodge structures, algebraic groups and ℓ-adic representations. The p-adic analogue has a separate proof.",
+    "steps": [
+      {
+        "article": "period-basics",
+        "section": 1,
+        "task": "Compute with log 2 and 2πi and distinguish the two monodromies.",
+        "until": 5
+      },
+      {
+        "article": "adelic-comparison",
+        "section": 4,
+        "task": "See why tests must share a pair of embeddings.",
+        "until": 4
+      },
+      {
+        "article": "periods",
+        "section": 3,
+        "task": "Trace vanishing bounds to specialization and the orbit argument.",
+        "until": 4
+      }
+    ],
+    "papers": [
+      "382-4",
+      "382-3",
+      "382-2",
+      "382-5",
+      "382-6",
+      "382-7",
+      "382-8"
+    ]
+  },
+  "rh": {
+    "label": "Riemann hypothesis",
+    "title": "Why is one half the critical exponent?",
+    "problem": "RH puts every zero of ζ in the open critical strip on the line of real part 1/2. The extended version uses Dedekind zeta functions of all number fields.",
+    "reason": "The logarithmic derivative links zeros to weighted prime powers. A zero of real part β gives an oscillatory term on the scale of x to the power β. Terms can cancel. The preprint needs positive excess that survives rescaling. Congruences amplify it into multiplicities, leading to incompatible bounds on one information increment.",
+    "recall": "ψ(x) adds the logarithm of the base prime once for every prime power up to x. The functional equation reflects zeros across the line.",
+    "later": "Over the rationals, distinguish oscillation from persistent positive excess. For number fields add prime ideal decomposition, Frobenius and characters. Skip period orbits and Beal.",
+    "steps": [
+      {
+        "article": "prime-basics",
+        "section": 1,
+        "task": "Recover the explicit formula and locate its truncation error.",
+        "until": 4
+      },
+      {
+        "article": "prime-basics",
+        "section": 5,
+        "task": "See what turns an oscillating term into usable excess.",
+        "until": 5
+      },
+      {
+        "article": "zeta-and-heights",
+        "section": 2,
+        "task": "Study multiplicity in a determinant and the role of upper digits.",
+        "until": 3
+      },
+      {
+        "article": "zeta-and-heights",
+        "section": 4,
+        "task": "Write both bounds and verify they control the same quantity.",
+        "until": 4
+      }
+    ],
+    "papers": [
+      "384-1",
+      "382-1"
+    ]
+  },
+  "abc": {
+    "label": "abc and Vojta",
+    "title": "Can a list of primes bound c?",
+    "problem": "For coprime positive a,b with a+b=c, abc predicts that for each ε>0, c is bounded by rad(abc) raised to 1+ε times a constant depending only on ε. The radical counts each prime once.",
+    "reason": "View a/c as a projective point. Reductions to 0, 1 and ∞ record primes dividing a, b and c respectively. Height becomes log c and truncated counting becomes log rad(abc). A geometric bound for three marks then yields abc. A direct route uses common local expansions to control the cost of selecting different matrices at different primes.",
+    "recall": "The product formula makes projective height invariant under scaling. Truncation keeps only whether contact occurs. The log canonical divisor has degree −2+3=1.",
+    "later": "The projective line suffices for the abc consequence. For Vojta add divisor heights, log canonical bundles and exceptional closed sets. Distinguish existence of a constant, computability and feasibility.",
+    "steps": [
+      {
+        "article": "local-basics",
+        "section": 1,
+        "task": "Check the normalization at each place.",
+        "until": 1
+      },
+      {
+        "article": "height-basics",
+        "section": 1,
+        "task": "Compute height and truncated count for 1/9.",
+        "until": 3
+      },
+      {
+        "article": "zeta-and-heights",
+        "section": 5,
+        "task": "Distinguish the inputs to the two arguments.",
+        "until": 5
+      }
+    ],
+    "papers": [
+      "383-1",
+      "383-2"
+    ]
+  },
+  "beal": {
+    "label": "Beal and high powers",
+    "title": "Why keep multiplicities after effective abc?",
+    "problem": "Beal predicts that any positive solution to xⁱ+yʲ=zᵏ with all three exponents at least 3 has a prime dividing all three bases. The exponents may differ.",
+    "reason": "For a primitive solution with exponents not all 3, the reciprocal sum is at most 11/12. Bound the radical by the largest term to that power. Then abc bounds height but may leave an enormous search. Spectral heights distinguish exact order three from deeper divisibility. Two covers sharpen the bound in certain cases, with pairs of cubes treated separately.",
+    "recall": "Primitive means there is no common prime factor. In a k-full integer every prime that occurs does so at least k times. Its multiplicities need not be multiples of k.",
+    "later": "Use the spectral height bound as input first. Its proof needs Witt vectors, Fontaine rings and frequency intervals. The 57-bit bound has specific fullness hypotheses.",
+    "steps": [
+      {
+        "article": "height-basics",
+        "section": 4,
+        "task": "Choose ε from the sum of reciprocal exponents.",
+        "until": 4
+      },
+      {
+        "article": "number-theory-bridges",
+        "section": 3,
+        "task": "Compare a theoretical bound with a feasible search.",
+        "until": 3
+      },
+      {
+        "article": "spectral-height",
+        "section": 2,
+        "task": "Track repeated factors through the second layer.",
+        "until": 4
+      },
+      {
+        "article": "spectral-height",
+        "section": 5,
+        "task": "Check the covering hypotheses and separate pairs of cubes.",
+        "until": 6
+      }
+    ],
+    "papers": [
+      "385-1",
+      "385-4",
+      "385-3",
+      "385-2"
+    ]
+  },
+  "pink": {
+    "label": "Zilber–Pink",
+    "title": "Which intersections exceed their expected dimension?",
+    "problem": "Intersect a curve with all special subvarieties of the ambient space. One formulation of Zilber–Pink asks whether only finitely many subvarieties are optimal in the sense of defect.",
+    "reason": "In a two-dimensional torus intersect x+y=1 with torsion points. Expected dimension is 1+0−2=−1, so ordinarily they miss. A primitive sixth root ζ and its inverse sum to 1. This point has defect zero. No nonconstant monomial is constant along the curve, so its special closure is the torus and its defect is one. The point is optimal. The problem is controlling all special conditions at once.",
+    "recall": "Defect is the dimension of the smallest special closure minus the original dimension. Every strictly larger irreducible closed subset of the given variety must have greater defect for optimality. In a torus the special subvarieties are torsion translates of subtori.",
+    "later": "First compute defects. Then study modular curves, isogenies and special loci before mixed Shimura varieties. Distinguish a recursive degree bound from enumeration with extra input.",
+    "steps": [
+      {
+        "article": "period-basics",
+        "section": 3,
+        "task": "Separate loops, orbits and algebraic closure.",
+        "until": 3
+      },
+      {
+        "article": "period-basics",
+        "section": 4,
+        "task": "Locate the filtration and period conditions.",
+        "until": 4
+      },
+      {
+        "article": "zeta-and-heights",
+        "section": 6,
+        "task": "Recompute the defect in a product of three modular curves.",
+        "until": 6
+      }
+    ],
+    "papers": [
+      "383-3",
+      "382-2"
+    ]
+  }
+}

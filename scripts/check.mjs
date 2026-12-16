@@ -50,6 +50,7 @@ function routeChecker(locale) {
     if (extra !== undefined) return false;
     if (route === '/' || route === '') return true;
     if (['contents', 'algorithms', 'search'].includes(head)) return id === undefined;
+    if (head === 'learn') return !id && (!params.has('goal') || Object.hasOwn(locale.learn, params.get('goal')));
     if (head === 'papers') return !id || data.papers.items.some(p => p.id === id);
     if (head === 'lab') return id === undefined && (!params.has('preset') || LAB_PRESETS.includes(params.get('preset')));
     if (head === 'part') return partIds.includes(id);
@@ -98,6 +99,13 @@ async function checkLocale(locale, tag) {
     if (hit) fail(`[${tag}] book.json: plain-text field keeps "${hit}" in "${String(text).slice(0, 50)}"`);
   }
 
+  for (const [id, goal] of Object.entries(locale.learn)) {
+    for (const {article,section,until,task} of goal.steps) {
+      if (!task || !Number.isInteger(section) || section<1 || section>until || !locale.articles.find(x => x.id === article)?.toc.filter(t => t.level === 2)[until-1])
+        fail(`[${tag}] missing study step ${id}/${article}/${section}`);
+    }
+    if (!goal.papers.every(pid => data.papers.items.some(p => p.id === pid))) fail('Unknown paper in study path ' + id);
+  }
   // Articles.
   for (const a of locale.articles) {
     if (!a.title || !a.summary) fail(`[${tag}] article ${a.id}: missing title or summary`);
@@ -181,6 +189,8 @@ await checkLocale(data.en, 'en');
 const zh = data.zh, en = data.en;
 if (!same(zh.articles.map(a => a.id), en.articles.map(a => a.id))) fail('ZH/EN article id mismatch');
 if (!same(zh.algorithms.map(a => a.id), en.algorithms.map(a => a.id))) fail('ZH/EN mechanism id or order mismatch');
+const pathShape = l => Object.entries(l.learn).map(([id,g]) => [id,g.steps.map(s => [s.article,s.section,s.until]),g.papers]);
+if (!same(pathShape(zh),pathShape(en))) fail('ZH/EN study paths differ');
 const bookShape = b => b.parts.map(p => [p.id, p.chapters.map(c => [c.kind, c.ref])]);
 if (!same(bookShape(zh.book), bookShape(en.book))) fail('ZH/EN book.json: parts or chapter order differ');
 for (const a of zh.articles) {
@@ -188,6 +198,7 @@ for (const a of zh.articles) {
   if (!b) continue;
   const shape = art => ({
     headings: art.toc.map(t => t.level),
+    exercises: (art.html.match(/class="self-check"/g) || []).length,
     display: (art.html.match(/<div class="math-display">/g) || []).length,
     figures: [...art.html.matchAll(/data-figure="([^"]+)"/g)].map(m => m[1]),
     tables: [...art.html.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m => (m[1].match(/<tr>/g) || []).length),

@@ -2,6 +2,38 @@
   "title": "Arithmetic Tensor Geometry Map",
   "parts": [
     {
+      "id": "seminar",
+      "title": "Background lectures",
+      "intro": "Read the first two for shared methods. Choose among periods, primes and heights for the remaining lectures.",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "tensor-basics",
+          "title": "From bilinear algorithms to the asymptotic spectrum"
+        },
+        {
+          "kind": "article",
+          "ref": "local-basics",
+          "title": "From the product formula to local loss"
+        },
+        {
+          "kind": "article",
+          "ref": "period-basics",
+          "title": "Periods and monodromy through two logarithms"
+        },
+        {
+          "kind": "article",
+          "ref": "prime-basics",
+          "title": "From the logarithmic derivative of ζ to a prime excess"
+        },
+        {
+          "kind": "article",
+          "ref": "height-basics",
+          "title": "Heights for abc and Beal, starting with one fraction"
+        }
+      ]
+    },
+    {
       "id": "foundations",
       "title": "Genealogy & Core Axioms",
       "intro": "Begin with an example, then trace spectral points, geometric prices and global comparison.",

@@ -2,6 +2,38 @@
   "title": "算术张量几何研究地图",
   "parts": [
     {
+      "id": "seminar",
+      "title": "专题预备讲义",
+      "intro": "前两讲给出共同方法。后三讲分别面向周期、素数和高度，按方向选一讲即可。",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "tensor-basics",
+          "title": "从双线性算法到渐近谱"
+        },
+        {
+          "kind": "article",
+          "ref": "local-basics",
+          "title": "从乘积公式到局部损失"
+        },
+        {
+          "kind": "article",
+          "ref": "period-basics",
+          "title": "从两个对数读懂周期与单值群"
+        },
+        {
+          "kind": "article",
+          "ref": "prime-basics",
+          "title": "从 ζ 的对数导数到素数超额"
+        },
+        {
+          "kind": "article",
+          "ref": "height-basics",
+          "title": "从一个分数读懂 abc 与 Beal 的高度问题"
+        }
+      ]
+    },
+    {
       "id": "foundations",
       "title": "理论谱系与核心公理",
       "intro": "先算一个例子，再追溯谱点、几何定价和全局比较的来源。",

@@ -1,7 +1,7 @@
 // App shell: routing, chrome, search (built on the OmniCAS algorithm-deep-dive template).
 import {escapeHTML as e, inlineHTML, parseRoute, routeURL, searchMatch} from './lib.js';
 import {isEn, tr, applyLang, setLang, localizedData} from './i18n.js';
-import {bookModel, frame, homeHTML, contentsHTML, algorithmsIndexHTML, algorithmPageHTML, articlePageHTML} from './book.js';
+import {bookModel, frame, homeHTML, learnHTML, contentsHTML, algorithmsIndexHTML, algorithmPageHTML, articlePageHTML} from './book.js';
 import {paintPrimeDepth} from './diagrams.js';
 import {paperMatches, paperPreview, papersHTML} from './papers.js';
 import {labPageHTML, bindLab} from './lab.js';
@@ -18,7 +18,7 @@ function applyChrome() {
   set('#brand-sub', brand.subtitle);
   set('.skip-link', tr('跳至正文', 'Skip to content'));
   set('#menu-toggle', tr('导航', 'Menu'));
-  const navLabels = {papers: tr('研究论文', 'Papers'), contents: tr('知识地图', 'Map'), algorithms: tr('核心机制', 'Mechanisms'), lab: tr('在线实验', 'Lab')};
+  const navLabels = {learn: tr('学习路线', 'Study paths'), papers: tr('研究论文', 'Papers'), contents: tr('知识地图', 'Map'), algorithms: tr('核心机制', 'Mechanisms'), lab: tr('在线实验', 'Lab')};
   document.querySelectorAll('#primary-nav a[data-nav]').forEach(a => { if (navLabels[a.dataset.nav]) a.textContent = navLabels[a.dataset.nav]; });
   const s = document.querySelector('#site-search');
   if (s) s.placeholder = tr('搜索理论、机制、公式…', 'Search theory, mechanisms, math…');
@@ -52,11 +52,12 @@ function render() {
   let view = null;
   if (path === '/' || path === '') view = {html: homeHTML(book, data), home: true, nav: ''};
   else if (/^\/papers(?:\/[^/]+)?$/.test(path)) view = papersHTML(data, path.split('/')[2], params);
+  else if (path === '/learn') view = learnHTML(data, params.get('goal'));
   else if (path === '/contents') view = {html: contentsHTML(book, data), current: 'contents', wide: true, nav: 'contents', title: tr('知识地图', 'Knowledge Map')};
   else if (path.startsWith('/part/')) view = {html: contentsHTML(book, data), current: book.part(path.split('/')[2]), wide: true, nav: 'contents', title: tr('知识地图', 'Knowledge Map')};
   else if (path === '/algorithms') view = {html: algorithmsIndexHTML(book, data), noToc: true, nav: 'algorithms', title: tr('核心机制', 'Mechanisms')};
   else if (path.startsWith('/algorithm/')) { const v = algorithmPageHTML(book, data, path.split('/')[2]); if (v) view = {...v, current: v.chapter, nav: 'algorithms'}; }
-  else if (path.startsWith('/read/')) { const v = articlePageHTML(book, data, path.split('/')[2]); if (v) view = {...v, current: v.chapter, nav: 'contents'}; }
+  else if (path.startsWith('/read/')) { const v = articlePageHTML(book, data, path.split('/')[2], params); if (v) view = {...v, current: v.chapter, nav: 'contents'}; }
   else if (path === '/lab') view = {html: labPageHTML(params), noToc: true, nav: 'lab', title: tr('在线实验', 'Lab')};
   else if (path === '/search') view = {html: searchHTML(params), noToc: true, nav: '', title: tr('搜索', 'Search')};
   if (!view) view = {html: `<h1>404</h1><a class="button primary" href="#/">${e(tr('返回首页', 'Home'))}</a>`, noToc: true, nav: '', title: '404'};
@@ -150,7 +151,7 @@ if (typeof document !== 'undefined' && main) {
       const find = pack => pack.articles.find(a => a.id === id);
       const idx = find(data)?.toc.findIndex(t => t.id === params.get('section'));
       const next = find(localizedData(rawData))?.toc[idx];
-      if (next) history.replaceState(null, '', routeURL(path, {section:next.id}));
+      if (next) history.replaceState(null, '', routeURL(path, {...Object.fromEntries(params), section:next.id}));
     }
     render();
   });

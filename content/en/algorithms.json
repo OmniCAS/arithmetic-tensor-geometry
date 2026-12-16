@@ -70,7 +70,7 @@
     "intuition": "An integer matrix loses rank modulo primes dividing its Smith factors. The losses at all primes, weighted at scale $\\lambda$, add up to at most $\\lambda \\ln ‖T‖_F$ at infinity: the explicit matrix prototype of the simultaneous adelic comparison theorem for higher-order tensors.",
     "input": "Nonzero Smith factors $(d_1, \\dots, d_q)$, scale $\\lambda > 0$, and Frobenius norm $‖T‖_F$",
     "output": "Per-prime losses $\\ln(q / \\sum_j |d_j|_p^{\\lambda})$, total adelic loss, and archimedean bound $\\lambda \\ln ‖T‖_F$",
-    "conditions": "Holds for every integer matrix of rank $q > 0$ and every scale $\\lambda > 0$; at $q = 1$ both sides agree and it is the classical product formula. When Smith factors are entered, this page uses the Frobenius norm of $\\operatorname{diag}(d_1, \\dots, d_q)$ on the right.",
+    "conditions": "Holds for every integer matrix of rank $q > 0$ and every scale $\\lambda > 0$. A nonzero one-by-one matrix gives the product formula with equality. Other rank-one matrices can have strict inequality. When Smith factors are entered, this page uses the Frobenius norm of $\\operatorname{diag}(d_1, \\dots, d_q)$ on the right.",
     "githubPath": "atglab/adelic.py",
     "labPreset": "adelic",
     "math": [
@@ -106,7 +106,7 @@
       },
       {
         "title": "Compare with archimedean height",
-        "body": "Compute the right-hand side $\\lambda \\ln ‖T‖_F$ and check that the total loss does not exceed it (the margin is 0 when $q = 1$)."
+        "body": "Compute the right-hand side $\\lambda \\ln ‖T‖_F$ and check that the total loss does not exceed it (the one-entry diagonal example has zero margin)."
       }
     ],
     "example": {

@@ -30,6 +30,7 @@ export async function buildSite() {
   const config = await readJSON('site.config.json');
   const loadLang = async lang => ({
     home: await readJSON(`content/${lang}/home.json`),
+    learn: await readJSON(`content/${lang}/learn.json`),
     book: await readJSON(`content/${lang}/book.json`),
     algorithms: await readJSON(`content/${lang}/algorithms.json`),
     articles: await loadArticles(lang),

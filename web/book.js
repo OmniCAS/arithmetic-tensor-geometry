@@ -159,6 +159,7 @@ const numbered = ch => `<span class="book-num">${e(ch.number)}</span><span>${e(c
 export function frame(model, current, body, {aside = '', wide = false, noToc = false} = {}) {
   if (noToc) return `<div class="page book-layout wide no-toc"><div class="book-main"><div class="book-body">${body}</div></div></div>`;
   const toc = `<nav class="book-toc" aria-label="${e(tr('知识地图', 'Knowledge Map'))}">
+    <a class="book-toc-intro" href="#/learn">${tr('学习路线','Study paths')} →</a>
     <a class="book-toc-intro${current === 'contents' ? ' current' : ''}" href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a>
     ${model.parts.map(p => `<details class="book-part" open>
       <summary><a href="${e(p.href)}">${e(`${p.label} ${p.title}`)}</a></summary>
@@ -249,9 +250,9 @@ export function contentsHTML(model, data) {
   const figCountOf = art => ((art?.html || '').match(/data-figure="/g) || []).length;
   return `<header class="chapter-head">
       <h1>${e(tr('知识地图', 'Knowledge Map'))}</h1>
-      <p class="chapter-lead">${e(tr('三部分按依赖顺序排列：先分清人类已有地基与新建结构并建立欧氏 / CAT(0) 张量谱几何，再逐个拆解三个可手算的机制，最后看数论应用与外部 Lean 审计。', 'Three parts in dependency order: separate inherited foundations from new structures and set up Euclidean / CAT(0) tensor geometry, then take three hand-computable mechanisms apart, then turn to the number-theory applications and the external Lean audits.'))}</p>
+      <p class="chapter-lead">${e(tr('专题讲义按需选读。想了解全貌，先看谱系。想读具体的猜想，从学习路线进入，按问题补足先修知识。', 'Use the background lectures as needed. Read the genealogy for an overview or choose a study path for the prerequisites of a particular conjecture.'))}</p>
     </header>
-    <div class="actions"><a href="#/read/first-steps" class="button primary">${tr('从一个例子开始','Start with an example')}</a><a href="#/papers" class="button">${tr('逐篇导读','Paper guides')}</a><a href="#/read/follow-ups" class="button">${tr('后续研究','Follow-ups')}</a></div>
+    <div class="actions"><a href="#/learn" class="button primary">${tr("按问题选路线","Choose a study path")}</a><a href="#/read/first-steps" class="button">${tr('从一个例子开始','Start with an example')}</a><a href="#/papers" class="button">${tr('逐篇导读','Paper guides')}</a><a href="#/read/follow-ups" class="button">${tr('后续研究','Follow-ups')}</a></div>
     ${knowledgeMapDAGHTML(model)}
     ${model.parts.map(p => `<section id="part-${e(p.id)}" class="map-part-sec">
       <div class="map-part-head">
@@ -378,11 +379,16 @@ export function algorithmPageHTML(model, data, id) {
   return {html, aside, chapter: ch, title: `${ch.label} ${alg.title}`};
 }
 
-export function articlePageHTML(model, data, id) {
+export function articlePageHTML(model, data, id, params = new URLSearchParams()) {
   const art = data.articles.find(a => a.id === id), ch = model.chapter('article', id);
   if (!art) return null;
+  const pathInfo = pathContext(data, id, params);
   const rawBody = renumberLinks(model, art.html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, ''));
-  const body = hydrateFigures(rawBody, data);
+  let body = hydrateFigures(rawBody, data);
+  if (pathInfo.before) {
+    const marker = '<h2 id="' + pathInfo.before + '">';
+    body = body.replace(marker, pathInfo.footer + marker);
+  }
   const figCount = (rawBody.match(/data-figure="/g) || []).length;
   const prose = art.text.replace(/\]\(https?:\/\/[^)]+\)/g, ']').replace(/\]\(#\/[^)]+\)/g, ']');
   const wordEst = Math.max(2, Math.round(isEn() ? prose.split(/\s+/).length / 210 : prose.length / 420));
@@ -405,11 +411,72 @@ export function articlePageHTML(model, data, id) {
   </section>` : '';
 
   const sectionNav = `<section><h4>${e(tr('本章目录', 'Contents'))}</h4><ul class="book-links">${(art.toc || []).filter(t => t.level === 2).map(t => `<li><a href="${e(routeURL(`/read/${id}`, {section: t.id}))}">${inlineHTML(t.title)}</a></li>`).join('')}</ul></section>`;
-  const aside = sectionNav + notationCardHTML(meta.notation)
+  const aside = pathInfo.side + sectionNav + notationCardHTML(meta.notation)
     + relatedAside;
 
   return {
-    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header><details class="mobile-sections"><summary>${tr("本章目录","On this page")}</summary>${sectionNav}</details>${id === 'follow-ups' ? recentResearchHTML(data) : ''}<article class="prose">${body}</article>${readingList(data, id)}${ch ? pagerHTML(model, ch) : ''}`,
+    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header>${pathInfo.bar}<details class="mobile-sections"><summary>${tr("本章目录","On this page")}</summary>${sectionNav}</details>${id === 'follow-ups' ? recentResearchHTML(data) : ''}<article class="prose">${body}</article>${pathInfo.before ? "" : pathInfo.footer}${readingList(data, id)}${ch ? pagerHTML(model, ch) : ''}`,
     aside, chapter: ch, title: ch ? `${ch.label} ${ch.title}` : art.title,
+  };
+}
+
+// Section numbers are shared across languages. Resolve the localized anchor at render time.
+function studyStep(data, key, idx) {
+  const entry = data.learn[key].steps[idx];
+  const art = data.articles.find(a => a.id === entry.article);
+  const heading = art.toc.filter(t => t.level === 2)[entry.section - 1];
+  const href = routeURL('/read/' + entry.article, {via:key,step:idx+1,section:entry.section === 1 ? '' : heading.id});
+  const name = entry.section===1 && entry.until>1 ? art.title : heading.title.replace(/^(?:第.步：|Step [0-9]+: )/, '');
+  return {...entry, name, href};
+}
+
+export function learnHTML(data, goal) {
+  const key = Object.hasOwn(data.learn, goal) ? goal : 'core';
+  const g = data.learn[key], shared = key === 'core';
+  const selected = g.steps.map((_,i) => studyStep(data,key,i));
+  const papers = g.papers.map(id => data.papers.items.find(p => p.id === id));
+  const title = tr('学习路线','Study paths');
+  const tab = ([id,p]) => `<a href="#/learn?goal=${e(id)}"${id === key ? ' aria-current="page"' : ''}>${e(p.label)}<span aria-hidden="true">›</span></a>`;
+  const html = `<div class="study">
+    <nav class="study-topics" aria-label="${title}"><b>${title}</b>${Object.entries(data.learn).map(tab).join('')}</nav>
+    <div class="study-main">
+      <div class="home-kicker">${tr('研究生导读','Graduate guide')}　/　${e(g.label)}</div>
+      <h1>${e(g.title)}</h1>
+      <p class="study-question">${e(g.problem)}</p>
+      <p>${e(g.reason)}</p>
+      ${shared ? '' : `<div class="study-links"><a href="#/papers/${e(papers[0].id)}">${tr('直达论文导读','Go directly to the paper')} · ${e(papers[0].locator)} →</a> <span>${tr('预印本','Preprint')}</span></div>`}
+      <details class="recall"><summary>${tr('快速回顾','Quick refresher')}</summary><p>${e(g.recall)}</p></details>
+      <h2>${shared ? tr('先读这四步','Four steps to start') : tr('按需补读','What to read next')}</h2>
+      <p class="study-skip">${e(g.later)}</p>
+      <ol class="study-sequence">${selected.map((s,i) => `<li><a href="${e(s.href)}"><span>0${i+1}</span><div><strong>${inlineHTML(s.name)}</strong> <small class="study-range">§${s.section}${s.section<s.until?'–'+s.until:''}</small><p>${e(s.task)}</p></div><span>→</span></a></li>`).join('')}</ol>
+      <h2>${tr('回到论文','Back to the papers')}</h2>
+      <p class="study-skip">${tr('首篇是本路线的切入点，其余供对照或延伸。近期结果按预印本陈述。','Start with the first paper. The others provide context or extensions. Recent results are preprint claims.')} <a href="#/read/verification-audit">${tr('核验范围','Scope of checks')} ↗</a></p>
+      <div class="study-sources">${papers.map(p=>`<a href="#/papers/${e(p.id)}"><small>${e(p.id)}</small><strong>${e((isEn()?p.en:p.zh).title)}</strong><span>${e(p.locator)} →</span></a>`).join('')}</div>
+    </div>
+  </div>`;
+  return {title:g.label + ' · ' + title,html,noToc:true,nav:'learn'};
+}
+
+function pathContext(data,id,params) {
+  const key = params.get('via'), idx = Number(params.get('step'))-1;
+  const g = Object.hasOwn(data.learn,key) ? data.learn[key] : null;
+  const active = g && g.steps[idx]?.article === id;
+  const back = (k,label) => `<a href="#/learn?goal=${e(k)}">${e(label)}</a>`;
+  const associated = Object.entries(data.learn).filter(([,p])=>p.steps.some(s=>s.article===id));
+  const links = associated.length ? associated.map(([k,p])=>back(k,p.label)).join('') : back('core',tr('共同主线','Shared ideas'));
+  if (!active) return {bar:`<div class="study-links"><strong>${tr('学习路线','Study paths')}</strong>${links}</div>`,side:'',footer:''};
+  const next = idx+1 < g.steps.length ? studyStep(data,key,idx+1) : null;
+  const end = key==='core' ? back(key,tr('选一个问题继续 →','Choose a problem →')) : `<a href="#/papers/${e(g.papers[0])}">${tr('读目标论文','Read target paper')} →</a>`;
+  const endAt = g.steps[idx].until;
+  const before = data.articles.find(a=>a.id===id).toc.filter(t=>t.level===2)[endAt]?.id;
+  const jump = next ? `<a href="${e(next.href)}">${tr('下一步','Next')} · ${inlineHTML(next.name)} →</a>` : end;
+  const route = `${back(key,g.label)} · ${idx+1}/${g.steps.length}`;
+  const step = g.steps[idx];
+  const task = `<strong>§${step.section}${step.section<step.until?'–'+step.until:''} · ${e(step.task)}</strong>`;
+  return {
+    before,
+    bar:`<div class="study-context">${route}${task}${jump}</div>`,
+    side:`<section class="aside-card study-aside">${route}${task}${jump}</section>`,
+    footer:`<div class="study-links study-resume">${route} ${jump}</div>`
   };
 }
