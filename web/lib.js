@@ -24,10 +24,10 @@ export function searchMatch(item, q) {
 
 // Roman-text guards: \mathrm{..}, \operatorname{..} and \text{..} are wrapped in private-use markers so that
 // the per-letter italicizer below leaves short names (tow, rad, val, soft, diag, conv) upright.
+// Structured fraction/root markers are expanded to CSS stacked spans after HTML escaping.
 const RM_OPEN = '\uE000', RM_CLOSE = '\uE001';
-
-const wrap = part =>
-  /^[\p{L}\p{N}.|\uE000\uE001]+$/u.test(part) || /^√(?:\([^()]*\)|[\p{L}\p{N}]+)$/u.test(part) ? part : `(${part})`;
+const FRAC_OPEN = '\uE002', FRAC_SEP = '\uE003', FRAC_CLOSE = '\uE004';
+const SQRT_OPEN = '\uE005', SQRT_CLOSE = '\uE006';
 
 // Symbol-level macros (no arguments, or arguments that never nest).
 const MACROS = [
@@ -111,9 +111,9 @@ function expandCommand(s, name, arity, render) {
 }
 
 function expandStructured(s) {
-  s = expandCommand(s, 'd?frac', 2, (top, bottom) => `${wrap(top.trim())}/${wrap(bottom.trim())}`);
-  s = expandCommand(s, 'sqrt', 1, body => (body.trim().length >= 2 ? `√(${body.trim()})` : `√${body.trim()}`));
-  return s.replace(/\\sqrt\s*([^\s{\\])/g, '√$1');
+  s = expandCommand(s, 'd?frac', 2, (top, bottom) => `${FRAC_OPEN}${top.trim()}${FRAC_SEP}${bottom.trim()}${FRAC_CLOSE}`);
+  s = expandCommand(s, 'sqrt', 1, body => `${SQRT_OPEN}${body.trim()}${SQRT_CLOSE}`);
+  return s.replace(/\\sqrt\s*([^\s{\\])/g, `${SQRT_OPEN}$1${SQRT_CLOSE}`);
 }
 
 const MATH_NAMES = new Set([
@@ -135,6 +135,12 @@ export function mathHTML(source) {
     s = s.replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^{}]*)\}/g, '<sub>$1</sub>');
   }
   s = s.replace(/\^([A-Za-z0-9α-ωΑ-Ω∞×*+−′])/g, '<sup>$1</sup>').replace(/_([A-Za-z0-9α-ωΑ-Ω])/g, '<sub>$1</sub>');
+  s = s
+    .replaceAll(FRAC_OPEN, '<span class="mfrac"><span class="mfrac-num">')
+    .replaceAll(FRAC_SEP, '</span><span class="mfrac-sep">/</span><span class="mfrac-den">')
+    .replaceAll(FRAC_CLOSE, '</span></span>')
+    .replaceAll(SQRT_OPEN, '<span class="msqrt"><span class="msqrt-sign">√</span><span class="msqrt-body">')
+    .replaceAll(SQRT_CLOSE, '</span></span>');
   return s
     .split(/(<[^>]+>)/)
     .map(part =>
@@ -149,7 +155,7 @@ export function mathHTML(source) {
           )
     )
     .join('')
-    .replace(/[\uE000\uE001]/g, '');
+    .replace(/[\uE000-\uE006]/g, '');
 }
 
 // Inline tokens: $$display$$, $math$, `code`, [text](href), **strong**, *emphasis* (in this order of precedence).

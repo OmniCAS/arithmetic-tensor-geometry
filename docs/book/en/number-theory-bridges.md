@@ -11,9 +11,17 @@ Across December 12–14, 2026, OpenAI's repository applied Arithmetic Tensor Geo
 | **Family 384** (Zeta Functions) | 2026-12-12 | 1 | Extended Riemann Hypothesis (ERH) for Dedekind $ζ_K(s)$ over every number field (yielding RH, GRH for primitive Dirichlet characters, finite-order Hecke & Artin $L$-functions) | **Tensor Stepanov–Bombieri**: modeled on the multiplicity method for curves over finite fields, with a weighted count of primes and a tensor in place of a single determinant to give each prime high multiplicity (the auxiliary prime $q$, $b^m \equiv b \pmod{q}$ and related details come from the body of the paper and are not yet checked line by line). |
 | **Family 385** (Perfect Powers & Beal) | 2026-12-14 | 4 | Beal's conjecture ($x^i + y^j = z^k, i,j,k \ge 3 \implies \gcd(x,y,z) > 1$), new FLT proof (6-line Lean deduction), positive Nagell–Ljunggren, signed rational Catalan, Erdős–Mollin–Walsh (EMW) conjecture | Bypasses the six-fold tower of effective $abc$ via simultaneous adelic comparison + Fontaine $A_{\mathrm{inf}}$ height bounds + degree 6 & 12 covers ($U^6 = 1$) + Eisenstein factorization, reaching $M < 2^{57}$. |
 
+```figure
+fig-four-families
+```
+
 ## Why Effective abc Alone Does Not Close Beal
 
 Following Darmon and Granville, applying Family 383's effective $abc$ bound at $ε = 1/42$ to a primitive solution of hyperbolic signature ($1/i + 1/j + 1/k < 1$) yields a uniform bound of $\mathrm{tow}_6(43 \cdot 10^{15})$ — astronomically beyond exhaustive search. Family 385 therefore develops a degree-independent absolute spectral height inequality with small explicit constants: with at least two $4$-full terms (away from the prime 3) it gives $M < 2^{57}$, within reach of exhaustive search; the remaining two-cube case is handled over the Eisenstein integers $\mathbb{Z}[ζ_3]$ (primitive sums of $4$-full terms satisfy $M < 2^{55}$, hence $k \le 38$). The paper states that its proof is independent of the $abc$ estimate above; and per `lean/docs/385.md` in `openai/math`, the Lean proof of Beal follows yet another path than the paper.
+
+```figure
+fig-fermat-signatures
+```
 
 ## Concurrent Control Experiment: OpenAI ATG vs. Alpöge–Claude
 

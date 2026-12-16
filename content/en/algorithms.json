@@ -71,6 +71,11 @@
         "label": "Simultaneous Adelic Comparison for Placed Tensors",
         "formula": "P_\\lambda(T) \\le H(T), \\qquad \\sum_{p} \\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)",
         "explanation": "Tensors of order 3 and higher have no Smith normal form. The theorem provides one geometric functional $H$ and, at each prime, one probability law on pairs $(v, P_1)$; all scales come from $P_\\lambda(T; x) = \\lambda P_1(T; x/\\lambda)$, simultaneously for all tensors and all scales."
+      },
+      {
+        "label": "Three-Step Elementary Proof for Matrices (Why Order 3+ Is Deep)",
+        "formula": "\\sum_{p} \\ln \\frac{q}{\\sum_{j=1}^{q} |d_j|_p^{\\lambda}} \\le \\frac{\\lambda}{q} \\ln(d_1 \\cdots d_q) \\le \\lambda \\ln \\frac{‖T‖_F}{\\sqrt{q}} \\le \\lambda \\ln ‖T‖_F",
+        "explanation": "The matrix prototype itself has a three-line elementary proof: (1) apply Jensen's inequality to concave $\\ln$ at each prime and sum over $p$ to get $(\\lambda/q)\\ln(d_1\\cdots d_q)$; (2) $d_1\\cdots d_q$ divides every $q\\times q$ minor, so Cauchy–Binet plus AM–GM gives $d_1\\cdots d_q \\le (‖T‖_F/\\sqrt{q})^q$; (3) $\\sqrt{q} \\ge 1$. The genuine depth starts at order 3 and higher, where Smith factors and singular values disappear."
       }
     ],
     "pseudocode": "function smith_adelic_comparison(smith_factors, lam):\n  q = len(smith_factors)\n  primes = union(prime_divisors(d) for d in smith_factors)\n  total_loss = 0\n  for p in primes:\n    denom = sum(p ** (-lam * v_p(d)) for d in smith_factors)\n    total_loss += ln(q / denom)\n  arch_bound = lam * ln(sqrt(sum(d^2 for d in smith_factors)))\n  return (total_loss, arch_bound, total_loss <= arch_bound)",

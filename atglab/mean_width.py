@@ -160,3 +160,62 @@ def tripod_matrix_exponent(
         "tripod_lower_bound": perimeter / shared_label_rate,
         "euclidean_flat_bound": Fraction(2, 1),
     }
+
+
+def rectangular_exponent(a: float, b: float, c: float) -> float:
+    """Rectangular matrix multiplication exponent omega(F; a, b, c) from openai/math lean/docs/379.md.
+
+    Sort positive weights a, b, c in decreasing order x >= y >= z > 0. Then
+      omega(a, b, c) = x + y + [max(0, (x + y) * z - x * y)]^2 / (4 * x * y * z).
+
+    Key checks:
+      - omega(1, 1, 1) = 9/4 = 2.25
+      - omega(1, 1, t) = 2 iff 0 < t <= 1/2 (dual exponent alpha = 1/2)
+      - symmetric in (a, b, c) and homogeneous of degree 1
+    """
+    vals = [float(a), float(b), float(c)]
+    if any(not math.isfinite(v) or v <= 0.0 for v in vals):
+        raise ValueError("Weights a, b, c must be finite positive numbers.")
+    x, y, z = sorted(vals, reverse=True)
+    excess = max(0.0, (x + y) * z - x * y)
+    return x + y + (excess * excess) / (4.0 * x * y * z)
+
+
+def two_error_stability_bound(
+    diam_s: float,
+    delta_s: float,
+    log2_d_y: float,
+    rel_l_norm: float,
+    b: int,
+    q: int,
+    copies: int = 1,
+) -> dict:
+    """Quantitative two-error stability bound from 'Arithmetic tensor geometry' Eq. (1) and Cor. 1.
+
+    For Y^{otimes n} = Z_n + G_n + L_n with Z_n in 2^{-b} Z, G_n in 2^q Z:
+      alpha = log_2(1 + 3 * ||L_n||_F / ||Y||_F^n)
+      beta  = b / (b + q)
+      (P(Y^{otimes n}) - P(Z_n)) / n <= ((alpha + beta) * diam(S) * log_2(D_Y) + (Delta(S) * log_2 3) / n) / (1 - alpha - beta)
+    valid whenever alpha + beta < 1.
+    """
+    if isinstance(b, bool) or not isinstance(b, int) or b < 0:
+        raise ValueError("Denominator bits b must be a nonnegative integer.")
+    if isinstance(q, bool) or not isinstance(q, int) or q < 1:
+        raise ValueError("Congruence bits q must be a positive integer.")
+    if isinstance(copies, bool) or not isinstance(copies, int) or copies < 1:
+        raise ValueError("Tensor power copies n must be a positive integer.")
+    diam_s, delta_s, log2_d_y, rel_l_norm = float(diam_s), float(delta_s), float(log2_d_y), float(rel_l_norm)
+    if any(not math.isfinite(v) or v < 0.0 for v in (diam_s, delta_s, log2_d_y, rel_l_norm)):
+        raise ValueError("diam_s, delta_s, log2_d_y, and rel_l_norm must be finite and nonnegative.")
+    alpha = math.log2(1.0 + 3.0 * rel_l_norm)
+    beta = b / (b + q)
+    if alpha + beta >= 1.0:
+        raise ValueError("Two-error stability requires alpha + beta < 1.")
+    per_copy = ((alpha + beta) * diam_s * log2_d_y + (delta_s * math.log2(3.0)) / copies) / (1.0 - alpha - beta)
+    return {
+        "alpha": alpha,
+        "beta": beta,
+        "copies": copies,
+        "per_copy_loss_bound": per_copy,
+        "total_loss_bound": per_copy * copies,
+    }

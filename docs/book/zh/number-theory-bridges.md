@@ -11,9 +11,17 @@
 | **Family 384**（解析数论） | 2026-12-12 | 1 篇 | 任意数域 Dedekind $ζ_K(s)$ 的扩展黎曼猜想（ERH），含经典 RH、本原 Dirichlet $L$ 函数 GRH、有限阶 Hecke 与 Artin $L$ 函数 | **张量版 Stepanov–Bombieri 方法**：以有限域曲线上的重数法为模型，对素数做加权计数，并用张量取代单个行列式来给每个素数高重数（辅助素数 $q$ 与 $b^m \equiv b \pmod{q}$ 等细节出自论文正文，尚未逐条核对）。 |
 | **Family 385**（高次幂方程） | 2026-12-14 | 4 篇 | Beal 猜想（$x^i + y^j = z^k, i,j,k \ge 3 \implies \gcd(x,y,z) > 1$）、费马大定理新证（Lean 6 行推论）、正整数 Nagell–Ljunggren 方程、有理带符号 Catalan 方程、Erdős–Mollin–Walsh（EMW）三连续强幂数猜想 | 绕过有效 $abc$ 的 6 层指数塔，用同时阿代尔比较 + $A_{\mathrm{inf}}$ 绝对谱高度不等式 + 6 次/12 次覆叠（$U^6=1$）+ 爱森斯坦整数分解压出小常数界 $M < 2^{57}$。 |
 
+```figure
+fig-four-families
+```
+
 ## 为何有效 abc 不能直接秒杀 Beal？
 
 按 Darmon–Granville 的标准归约，对双曲签名（$1/i + 1/j + 1/k < 1$）的本原解套用 Family 383 的有效 $abc$（取 $ε = 1/42$），得到的统一上界是 6 层指数塔 $\mathrm{tow}_6(43 \cdot 10^{15})$，完全超出任何计算机穷举范围。Family 385 因此另行发展出不含次数误差项、常数很小的绝对谱高度不等式：至少两项为 4-full（素数 3 除外）时 $M < 2^{57}$，落入可穷举范围；余下的两立方情形在爱森斯坦整数环 $\mathbb{Z}[ζ_3]$ 中处理（4-full 本原和满足 $M < 2^{55}$，从而 $k \le 38$）。论文说明其证明不依赖上面这条 $abc$ 估计；另据 `openai/math` 的 `lean/docs/385.md`，Beal 的 Lean 证明走的又是与论文正文不同的路径。
+
+```figure
+fig-fermat-signatures
+```
 
 ## 罕见的同期对照实验：OpenAI ATG vs. Alpöge–Claude
 

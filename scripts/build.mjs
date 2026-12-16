@@ -37,13 +37,15 @@ export async function buildSite() {
   const [zh, en] = await Promise.all([loadLang('zh'), loadLang('en')]);
   const formalPath = path.join(root, 'lean/docs/formalization.json');
   const formalization = await exists(formalPath) ? JSON.parse(await fs.readFile(formalPath, 'utf8')) : null;
+  const auditsPath = path.join(root, 'content/audits.json');
+  const audits = await exists(auditsPath) ? JSON.parse(await fs.readFile(auditsPath, 'utf8')) : null;
 
   await fs.rm(distDir, {recursive: true, force: true});
   await fs.mkdir(distDir, {recursive: true});
   for (const file of await fs.readdir(path.join(root, 'web'))) {
     await fs.copyFile(path.join(root, 'web', file), path.join(distDir, file));
   }
-  const data = {config, formalization, zh, en};
+  const data = {config, formalization, audits, zh, en};
   await fs.writeFile(path.join(distDir, 'data.json'), JSON.stringify(data, null, 2) + '\n', 'utf8');
   await fs.writeFile(path.join(distDir, 'version.json'), JSON.stringify({
     repository: config.repository, template: config.template, commit: gitCommit(), builtAt: new Date().toISOString(),

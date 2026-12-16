@@ -37,6 +37,10 @@ The shared-label formula is forced: every compatible spectral system realizing t
 
 Formalization scope (per `lean/docs/379.md` in `openai/math`): Lean covers prices and the mean-width formula in Euclidean space of any finite dimension; the extension to infinite-dimensional real Hilbert spaces is not formalized.
 
+```figure
+fig-hull-absorption
+```
+
 ## Leaving Euclidean Flats: The CAT(0) Tripod and 9/4
 
 A crucial detail often glossed over in popular summaries is that **pure Euclidean flats only yield the trivial lower bound $\omega \ge 2$ for square matrix multiplication.**
@@ -53,3 +57,7 @@ $$\frac{6}{8/3} = \frac{9}{4} = 2.25$$
 **Where $8/3$ comes from.** Pass to the limit along tensor powers $T_n^{\otimes j} \simeq T_{n^j}$ in the inequality above: $\log_2 r / \log_2 n$ tends to $\omega$, so every price satisfies $D \ge \text{perimeter} / \omega$. The upper bound $\omega \le 9/4$ was already known (the paper cites OpenAI over $\mathbb{C}$ and Amanov–van den Berg–Zuiddam over every field), so on the unit-arm tripod $D \ge 6 / (9/4) = 8/3$: the value $8/3$ is the least shared-label rate compatible with the upper bound, and a tripod attaining it is the critical configuration. Conversely, under a strict saving $\omega < 9/4$ a tripod with $D = 8/3$ would give $\omega \ge 9/4$, a contradiction, so such a tripod **cannot occur**. The lower-bound proof exploits exactly this exclusion: a rectangular multiplication decoder first determines the limiting rate when one arm is long, the rigidity of polynomial multiplication carries the equality to three equal arms, and once the tripod is excluded the prices of sphere tensors synchronize, trivalent tensor networks can be compressed repeatedly, and the result contradicts a volume lower bound for testing distinctness in many independent lists.
 
 This repository only recomputes the arithmetic ($6 / (8/3) = 9/4$, $D \ge \text{perimeter} / \omega$ and planar half-perimeters); it does not reproduce the derivation of $D = 8/3$. See [Placed Tensors & Mean Width Pricing](#/algorithm/mean-width-pricing) and `atglab/mean_width.py`.
+
+```figure
+fig-rect-exponent
+```

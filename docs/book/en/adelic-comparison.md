@@ -23,6 +23,10 @@ where $\alpha = \log_2(1 + 3‖L‖_F / ‖Y‖_F)$ measures the norm error, $\b
 
 Apply this to $Y^{\otimes n}$: $D_{Y^{\otimes n}} = D_Y^n$ and $\mathcal{P}(Y^{\otimes n}) = n \cdot w(Y)$; divide by $n$. If $b_n / q_n \to 0$ and $‖L_n‖_F / ‖Y‖_F^n \to 0$ then $\alpha, \beta \to 0$, hence $\liminf_n \mathcal{P}(Z_n) / n \ge w(Y)$: the approximant costs at least $w(Y)$ per copy. If moreover $Z_n$ is a sum of $2^{o(n)}$ restrictions of products of wires, some product has weighted wire length at least $n \cdot w(Y) - o(n)$; for instance, sharing $n$ bits among the vertices of a unit equilateral triangle needs at least $3n/2 - o(n)$ bits of wire capacity in some summand. A bound of this kind survives the large conjugates that appear when a field trace is taken.
 
+```figure
+fig-two-error-decay
+```
+
 ## Step 2: Local Tensor Functionals and $\operatorname{soft}_w$ Direct Sums
 
 In *Simultaneous adelic comparison and arithmetic tensor geometry* (December 14, 2026), a **tensor functional** $Π$ assigns a real number to every nonzero placed tensor and $-\infty$ to zero tensors, obeying three rules:
@@ -34,6 +38,10 @@ In *Simultaneous adelic comparison and arithmetic tensor geometry* (December 14,
 $$\operatorname{soft}_w(a_1, \dots, a_m) = w \cdot \ln \sum_{j=1}^{m} \exp(a_j / w)$$
 
 At $w = 0$ (a single point) it is defined as $\max_j a_j$; for $m$ equal terms it gives $a + w \ln m$.
+
+```figure
+fig-softw-curve
+```
 
 ## Step 3: Simultaneous Adelic Comparison (Tensor Product Formula)
 

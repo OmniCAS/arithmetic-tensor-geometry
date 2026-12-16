@@ -12,6 +12,7 @@ import {fileURLToPath} from 'node:url';
 import {buildSite} from './build.mjs';
 import {mathHTML, inlineHTML} from '../web/lib.js';
 import {LAB_PRESETS} from '../web/lab.js';
+import {KNOWN_FIGURES} from '../web/diagrams.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = await buildSite();
@@ -109,6 +110,9 @@ async function checkLocale(locale, tag) {
         if ((row.match(/<td>/g) || []).length !== cols) fail(`[${tag}] article ${a.id}: a table row does not have ${cols} cells (a "|" inside a cell?)`);
       }
     }
+    for (const m of a.html.matchAll(/data-figure="([^"]+)"/g)) {
+      if (!KNOWN_FIGURES.has(m[1])) fail(`[${tag}] article ${a.id}: unknown figure "${m[1]}"`);
+    }
     for (const href of hrefsOf(a.html)) {
       if (href.startsWith('#/')) { if (!routeExists(href)) fail(`[${tag}] article ${a.id}: no such page ${href}`); }
       else if (!/^https:\/\//.test(href)) fail(`[${tag}] article ${a.id}: link is neither internal nor https: ${href}`);
@@ -171,6 +175,7 @@ for (const a of zh.articles) {
   const shape = art => ({
     headings: art.toc.map(t => t.level),
     display: (art.html.match(/<div class="math-display">/g) || []).length,
+    figures: [...art.html.matchAll(/data-figure="([^"]+)"/g)].map(m => m[1]),
     tables: [...art.html.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m => (m[1].match(/<tr>/g) || []).length),
     internal: hrefsOf(art.html).filter(h => h.startsWith('#/')).sort(),
     external: hrefsOf(art.html).filter(h => !h.startsWith('#/')).sort(),
@@ -210,6 +215,18 @@ else {
     }
     if (['certified', 'proved'].includes(item.status) && item.lean.some(d => d.hasSorry)) fail(`formalization ${item.id}: ${item.status} but contains sorry`);
     for (const decl of item.lean) if (!(await exists(path.join(form.leanDir, decl.file)))) fail(`formalization ${item.id}: missing ${decl.file}`);
+  }
+}
+
+// ---------- audits data ----------
+if (!data.audits?.items?.length) fail('content/audits.json is missing or empty');
+else {
+  for (const item of data.audits.items) {
+    if (!item.id || !item.titleZh || !item.titleEn || !/^https:\/\//.test(item.url || '')) fail(`audits ${item.id}: missing fields or invalid url`);
+    for (const field of [item.titleZh, item.titleEn, item.noteZh, item.noteEn]) {
+      const hit = plainResidue(field);
+      if (hit) fail(`audits ${item.id}: plain-text field keeps "${hit}"`);
+    }
   }
 }
 

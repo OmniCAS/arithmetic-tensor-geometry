@@ -15,6 +15,10 @@ Popular coverage often claims that Lean "cannot guarantee there are no hidden bu
 
 ## Independent Multi-Kernel Audit Ledger (Andrew Sutherland, MIT — Checked 2026-12-16)
 
+```figure
+fig-audit-dashboard
+```
+
 The figures below are transcribed from the public audit pages maintained by MIT computational number theorist Andrew Sutherland (192-core AWS machines; every step that runs proof code runs in a sandbox without network access; orchestrated with Claude Code; `Lean v4.34.1`, `Mathlib d13f23b7`). The Status column is each page's headline; the per-check results are on the pages:
 
 | Audit Page (`math.mit.edu/~drew/`) | Source & Family | Modules | Lean Lines | Status | Statement Alignment Notes |

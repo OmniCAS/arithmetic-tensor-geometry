@@ -23,6 +23,10 @@ $$(1 - \alpha - \beta)(\mathcal{P}(Y) - \mathcal{P}(Z)) \le (\alpha + \beta) \op
 
 把它用到 $Y^{\otimes n}$ 上：$D_{Y^{\otimes n}} = D_Y^n$，$\mathcal{P}(Y^{\otimes n}) = n \cdot w(Y)$，两边除以 $n$。只要 $b_n / q_n \to 0$ 且 $‖L_n‖_F / ‖Y‖_F^n \to 0$，就有 $\alpha, \beta \to 0$，于是 $\liminf_n \mathcal{P}(Z_n) / n \ge w(Y)$：近似项每份的谱代价不低于 $w(Y)$。若 $Z_n$ 还是 $2^{o(n)}$ 个导线乘积的限制之和，则其中某个乘积的加权导线长度至少为 $n \cdot w(Y) - o(n)$；例如在单位等边三角形三顶点间共享 $n$ 比特，某个求和项至少需要 $3n/2 - o(n)$ 比特的导线容量。这样的下界才经得起数论中取域迹（field trace）时共轭分量的大幅波动。
 
+```figure
+fig-two-error-decay
+```
+
 ## 第二步：带温度的直和规则与局部张量泛函
 
 在《Simultaneous adelic comparison and arithmetic tensor geometry》（Dec 14）中，一个**张量泛函** $Π$ 给非零放置张量赋予实数、给零张量赋予 $-\infty$，满足三条规则：
@@ -34,6 +38,10 @@ $$(1 - \alpha - \beta)(\mathcal{P}(Y) - \mathcal{P}(Z)) \le (\alpha + \beta) \op
 $$\operatorname{soft}_w(a_1, \dots, a_m) = w \cdot \ln \sum_{j=1}^{m} \exp(a_j / w)$$
 
 当 $w = 0$（单点）时定义为 $\max_j a_j$；当各项相等时恰好给出 $a + w \ln m$。
+
+```figure
+fig-softw-curve
+```
 
 ## 第三步：同时阿代尔比较定理（高阶张量乘积公式）
 

@@ -15,6 +15,10 @@
 
 ## MIT Andrew Sutherland 独立多内核审计台账（截至 2026-12-16）
 
+```figure
+fig-audit-dashboard
+```
+
 以下数据转录自 MIT 计算数论学家 Andrew Sutherland 维护的公开审计页面（192 核 AWS 机器，运行证明代码的步骤都在无网沙箱内，借 Claude Code 编排，`Lean v4.34.1` / `Mathlib d13f23b7`）。“状态”一列是各页面的总括结论，逐项检查以页面为准：
 
 | 审计项目（`math.mit.edu/~drew/`） | 来源与家族 | 模块数 | Lean 行数 | 当前状态 | 关键声明对齐 |

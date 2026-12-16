@@ -108,23 +108,39 @@ export function renderMarkdown(source) {
       continue;
     }
 
-    if (/^\s*[-*]\s+/.test(line)) {
+    const listMatch = l => {
+      const u = l.match(/^(\s*)[-*]\s+(.*)$/);
+      if (u) return {indent: u[1].length, ordered: false, text: u[2].trim()};
+      const o = l.match(/^(\s*)\d+\.\s+(.*)$/);
+      if (o) return {indent: o[1].length, ordered: true, text: o[2].trim()};
+      return null;
+    };
+    const parseList = baseIndent => {
+      const first = listMatch(lines[i]);
+      const tag = first.ordered ? 'ol' : 'ul';
       const items = [];
-      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^\s*[-*]\s+/, '').trim());
+      while (i < lines.length) {
+        const m = listMatch(lines[i]);
+        if (!m || m.indent < baseIndent) break;
+        if (m.indent > baseIndent) {
+          if (items.length) items[items.length - 1].children.push(parseList(m.indent));
+          else break;
+          continue;
+        }
+        if (m.ordered !== first.ordered) break;
+        items.push({text: m.text, children: []});
         i++;
+        while (i < lines.length) {
+          const next = listMatch(lines[i]);
+          if (next && next.indent > baseIndent) items[items.length - 1].children.push(parseList(next.indent));
+          else break;
+        }
       }
-      out.push(`<ul>${items.map(it => `<li>${inlineHTML(it)}</li>`).join('')}</ul>`);
-      continue;
-    }
+      return `<${tag}>${items.map(it => `<li>${inlineHTML(it.text)}${it.children.join('')}</li>`).join('')}</${tag}>`;
+    };
 
-    if (/^\s*\d+\.\s+/.test(line)) {
-      const items = [];
-      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^\s*\d+\.\s+/, '').trim());
-        i++;
-      }
-      out.push(`<ol>${items.map(it => `<li>${inlineHTML(it)}</li>`).join('')}</ol>`);
+    if (listMatch(line)) {
+      out.push(parseList(listMatch(line).indent));
       continue;
     }
 

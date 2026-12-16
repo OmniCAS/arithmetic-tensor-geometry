@@ -4,6 +4,10 @@ Arithmetic Tensor Geometry (ATG) emerged across November–December 2026 inside 
 
 Evaluating what is genuinely original requires separating **inherited human mathematical foundations** from **new mid- and high-level structures introduced by the model**.
 
+```figure
+fig-genealogy-timeline
+```
+
 ## Five Human Mathematical Foundations
 
 Inspecting the bibliographies of the six foundational preprints shows that every low-level building block rests on deep human literature:

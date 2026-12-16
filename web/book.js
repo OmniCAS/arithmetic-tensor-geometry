@@ -1,10 +1,104 @@
-// Book model, home, contents, standalone algorithm pages (with concrete diagrams & optional Lean card), articles.
+// Book model, home, knowledge map, mechanism pages, theory chapters, notation sidebars, and inline figure hydration.
 import {escapeHTML as e, inlineHTML, mathHTML, routeURL, githubBlobURL} from './lib.js';
 import {isEn, tr} from './i18n.js';
-import {algorithmDiagramHTML} from './diagrams.js';
+import {
+  algorithmDiagramHTML,
+  miniDiagramHTML,
+  homeArchitectureHTML,
+  knowledgeMapDAGHTML,
+  figureHTML,
+  FIGURE_TRIANGLE,
+  FIGURE_SMITH,
+} from './diagrams.js';
+import {meanWidth2D, tripodRatio, smithAdelic, twoLayer} from './lab-core.js';
 
 const ORDINALS = ['一', '二', '三', '四', '五', '六'];
 const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+// Per-chapter metadata: related mechanisms, lab preset, and notation glossary for the right sidebar.
+const ARTICLE_META = {
+  genealogy: {
+    mechanisms: ['mean-width-pricing', 'adelic-smith-comparison'],
+    lab: 'mean-width',
+    notation: [
+      ['\\omega', '矩阵乘法指数（下界与上界焦点 9/4）', 'Matrix multiplication exponent (focus 9/4)'],
+      ['\\Delta_S(q)', '点集 S 上的 q 值共享标签张量', 'q-valued shared-label tensor on S'],
+      ['A_{\\mathrm{inf}}', 'Fontaine 混合特征周期环', 'Fontaine mixed-characteristic period ring'],
+    ],
+  },
+  'euclidean-cat0': {
+    mechanisms: ['mean-width-pricing'],
+    lab: 'rect-softw',
+    notation: [
+      ['W(S)', '归一化平均宽度（平面即半周长 P/2）', 'Normalized mean width (planar half-perimeter P/2)'],
+      ['H(T)', '张量价格（log₂ 对数约定）', 'Tensor price (base-2 logarithm)'],
+      ['D', '三点共享标签每比特价格率（临界 8/3）', '3-way shared-label rate (critical 8/3)'],
+      ['\\omega(a,b,c)', '矩形矩阵乘法指数（对偶 α = 1/2）', 'Rectangular exponent (dual α = 1/2)'],
+    ],
+  },
+  'adelic-comparison': {
+    mechanisms: ['adelic-smith-comparison'],
+    lab: 'adelic',
+    notation: [
+      ['\\mathcal{P}(Y)', '全平面价格系统上的上确界', 'Supremum over all planar price systems'],
+      ['\\alpha, \\beta', '实范数误差与分母/同余位比 b/(b+q)', 'Norm error α and bit ratio β = b/(b+q)'],
+      ['\\operatorname{soft}_w', '带温度 w 的直和聚合函数', 'Temperature-w direct-sum aggregator'],
+      ['P_\\lambda, H', 'p 处尺度 λ 局部泛函与几何泛函', 'Scale-λ local functional at p & geometric H'],
+    ],
+  },
+  'number-theory-bridges': {
+    mechanisms: ['spectral-height-beal', 'adelic-smith-comparison'],
+    lab: 'spectral-height',
+    notation: [
+      ['\\operatorname{rad}(abc)', '无平方因子素因子乘积', 'Squarefree product of prime divisors'],
+      ['\\mathrm{tow}_h(t)', 'h 层指数塔函数', 'Height-h exponential tower function'],
+      ['P(T)', '整除 T 的所有素数之积', 'Product of primes dividing T'],
+      ['(c_v, d_v)', 'Fontaine 两层局部赋值与提升层', 'Fontaine two-layer valuation & lift depth'],
+    ],
+  },
+  'verification-audit': {
+    mechanisms: ['spectral-height-beal', 'mean-width-pricing'],
+    lab: 'spectral-height',
+    notation: [
+      ['\\text{stated}', '本地参考声明（含 sorry，非证明）', 'Local reference statement (contains sorry)'],
+      ['\\text{Comparator}', '核验解答定理与挑战陈述逐字一致', 'Checks solution statement matches challenge'],
+      ['\\text{3 axioms}', 'propext, Classical.choice, Quot.sound', 'propext, Classical.choice, Quot.sound'],
+    ],
+  },
+};
+
+const ALG_NOTATION = {
+  'mean-width-pricing': [
+    ['W(S)', '凸包半周长 P(conv S)/2', 'Convex-hull half-perimeter P(conv S)/2'],
+    ['H(\\Delta_S(q))', '共享标签价格 W(S) log₂ q', 'Shared-label price W(S) log₂ q'],
+    ['D', '三脚架共享率（临界 8/3）', 'Tripod shared rate (critical 8/3)'],
+  ],
+  'adelic-smith-comparison': [
+    ['d_1,\\dots,d_q', '整矩阵非零 Smith 不变因子', 'Nonzero Smith invariant factors'],
+    ['|d_j|_p', 'p-adic 绝对值（vₚ 越大越小）', 'p-adic absolute value'],
+    ['\\|T\\|_F', 'Frobenius 范数 √(∑ Tᵢⱼ²)', 'Frobenius norm'],
+  ],
+  'spectral-height-beal': [
+    ['c_v', '非分歧处普通深度 m ln p', 'Ordinary unramified depth m ln p'],
+    ['d_v', '一阶提升深度（m=1 时为 0）', 'First-order lift depth (0 at m=1)'],
+    ['b_T(c,d)', 'Theorem 1.1 局部谱高度贡献', 'Theorem 1.1 local spectral contribution'],
+  ],
+};
+
+function hydrateFigures(html, data) {
+  return html.replace(/<div class="figure" data-figure="([^"]+)"><\/div>/g, (whole, id) => {
+    const rendered = figureHTML(id, data);
+    return rendered || whole;
+  });
+}
+
+function notationCardHTML(entries) {
+  if (!entries?.length) return '';
+  return `<section class="aside-card">
+    <h4>${e(tr('本页核心记号', 'Key Notation'))}</h4>
+    <dl class="notation-mini">${entries.map(([sym, zh, en]) => `<div><dt><span class="math">${mathHTML(sym)}</span></dt><dd>${e(tr(zh, en))}</dd></div>`).join('')}</dl>
+  </section>`;
+}
 
 export function bookModel(data) {
   const en = isEn();
@@ -88,38 +182,81 @@ function optionalLeanCard(formalization, targetKey) {
   </section>`;
 }
 
+function evidenceStripHTML(data) {
+  const localStated = data.formalization?.summary?.stated ?? 0;
+  const auditItems = data.audits?.items || [];
+  const passAudits = auditItems.filter(i => i.status === 'pass').length;
+  const flaggedAudits = auditItems.filter(i => !i.reconciled).length;
+  const cells = [
+    {k: tr('1. 数学状态', '1. Math Status'), v: tr('2026.11–12 预印本（未同行评审）', 'Nov–Dec 2026 preprints (unrefereed)'), tone: 'neutral', href: '#/read/genealogy'},
+    {k: tr('2. MIT 外部审计', '2. MIT Audits'), v: tr(`${passAudits} 项全过 · ${flaggedAudits} 项待对账`, `${passAudits} all-pass · ${flaggedAudits} flagged`), tone: 'warn', href: '#/read/verification-audit'},
+    {k: tr('3. 本地 Lean 4', '3. Local Lean 4'), v: tr(`${localStated} 条 stated（0 本地证明）`, `${localStated} stated (0 proved locally)`), tone: 'neutral', href: '#/algorithm/spectral-height-beal'},
+    {k: tr('4. 数值核验', '4. Numerics'), v: tr('atglab ↔ 浏览器 62 组向量对齐', 'atglab ↔ Browser 62 shared vectors'), tone: 'ok', href: '#/lab'},
+  ];
+  return `<section class="evidence-strip" aria-label="${e(tr('四维证据口径速览', 'Four-dimensional evidence overview'))}">
+    ${cells.map(c => `<a class="ev-cell ev-${c.tone}" href="${e(c.href)}"><span class="ev-k">${e(c.k)}</span><strong class="ev-v">${e(c.v)}</strong></a>`).join('')}
+  </section>`;
+}
+
 export function homeHTML(model, data) {
   const h = data.home;
   const block = txt => String(txt || '').split(/\n\n+/).map(p => (p.startsWith('$$') ? inlineHTML(p) : `<p>${inlineHTML(p)}</p>`)).join('');
   return `<div class="page home">
-    <section>
+    <section class="home-hero">
       <p class="home-kicker">${e(h.kicker)}</p>
       <h1>${e(h.title)}</h1>
       <div class="home-statement">${block(h.statement)}</div>
-      <p>${inlineHTML(h.about)}</p>
+      <p class="home-about">${inlineHTML(h.about)}</p>
       <div class="actions">${h.actions.map(a => `<a class="button${a.primary ? ' primary' : ''}" href="${e(a.href)}">${e(a.label)}</a>`).join('')}</div>
+      ${evidenceStripHTML(data)}
+    </section>
+    <section>
+      <h2 class="home-title">${e(tr('体系总览与依赖结构', 'System Architecture & Dependency Flow'))}</h2>
+      ${homeArchitectureHTML()}
     </section>
     <section class="home-standing">
       <h2>${e(h.standingTitle)}</h2>
-      <dl class="home-facts">${h.standing.map(f => `<div><dt>${inlineHTML(f.figure)}</dt><dd>${inlineHTML(f.text)}</dd></div>`).join('')}</dl>
+      <dl class="home-facts">${h.standing.map(f => `<div class="standing-card"><dt>${inlineHTML(f.figure)}</dt><dd>${inlineHTML(f.text)}</dd></div>`).join('')}</dl>
     </section>
     <section>
       <h2 class="home-title">${e(h.doorsTitle)}</h2>
-      <div class="home-doors">${h.doors.map(d => `<a class="home-door" href="${e(d.href)}"><span class="home-door-label">${e(d.label)}</span><strong>${e(d.title)}</strong><span class="home-door-text">${e(d.text)}</span></a>`).join('')}</div>
+      <div class="home-doors">${h.doors.map(d => `<a class="home-door" href="${e(d.href)}"><span class="home-door-label">${e(d.label)}</span><strong>${e(d.title)}</strong><span class="home-door-text">${e(d.text)}</span><span class="door-arrow">${e(tr('进入板块 →', 'Open section →'))}</span></a>`).join('')}</div>
     </section>
   </div>`;
 }
 
 export function contentsHTML(model, data) {
-  return `<header class="chapter-head"><h1>${e(tr('知识地图', 'Knowledge Map'))}</h1><p class="chapter-lead">${e(tr('三部分按依赖顺序排列：先分清人类已有地基与新建结构并建立欧氏 / CAT(0) 张量谱几何，再逐个拆解三个可手算的机制，最后看数论应用与外部 Lean 审计。', 'Three parts in dependency order: separate inherited foundations from new structures and set up Euclidean / CAT(0) tensor geometry, then take three hand-computable mechanisms apart, then turn to the number-theory applications and the external Lean audits.'))}</p></header>
-    ${model.parts.map(p => `<section id="part-${e(p.id)}">
-      <h2>${e(`${p.label} ${p.title}`)}</h2>
+  const figCountOf = art => ((art?.html || '').match(/data-figure="/g) || []).length;
+  return `<header class="chapter-head">
+      <h1>${e(tr('知识地图', 'Knowledge Map'))}</h1>
+      <p class="chapter-lead">${e(tr('三部分按依赖顺序排列：先分清人类已有地基与新建结构并建立欧氏 / CAT(0) 张量谱几何，再逐个拆解三个可手算的机制，最后看数论应用与外部 Lean 审计。', 'Three parts in dependency order: separate inherited foundations from new structures and set up Euclidean / CAT(0) tensor geometry, then take three hand-computable mechanisms apart, then turn to the number-theory applications and the external Lean audits.'))}</p>
+    </header>
+    ${knowledgeMapDAGHTML(model)}
+    ${model.parts.map(p => `<section id="part-${e(p.id)}" class="map-part-sec">
+      <div class="map-part-head">
+        <h2>${e(`${p.label} ${p.title}`)}</h2>
+        <span class="badge">${p.chapters.length} ${e(tr('节', 'items'))}</span>
+      </div>
       <p class="quiet">${e(p.intro)}</p>
       <div class="card-grid">${p.chapters.map(ch => {
-        const desc = ch.kind === 'algorithm'
-          ? data.algorithms.find(a => a.id === ch.ref)?.intuition || ''
-          : data.articles.find(a => a.id === ch.ref)?.summary || '';
-        return `<a class="card-link" href="${e(ch.href)}"><span class="quiet">${e(ch.label)}</span><h3>${e(ch.title)}</h3><p>${inlineHTML(desc)}</p></a>`;
+        const isAlg = ch.kind === 'algorithm';
+        const alg = isAlg ? data.algorithms.find(a => a.id === ch.ref) : null;
+        const art = !isAlg ? data.articles.find(a => a.id === ch.ref) : null;
+        const desc = isAlg ? (alg?.intuition || '') : (art?.summary || '');
+        const figs = isAlg ? 1 : figCountOf(art);
+        const typeLbl = isAlg ? tr('核心机制', 'Mechanism') : ch.ref === 'verification-audit' ? tr('审计与证据', 'Audit') : tr('理论章', 'Chapter');
+        return `<a class="card-link map-card" href="${e(ch.href)}">
+          <div class="card-top-row">
+            <span class="quiet">${e(ch.label)}</span>
+            <div class="card-pills">
+              <span class="badge">${e(typeLbl)}</span>
+              ${figs ? `<span class="badge">${figs} ${e(tr('图示', figs === 1 ? 'figure' : 'figures'))}</span>` : ''}
+              ${isAlg ? `<span class="badge">${e(tr('可试算', 'Lab'))}</span>` : ''}
+            </div>
+          </div>
+          <h3>${e(ch.title)}</h3>
+          <p>${inlineHTML(desc)}</p>
+        </a>`;
       }).join('')}</div>
     </section>`).join('')}`;
 }
@@ -128,12 +265,58 @@ export function algorithmsIndexHTML(model, data) {
   return `<header class="chapter-head">
       <div class="crumbs"><a href="#/">${e(tr('首页', 'Home'))}</a> › ${e(tr('核心机制', 'Mechanisms'))}</div>
       <h1>${e(tr('算术张量几何核心机制索引', 'Core Mechanisms & Calculators'))}</h1>
-      <p class="chapter-lead">${e(tr('每个机制配有具体几何或数值示意 SVG、数学公式、伪代码、atglab 复算手算小例与 GitHub 源码直链。', 'Each mechanism page includes a concrete geometric/numerical SVG, formulas, pseudocode, worked example verified by atglab, and direct GitHub source link.'))}</p>
+      <p class="chapter-lead">${e(tr('每个机制配有由 lab-core.js 实时生成的数学几何/数值 SVG、核心陈述、伪代码、atglab 复算手算小例与 GitHub 源码直链。', 'Each mechanism page includes a concrete geometric/numerical SVG computed via lab-core.js, core statements, pseudocode, worked example verified by atglab, and direct GitHub source link.'))}</p>
     </header>
-    <div class="card-grid">${data.algorithms.map(a => {
+    <div class="card-grid alg-index-grid">${data.algorithms.map(a => {
       const ch = model.chapter('algorithm', a.id);
-      return `<a class="card-link" href="#/algorithm/${e(a.id)}"><div class="badges"><span class="badge">${e(a.kind)}</span><span class="badge" title="${e(tr('一手来源（不是验证状态）', 'Primary source (not a verification status)'))}">${e(a.maturity)}</span></div><h3>${e(a.title)}</h3><p>${inlineHTML(a.intuition)}</p><p class="quiet">${e(ch?.label || '')} · ${e(tr('阅读 →', 'Read →'))}</p></a>`;
+      const thumb = miniDiagramHTML(a.id);
+      const previewFormula = a.math?.[0]?.formula ? `<div class="alg-preview-math">${mathHTML(a.math[0].formula)}</div>` : '';
+      return `<article class="card alg-index-card">
+        <a class="alg-card-main" href="#/algorithm/${e(a.id)}">
+          <div class="badges"><span class="badge">${e(a.kind)}</span><span class="badge" title="${e(tr('一手来源（不是验证状态）', 'Primary source (not a verification status)'))}">${e(a.maturity)}</span></div>
+          <h3>${e(a.title)}</h3>
+          ${thumb ? `<div class="mini-svg-wrap">${thumb}</div>` : ''}
+          ${previewFormula}
+          <p class="quiet">${inlineHTML(a.intuition)}</p>
+        </a>
+        <div class="alg-card-foot">
+          <a class="text-button" href="#/algorithm/${e(a.id)}">${e(ch?.label || '')} · ${e(tr('进入机制页 →', 'Read page →'))}</a>
+          <a class="button secondary btn-sm" href="${e(routeURL('/lab', {preset: a.labPreset}))}">${e(tr('交互试算 →', 'Try in Lab →'))}</a>
+        </div>
+      </article>`;
     }).join('')}</div>`;
+}
+
+function algorithmMetricsHTML(id) {
+  if (id === 'mean-width-pricing') {
+    const tri = meanWidth2D(FIGURE_TRIANGLE);
+    const tripod = tripodRatio();
+    return `<div class="kpi-strip">
+      <div class="kpi-tile"><span class="kpi-val">${tri.meanWidth.toFixed(2)}</span><span class="kpi-lbl">${e(tr('单位三角形 W(S)', 'Unit triangle W(S)'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${(tri.perimeter / tri.meanWidth).toFixed(2)}</span><span class="kpi-lbl">${e(tr('欧氏平直比值', 'Euclidean ratio'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">8/3</span><span class="kpi-lbl">${e(tr('三脚架临界共享率', 'Critical tripod rate'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${tripod.ratio.toFixed(2)}</span><span class="kpi-lbl">${e(tr('临界比值 9/4', 'Critical ratio 9/4'))}</span></div>
+    </div>`;
+  }
+  if (id === 'adelic-smith-comparison') {
+    const r = smithAdelic(FIGURE_SMITH.factors, FIGURE_SMITH.lambda);
+    return `<div class="kpi-strip">
+      <div class="kpi-tile"><span class="kpi-val">${r.totalLoss.toFixed(4)}</span><span class="kpi-lbl">${e(tr('总谱损失（diag 1,12,360）', 'Total loss (diag 1,12,360)'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${r.jensenBound.toFixed(4)}</span><span class="kpi-lbl">${e(tr('Jensen 中间界', 'Jensen bound'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${r.sharpArchBound.toFixed(4)}</span><span class="kpi-lbl">${e(tr('锐化界 λ ln(‖T‖/√q)', 'Sharp bound'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${r.archBound.toFixed(4)}</span><span class="kpi-lbl">${e(tr('阿基米德界 λ ln‖T‖', 'Archimedean bound'))}</span></div>
+    </div>`;
+  }
+  if (id === 'spectral-height-beal') {
+    const m1 = twoLayer(5, 1, 2), m3 = twoLayer(5, 3, 2), m5 = twoLayer(5, 5, 2), r3 = twoLayer(5, 3, 3);
+    return `<div class="kpi-strip">
+      <div class="kpi-tile"><span class="kpi-val">${m1.ratio.toFixed(2)}</span><span class="kpi-lbl">${e(tr('单零点 m=1（无贡献）', 'Simple zero m=1'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${m3.ratio.toFixed(2)}</span><span class="kpi-lbl">${e(tr('三重零点 b₂/ln 5', 'Triple zero b₂/ln 5'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${m5.ratio.toFixed(2)}</span><span class="kpi-lbl">${e(tr('p|m 处 m=5（b₂/ln 5）', 'p|m at m=5 (b₂/ln 5)'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${r3.ratio.toFixed(2)}</span><span class="kpi-lbl">${e(tr('全实 T=3（m=3）', 'Totally real T=3 (m=3)'))}</span></div>
+    </div>`;
+  }
+  return '';
 }
 
 export function algorithmPageHTML(model, data, id) {
@@ -153,32 +336,58 @@ export function algorithmPageHTML(model, data, id) {
       <div class="badges"><span class="badge">${e(alg.kind)}</span><span class="badge" title="${e(tr('一手来源（不是验证状态）', 'Primary source (not a verification status)'))}">${e(alg.maturity)}</span></div>
       <p class="chapter-lead">${inlineHTML(alg.intuition)}</p>
       <div class="actions">
-        <a class="button primary" href="${e(routeURL('/lab', {preset: alg.labPreset}))}">${e(tr('在实验台试算 →', 'Try in Lab →'))}</a>
+        <a class="button primary" href="${e(routeURL('/lab', {preset: alg.labPreset}))}">${e(tr('在交互实验台试算 →', 'Open in Interactive Lab →'))}</a>
         <a class="button secondary" href="${e(ghUrl)}" target="_blank" rel="noopener noreferrer">${e(tr('GitHub 源码 ↗', 'Source on GitHub ↗'))}</a>
       </div>
     </header>`
+    + algorithmMetricsHTML(id)
     + (diagram ? sec('diagram', tr('数学几何 / 数值直观图', 'Visual Intuition'), diagram) : '')
     + sec('math', tr('核心数学陈述', 'Core Statements'), alg.math.map(m => `<div class="card"><h3>${inlineHTML(m.label)}</h3><div class="math-display">${mathHTML(m.formula)}</div><p>${inlineHTML(m.explanation)}</p></div>`).join(''))
-    + sec('pseudocode', tr('伪代码', 'Pseudocode'), `<div class="pseudocode-card"><div class="pseudocode-head"><span>${e(tr('伪代码', 'Pseudocode'))}</span><button type="button" class="text-button" data-copy-pseudo>${e(tr('复制', 'Copy'))}</button></div><pre><code>${e(alg.pseudocode)}</code></pre></div>`)
+    + sec('pseudocode', tr('计算配方 / 伪代码', 'Computational Recipe / Pseudocode'), `<div class="pseudocode-card"><div class="pseudocode-head"><span>${e(alg.githubPath)}</span><button type="button" class="text-button" data-copy-pseudo>${e(tr('复制', 'Copy'))}</button></div><pre><code>${e(alg.pseudocode)}</code></pre></div>`)
     + sec('steps', tr('执行步骤', 'Steps'), `<ol>${alg.steps.map(s => `<li><strong>${e(s.title)}</strong>${e(tr('：', ': '))}${inlineHTML(s.body)}</li>`).join('')}</ol>`)
-    + sec('example', tr('步进手算演示', 'Worked Example'), `<div class="ch-example" data-stepper><p><strong>${inlineHTML(alg.example.input)}</strong></p><div class="stepper-bar"><button type="button" class="button secondary" data-step-prev>← ${e(tr('上一步', 'Prev'))}</button><button type="button" class="button secondary" data-step-next>${e(tr('下一步', 'Next'))} →</button><button type="button" class="text-button" data-step-all>${e(tr('全部显示', 'Show all'))}</button><span class="stepper-status" data-step-status>${e(isEn() ? `${stepLen} steps` : `共 ${stepLen} 步`)}</span></div><ol class="stepper-list">${alg.example.walkthrough.map((l, i) => `<li data-step-item="${i}">${inlineHTML(l)}</li>`).join('')}</ol><p><strong>${e(tr('结果：', 'Result: '))}</strong>${inlineHTML(alg.example.result)}</p><p class="quiet"><strong>${e(tr('核对：', 'Check: '))}</strong>${inlineHTML(alg.example.verification)}</p></div>`)
+    + sec('example', tr('步进手算演示', 'Worked Example'), `<div class="ch-example" data-stepper><p><strong>${inlineHTML(alg.example.input)}</strong></p><div class="stepper-bar"><button type="button" class="button secondary" data-step-prev>← ${e(tr('上一步', 'Prev'))}</button><button type="button" class="button secondary" data-step-next>${e(tr('下一步', 'Next'))} →</button><button type="button" class="text-button" data-step-all>${e(tr('全部显示', 'Show all'))}</button><span class="stepper-status" data-step-status>${e(isEn() ? `${stepLen} steps` : `共 ${stepLen} 步`)}</span></div><div class="stepper-progress"><div class="stepper-progress-bar" data-step-bar style="width:100%"></div></div><ol class="stepper-list">${alg.example.walkthrough.map((l, i) => `<li data-step-item="${i}">${inlineHTML(l)}</li>`).join('')}</ol><p><strong>${e(tr('结果：', 'Result: '))}</strong>${inlineHTML(alg.example.result)}</p><p class="quiet"><strong>${e(tr('核对：', 'Check: '))}</strong>${inlineHTML(alg.example.verification)}</p></div>`)
     + sec('io', tr('输入、输出与适用条件', 'Input, Output & Conditions'), `<dl class="ch-facts"><dt>${e(tr('输入', 'Input'))}</dt><dd>${inlineHTML(alg.input)}</dd><dt>${e(tr('输出', 'Output'))}</dt><dd>${inlineHTML(alg.output)}</dd><dt>${e(tr('适用条件', 'Conditions'))}</dt><dd>${inlineHTML(alg.conditions)}</dd></dl>`)
     + sec('pitfalls', tr('常见误读与适用边界', 'Pitfalls & Scope'), `<ul>${alg.pitfalls.map(p => `<li>${inlineHTML(p)}</li>`).join('')}</ul>`)
     + ((alg.sources || []).length ? sec('sources', tr('一手出处', 'Primary Sources'), `<ul>${alg.sources.map(src => `<li>${inlineHTML(src)}</li>`).join('')}</ul><p class="quiet">${e(tr('出处核对日期', 'Sources checked on'))} ${e(data.config.checkedAt || '')}${e(tr('；预印本，未经同行评审。', '; preprints, not peer reviewed.'))}</p>`) : '')
     + leanCard
     + pagerHTML(model, ch);
 
-  const aside = `<section><h4>${e(tr('本页导航', 'On this page'))}</h4><ul class="book-links">${sections.map(([k, t]) => `<li><a href="${e(routeURL(`/algorithm/${id}`, {section: k}))}">${e(t)}</a></li>`).join('')}</ul></section>`;
+  const aside = `<section><h4>${e(tr('本页导航', 'On this page'))}</h4><ul class="book-links">${sections.map(([k, t]) => `<li><a href="${e(routeURL(`/algorithm/${id}`, {section: k}))}">${e(t)}</a></li>`).join('')}</ul></section>`
+    + notationCardHTML(ALG_NOTATION[id]);
   return {html, aside, chapter: ch, title: `${ch.label} ${alg.title}`};
 }
 
 export function articlePageHTML(model, data, id) {
   const art = data.articles.find(a => a.id === id), ch = model.chapter('article', id);
   if (!art) return null;
-  const body = renumberLinks(model, art.html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, ''));
-  const aside = `<section><h4>${e(tr('本章目录', 'Contents'))}</h4><ul class="book-links">${(art.toc || []).filter(t => t.level === 2).map(t => `<li><a href="${e(routeURL(`/read/${id}`, {section: t.id}))}">${inlineHTML(t.title)}</a></li>`).join('')}</ul></section>`;
+  const rawBody = renumberLinks(model, art.html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, ''));
+  const body = hydrateFigures(rawBody, data);
+  const figCount = (rawBody.match(/data-figure="/g) || []).length;
+  const wordEst = isEn() ? Math.max(2, Math.round((art.text || '').split(/\s+/).length / 210)) : Math.max(2, Math.round((art.text || '').length / 420));
+  const meta = ARTICLE_META[id] || {};
+  const relatedAlgs = (meta.mechanisms || []).map(mid => data.algorithms.find(a => a.id === mid)).filter(Boolean);
+
+  const metaBar = `<div class="chapter-meta-bar">
+    <span class="badge">${e(ch?.part.label || '')}</span>
+    <span class="badge">${e(isEn() ? `~${wordEst} min read` : `预计阅读 ${wordEst} 分钟`)}</span>
+    ${figCount ? `<span class="badge">${figCount} ${e(tr('张可视化图示', figCount === 1 ? 'visual figure' : 'visual figures'))}</span>` : ''}
+    ${meta.lab ? `<a class="badge meta-jump" href="${e(routeURL('/lab', {preset: meta.lab}))}">${e(tr('打开关联实验 →', 'Open related lab →'))}</a>` : ''}
+  </div>`;
+
+  const relatedAside = relatedAlgs.length ? `<section class="aside-card">
+    <h4>${e(tr('关联机制与实验', 'Related Mechanisms'))}</h4>
+    <ul class="book-links">
+      ${relatedAlgs.map(a => `<li><a href="#/algorithm/${e(a.id)}">${e(a.title)}</a></li>`).join('')}
+      ${meta.lab ? `<li><a href="${e(routeURL('/lab', {preset: meta.lab}))}">${e(tr('交互实验台试算 →', 'Try in Lab →'))}</a></li>` : ''}
+    </ul>
+  </section>` : '';
+
+  const aside = `<section><h4>${e(tr('本章目录', 'Contents'))}</h4><ul class="book-links">${(art.toc || []).filter(t => t.level === 2).map(t => `<li><a href="${e(routeURL(`/read/${id}`, {section: t.id}))}">${inlineHTML(t.title)}</a></li>`).join('')}</ul></section>`
+    + notationCardHTML(meta.notation)
+    + relatedAside;
+
   return {
-    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1></header><article class="prose">${body}</article>${ch ? pagerHTML(model, ch) : ''}`,
+    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header><article class="prose">${body}</article>${ch ? pagerHTML(model, ch) : ''}`,
     aside, chapter: ch, title: ch ? `${ch.label} ${ch.title}` : art.title,
   };
 }

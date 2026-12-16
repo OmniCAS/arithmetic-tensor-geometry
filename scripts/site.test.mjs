@@ -37,12 +37,16 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
       for (const id of ARTICLES) {
         const page = articlePageHTML(model, d, id);
         assert.ok(page && page.chapter, `missing ${lang} article ${id}`);
+        assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: chapter has hydrated visual SVG`);
+        assert.ok(!page.html.includes('data-figure="'), `${lang}/${id}: all figure placeholders hydrated`);
         pages[id] = frame(model, page.chapter, page.html, page);
       }
       assert.equal(algorithmPageHTML(model, d, 'no-such-page'), null);
       assert.equal(articlePageHTML(model, d, 'no-such-page'), null);
 
-      assert.ok(pages.home.includes('9/4'));
+      assert.ok(pages.home.includes('9/4') && pages.home.includes('hero-map-fig') && pages.home.includes('evidence-strip'));
+      assert.ok(pages.contents.includes('data-map-dag') && pages.index.includes('mini-svg'));
+      assert.ok(pages['verification-audit'].includes('data-audit-dashboard') && pages['verification-audit'].includes('audit-flagged'));
       assert.ok(pages['mean-width-pricing'].includes('9/4 = 2.25'), 'tripod figure states the ratio');
       assert.ok(pages['adelic-smith-comparison'].includes('1.8212'), 'Smith figure shows the total loss');
       assert.ok(pages['spectral-height-beal'].includes('4.14'), 'two-layer figure shows b_2 at m = 5');
@@ -109,14 +113,15 @@ test('worked examples quote the reference values', () => {
   }
 });
 
-test('mathHTML expands nested TeX, keeps operator names upright, and leaves unknown commands visible', () => {
+test('mathHTML expands nested TeX into stacked fractions/radicals, keeps operator names upright, and leaves unknown commands visible', () => {
   const plain = tex => mathHTML(tex).replace(/<[^>]+>/g, '');
-  assert.equal(plain('\\sum_{p} \\ln \\frac{q}{\\sum_{j=1}^{q} |d_j|_p^{\\lambda}} \\le \\lambda \\ln ‖T‖_F'), '∑p ln q/(∑j=1q |dj|pλ) ≤ λ ln ‖T‖F');
+  assert.ok(mathHTML('\\frac{9}{4}').includes('class="mfrac"') && mathHTML('\\sqrt{2c - d}').includes('class="msqrt"'));
+  assert.equal(plain('\\sum_{p} \\ln \\frac{q}{\\sum_{j=1}^{q} |d_j|_p^{\\lambda}} \\le \\lambda \\ln ‖T‖_F'), '∑p ln q/∑j=1q |dj|pλ ≤ λ ln ‖T‖F');
   assert.equal(plain('\\frac{9}{4}'), '9/4');
-  assert.equal(plain('\\frac{2 + 2 + 2}{8/3}'), '(2 + 2 + 2)/(8/3)');
-  assert.equal(plain('\\frac{\\frac{a}{b}}{\\sqrt{c + d}}'), '(a/b)/√(c + d)');
-  assert.equal(plain('\\sqrt{3}/2 + \\sqrt 2 + \\sqrt{2\\pi}'), '√3/2 + √2 + √(2π)');
-  assert.equal(plain('b_T(c, d) = d - \\frac{(\\max(0, \\sqrt{T \\max(0, d)} - \\sqrt{2c - d}))^2}{T - 1}'), 'bT(c, d) = d - ((max(0, √(T max(0, d)) - √(2c - d)))2)/(T - 1)');
+  assert.equal(plain('\\frac{2 + 2 + 2}{8/3}'), '2 + 2 + 2/8/3');
+  assert.equal(plain('\\frac{\\frac{a}{b}}{\\sqrt{c + d}}'), 'a/b/√c + d');
+  assert.equal(plain('\\sqrt{3}/2 + \\sqrt 2 + \\sqrt{2\\pi}'), '√3/2 + √2 + √2π');
+  assert.equal(plain('b_T(c, d) = d - \\frac{(\\max(0, \\sqrt{T \\max(0, d)} - \\sqrt{2c - d}))^2}{T - 1}'), 'bT(c, d) = d - (max(0, √T max(0, d) - √2c - d))2/T - 1');
   assert.equal(plain('\\theta: A_{\\mathrm{inf}} \\to O_{\\mathbb{C}_p}'), 'θ: Ainf → Oℂp');
   assert.equal(plain('\\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)]'), '𝔼λ, p[H(T) - Pλ(T)]');
   assert.equal(plain('\\partial t = \\theta((\\tilde{t} - \\langle t \\rangle)/\\xi)'), '∂t = θ((t\u0303 - ⟨t⟩)/ξ)');
@@ -145,10 +150,10 @@ test('inlineHTML and the Markdown renderer handle emphasis, links, tables and sa
   assert.ok(!inlineHTML('[x](javascript:alert(1))').includes('<a '), 'only internal and http(s) links become anchors');
   assert.equal(inlineHTML('<script>'), '&lt;script&gt;');
 
-  const md = '# T\n\nFirst **bold start** with $x^{2} + \\frac{1}{2}$ and a long tail ' + 'word '.repeat(60) + '\n\n| a | b |\n|---|---|\n| 1 | $c$ |\n\n1. one\n2. two\n\n> quoted\n';
+  const md = '# T\n\nFirst **bold start** with $x^{2} + \\frac{1}{2}$ and a long tail ' + 'word '.repeat(60) + '\n\n| a | b |\n|---|---|\n| 1 | $c$ |\n\n1. one\n   - nested a\n   - nested b\n2. two\n\n> quoted\n';
   const out = renderMarkdown(md);
   assert.equal(out.title, 'T');
-  assert.ok(out.html.includes('<table><thead><tr><th>a</th><th>b</th></tr></thead>') && out.html.includes('<ol><li>one</li><li>two</li></ol>') && out.html.includes('<blockquote>'));
+  assert.ok(out.html.includes('<table><thead><tr><th>a</th><th>b</th></tr></thead>') && out.html.includes('<ol><li>one<ul><li>nested a</li><li>nested b</li></ul></li><li>two</li></ol>') && out.html.includes('<blockquote>'));
   assert.ok(out.summary.endsWith('…') && out.summary.length < 200);
   for (const source of ['Intro with math cut $\\omega = ' + '9/4 + '.repeat(40) + '1$ end.', 'Intro **' + 'very long bold '.repeat(20) + '** end.', '短句。']) {
     const summary = summarize('# T\n\n' + source);
@@ -169,6 +174,7 @@ test('routing helpers and the lab page', () => {
     assert.ok(labPageHTML(new URLSearchParams('preset=mean-width')).includes('id="lab-fields-mean">'));
     assert.ok(labPageHTML(new URLSearchParams('preset=adelic')).includes('id="lab-fields-adelic">'));
     assert.ok(labPageHTML(new URLSearchParams('preset=spectral-height')).includes('id="lab-fields-height">'));
+    assert.ok(labPageHTML(new URLSearchParams('preset=rect-softw')).includes('id="lab-fields-rect">'));
     const fallback = labPageHTML(new URLSearchParams('preset=bogus'));
     assert.ok(fallback.includes('id="lab-fields-mean">') && fallback.includes('id="lab-fields-adelic" hidden'));
   });
@@ -179,10 +185,11 @@ test('lab form glue: each mode computes, and bad input yields a message instead 
   // Minimal stand-ins for the DOM pieces bindLab touches.
   const run = (mode, values) => {
     const out = {innerHTML: ''};
-    const boxes = {'#lab-fields-mean': {hidden: false}, '#lab-fields-adelic': {hidden: false}, '#lab-fields-height': {hidden: false}};
+    const viz = {innerHTML: ''};
+    const boxes = {'#lab-fields-mean': {hidden: false}, '#lab-fields-adelic': {hidden: false}, '#lab-fields-height': {hidden: false}, '#lab-fields-rect': {hidden: false}};
     const modeSel = {value: mode, addEventListener() {}};
     const form = {values, querySelector: sel => (sel === '#lab-mode' ? modeSel : boxes[sel]), addEventListener() {}};
-    const rootEl = {querySelector: sel => (sel === '#atg-lab-form' ? form : sel === '#atg-lab-output' ? out : null)};
+    const rootEl = {querySelector: sel => (sel === '#atg-lab-form' ? form : sel === '#atg-lab-output' ? out : sel === '#atg-lab-viz' ? viz : null)};
     const saved = globalThis.FormData;
     globalThis.FormData = class { constructor(f) { this.v = f.values; } get(k) { return this.v[k] ?? null; } };
     try { bindLab(rootEl); } finally { globalThis.FormData = saved; }
@@ -211,6 +218,10 @@ test('lab form glue: each mode computes, and bad input yields a message instead 
     for (const bad of [{prime: '4', order: '1', paramT: '2', ab: ''}, {prime: '5', order: '-1', paramT: '2', ab: ''}, {prime: '5', order: '1.5', paramT: '2', ab: ''}, {prime: '5', order: '1', paramT: '1', ab: ''}, {prime: '5', order: '1', paramT: '2', ab: '1'}, {prime: '5', order: '1', paramT: '2', ab: 'a, b'}]) {
       assert.ok(run('spectral-height', bad).includes('lab-error'), JSON.stringify(bad));
     }
+    const rs = run('rect-softw', {rectT: '1', softWVal: '1', softList: '0, 1, 2'});
+    assert.ok(rs.includes('2.2500') && rs.includes('2.4076'), rs);
+    assert.ok(run('rect-softw', {rectT: '0.5', softWVal: '0', softList: '0, 1, 2'}).includes('2.0000'));
+    assert.ok(run('rect-softw', {rectT: '0', softWVal: '1', softList: '0, 1'}).includes('lab-error'));
   });
   withLang('zh', () => assert.ok(run('adelic', {factors: '1, 0', lam: '1'}).includes('请输入正整数')));
 });

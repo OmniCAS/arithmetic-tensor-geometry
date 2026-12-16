@@ -74,15 +74,44 @@ function render() {
     try { await navigator.clipboard.writeText(btn.closest('.pseudocode-card')?.querySelector('code')?.textContent || ''); btn.textContent = tr('已复制', 'Copied'); setTimeout(() => { btn.textContent = tr('复制', 'Copy'); }, 1200); } catch {}
   }));
   main.querySelectorAll('[data-stepper]').forEach(box => {
-    const items = [...box.querySelectorAll('[data-step-item]')], st = box.querySelector('[data-step-status]');
+    const items = [...box.querySelectorAll('[data-step-item]')], st = box.querySelector('[data-step-status]'), bar = box.querySelector('[data-step-bar]');
     let idx = -1;
     const paint = () => {
       items.forEach((li, i) => { li.classList.toggle('stepper-active', idx >= 0 && i === idx); li.classList.toggle('stepper-pending', idx >= 0 && i > idx); });
+      if (bar) bar.style.width = `${idx < 0 ? 100 : Math.round(((idx + 1) / Math.max(1, items.length)) * 100)}%`;
       if (st) st.textContent = idx < 0 ? (isEn() ? `${items.length} steps` : `共 ${items.length} 步`) : (isEn() ? `Step ${idx + 1} / ${items.length}` : `第 ${idx + 1} / ${items.length} 步`);
     };
     box.querySelector('[data-step-prev]')?.addEventListener('click', () => { idx = idx <= 0 ? 0 : idx - 1; paint(); });
     box.querySelector('[data-step-next]')?.addEventListener('click', () => { idx = idx < 0 ? 0 : Math.min(items.length - 1, idx + 1); paint(); });
     box.querySelector('[data-step-all]')?.addEventListener('click', () => { idx = -1; paint(); });
+  });
+  main.querySelectorAll('[data-map-dag]').forEach(dag => {
+    const btns = [...dag.querySelectorAll('[data-map-filter]')];
+    const nodes = [...dag.querySelectorAll('.map-dag-node')];
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      const f = btn.dataset.mapFilter;
+      btns.forEach(b => b.classList.toggle('active', b === btn));
+      nodes.forEach(n => n.classList.toggle('is-dimmed', f !== 'all' && n.dataset.domain !== f));
+    }));
+  });
+  main.querySelectorAll('[data-audit-dashboard]').forEach(dash => {
+    const btns = [...dash.querySelectorAll('[data-audit-filter]')];
+    const cards = [...dash.querySelectorAll('.audit-card')];
+    const counter = dash.querySelector('[data-audit-count]');
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      const f = btn.dataset.auditFilter;
+      btns.forEach(b => b.classList.toggle('active', b === btn));
+      let shown = 0;
+      cards.forEach(c => {
+        const match = f === 'all'
+          || (f === 'flagged' && c.dataset.auditReconciled === 'false')
+          || c.dataset.auditStatus === f
+          || c.dataset.auditRoute === f;
+        c.hidden = !match;
+        if (match) shown++;
+      });
+      if (counter) counter.textContent = `${shown} / ${cards.length}`;
+    }));
   });
   bindLab(main);
   const sec = params.get('section');

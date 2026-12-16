@@ -28,9 +28,11 @@ from atglab import (  # noqa: E402
     hull_perimeter,
     mean_width_2d,
     pairwise_wire_sum,
+    rectangular_exponent,
     smith_adelic_comparison,
     soft_w,
     tripod_matrix_exponent,
+    two_error_stability_bound,
     unramified_two_layers,
 )
 from atglab.spectral_height import b_T  # noqa: E402
@@ -48,11 +50,38 @@ POINT_SETS = {
     "unit-square-with-duplicate": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0], [1.0, 1.0]],
     "3-4-5-triangle": [[0.0, 0.0], [4.0, 0.0], [0.0, 3.0]],
 }
-SOFT_CASES = [([2.0, 2.0, 2.0], 1.5), ([1.0, 4.5, 2.0], 0.0), ([0.0, 0.0], 1.0), ([-3.0, 0.5, 0.25], 0.75), ([7.0], 2.0)]
+SOFT_CASES = [
+    ([2.0, 2.0, 2.0], 1.5),
+    ([1.0, 4.5, 2.0], 0.0),
+    ([0.0, 0.0], 1.0),
+    ([-3.0, 0.5, 0.25], 0.75),
+    ([7.0], 2.0),
+    ([0.0, 1.0, 2.0], 0.0),
+    ([0.0, 1.0, 2.0], 0.25),
+    ([0.0, 1.0, 2.0], 0.5),
+    ([0.0, 1.0, 2.0], 1.0),
+    ([0.0, 1.0, 2.0], 2.0),
+    ([0.0, 1.0, 2.0], 4.0),
+]
 SMITH_CASES = [([1, 6, 36], 1.0), ([1, 12, 360], 1.0), ([1, 12, 360], 0.25), ([1, 12, 360], 4.0), ([2026], 0.5), ([1, 1, 1], 2.0), ([2, 3], 1.0)]
 TWO_LAYER_CASES = [(5, m, T) for m in range(0, 6) for T in (2.0, 3.0)] + [(2, 2, 2.0), (2, 3, 2.0), (3, 3, 3.0), (7, 14, 2.5)]
-ABC_CASES = [(1, 80), (3, 125), (1, 2400), (2, 6436341), (6, 10), (1, 1)]
+ABC_CASES = [(1, 80), (3, 125), (1, 2400), (1, 4374), (2, 6436341), (6, 10), (1, 1)]
 TRIPOD_CASES = [("1", "8/3"), ("5/2", "8/3"), ("1", "3")]
+RECT_EXP_CASES = [
+    (1.0, 1.0, 0.25),
+    (1.0, 1.0, 0.5),
+    (1.0, 1.0, 0.75),
+    (1.0, 1.0, 1.0),
+    (1.0, 1.0, 1.5),
+    (1.0, 1.0, 2.0),
+    (2.0, 3.0, 1.0),
+]
+TWO_ERROR_CASES = [
+    (1.0, 1.5, 3.0, 0.01, 2, 20, 1),
+    (1.0, 1.5, 3.0, 0.01, 2, 20, 10),
+    (1.0, 1.5, 3.0, 0.01, 2, 20, 100),
+    (1.0, 1.5, 3.0, 0.0, 0, 8, 1),
+]
 
 
 def build() -> dict:
@@ -80,6 +109,8 @@ def build() -> dict:
             "frobenius": r["frobenius_norm"],
             "perPrime": [{"prime": x["prime"], "denom": x["denom"], "loss": x["loss"], "rankModP": x["rank_mod_p"]} for x in r["per_prime"]],
             "totalLoss": r["total_loss"],
+            "jensenBound": r["jensen_bound"],
+            "sharpArchBound": r["sharp_archimedean_bound"],
             "archBound": r["archimedean_bound"],
             "margin": r["margin"],
             "holds": r["holds"],
@@ -106,6 +137,24 @@ def build() -> dict:
             "ratioExact": str(r["tripod_lower_bound"]),
         })
 
+    rect_exp = [{"a": a, "b": b, "c": c, "omega": rectangular_exponent(a, b, c)} for a, b, c in RECT_EXP_CASES]
+    two_err = []
+    for diam_s, delta_s, log2_dy, rel_l, b_bits, q_bits, copies in TWO_ERROR_CASES:
+        r = two_error_stability_bound(diam_s, delta_s, log2_dy, rel_l, b_bits, q_bits, copies=copies)
+        two_err.append({
+            "diamS": diam_s,
+            "deltaS": delta_s,
+            "log2DY": log2_dy,
+            "relLNorm": rel_l,
+            "b": b_bits,
+            "q": q_bits,
+            "copies": copies,
+            "alpha": r["alpha"],
+            "beta": r["beta"],
+            "perCopyLossBound": r["per_copy_loss_bound"],
+            "totalLossBound": r["total_loss_bound"],
+        })
+
     return {
         "schemaVersion": 1,
         "generatedBy": "scripts/export_vectors.py (reference implementation: atglab/)",
@@ -113,6 +162,8 @@ def build() -> dict:
         "meanWidth": mean_width,
         "softW": [{"values": vals, "w": w, "value": soft_w(vals, w)} for vals, w in SOFT_CASES],
         "tripod": tripod,
+        "rectangularExponent": rect_exp,
+        "twoErrorBound": two_err,
         "smithAdelic": smith,
         "twoLayer": two_layer,
         "abc": abc,

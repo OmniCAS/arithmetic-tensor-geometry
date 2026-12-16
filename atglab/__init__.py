@@ -12,9 +12,11 @@ from .mean_width import (
     mean_width_2d,
     monte_carlo_mean_width_2d,
     pairwise_wire_sum,
+    rectangular_exponent,
     soft_w,
     min_shared_label_rate,
     tripod_matrix_exponent,
+    two_error_stability_bound,
 )
 from .adelic import (
     frobenius_norm,
@@ -42,9 +44,11 @@ __all__ = [
     "mean_width_2d",
     "monte_carlo_mean_width_2d",
     "pairwise_wire_sum",
+    "rectangular_exponent",
     "soft_w",
     "min_shared_label_rate",
     "tripod_matrix_exponent",
+    "two_error_stability_bound",
     "frobenius_norm",
     "is_prime",
     "matrix_adelic_comparison",

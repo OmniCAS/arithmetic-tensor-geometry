@@ -20,11 +20,13 @@ from atglab import (
     padic_valuation,
     pairwise_wire_sum,
     prime_factorization,
+    rectangular_exponent,
     scalar_product_formula_check,
     smith_adelic_comparison,
     smith_invariant_factors,
     soft_w,
     tripod_matrix_exponent,
+    two_error_stability_bound,
     unramified_two_layers,
 )
 from atglab.spectral_height import check_primitive_sum_orders
@@ -135,6 +137,25 @@ class TestMeanWidthAndTripod(unittest.TestCase):
             soft_w([1.0], -0.1)
         with self.assertRaises(ValueError):
             soft_w([float("nan")], 1.0)
+
+    def test_rectangular_exponent_properties(self):
+        self.assertAlmostEqual(rectangular_exponent(1.0, 1.0, 1.0), 2.25, places=12)
+        for t in (0.05, 0.25, 0.5):
+            self.assertAlmostEqual(rectangular_exponent(1.0, 1.0, t), 2.0, places=12)
+        self.assertGreater(rectangular_exponent(1.0, 1.0, 0.51), 2.0)
+        self.assertAlmostEqual(rectangular_exponent(1.0, 2.0, 3.0), rectangular_exponent(3.0, 1.0, 2.0), places=12)
+        self.assertAlmostEqual(rectangular_exponent(2.0, 2.0, 2.0), 4.5, places=12)
+        with self.assertRaises(ValueError):
+            rectangular_exponent(0.0, 1.0, 1.0)
+
+    def test_two_error_stability_bound(self):
+        r1 = two_error_stability_bound(1.0, 1.5, 3.0, 0.01, 2, 20, copies=1)
+        r10 = two_error_stability_bound(1.0, 1.5, 3.0, 0.01, 2, 20, copies=10)
+        r100 = two_error_stability_bound(1.0, 1.5, 3.0, 0.01, 2, 20, copies=100)
+        self.assertGreater(r1["per_copy_loss_bound"], r10["per_copy_loss_bound"])
+        self.assertGreater(r10["per_copy_loss_bound"], r100["per_copy_loss_bound"])
+        with self.assertRaises(ValueError):
+            two_error_stability_bound(1.0, 1.5, 3.0, 0.5, 1, 1, copies=1)
 
 
 class TestAdelicComparison(unittest.TestCase):

@@ -53,6 +53,8 @@ test('Smith rank-drop comparison agrees with atglab prime by prime', () => {
     assert.deepEqual(r.perPrime.map(x => [x.prime, x.rankModP]), c.perPrime.map(x => [x.prime, x.rankModP]));
     r.perPrime.forEach((x, i) => { near(x.denom, c.perPrime[i].denom, 'denom'); near(x.loss, c.perPrime[i].loss, 'loss'); });
     near(r.totalLoss, c.totalLoss, `${c.factors} total`);
+    near(r.jensenBound, c.jensenBound, `${c.factors} jensen`);
+    near(r.sharpArchBound, c.sharpArchBound, `${c.factors} sharpArch`);
     near(r.archBound, c.archBound, `${c.factors} arch`);
     near(r.margin, c.margin, `${c.factors} margin`);
     near(r.frobenius, c.frobenius, `${c.factors} frobenius`);
@@ -95,4 +97,24 @@ test('factorization and input parsing reject what they cannot represent', () => 
   assert.deepEqual(lab.parseIntegers(' 1, 6  36 '), [1, 6, 36]);
   assert.deepEqual(lab.parseIntegers(''), []);
   for (const bad of ['1e3', '0x10', '1.5', '9007199254740993', 'six']) assert.throws(() => lab.parseIntegers(bad), RangeError, bad);
+});
+
+test('rectangular exponent and two-error stability bound agree with atglab', () => {
+  for (const c of vectors.rectangularExponent) {
+    near(lab.rectangularExponent(c.a, c.b, c.c), c.omega, `omega(${c.a},${c.b},${c.c})`);
+  }
+  near(lab.rectangularExponent(1, 1, 1), 9 / 4, 'square omega = 9/4');
+  near(lab.rectangularExponent(1, 1, 0.5), 2, 'dual alpha = 1/2');
+  near(lab.rectangularExponent(1, 1, 0.25), 2, 'below alpha stays 2');
+  near(lab.rectangularExponent(1, 2, 3), lab.rectangularExponent(3, 1, 2), 'symmetric');
+  assert.throws(() => lab.rectangularExponent(0, 1, 1), RangeError);
+
+  for (const c of vectors.twoErrorBound) {
+    const r = lab.twoErrorBound(c.diamS, c.deltaS, c.log2DY, c.relLNorm, c.b, c.q, c.copies);
+    near(r.alpha, c.alpha, 'alpha');
+    near(r.beta, c.beta, 'beta');
+    near(r.perCopyLossBound, c.perCopyLossBound, 'perCopy');
+    near(r.totalLossBound, c.totalLossBound, 'total');
+  }
+  assert.throws(() => lab.twoErrorBound(1, 1.5, 3, 0.5, 1, 1, 1), RangeError);
 });

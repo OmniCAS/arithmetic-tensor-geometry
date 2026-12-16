@@ -71,6 +71,11 @@
         "label": "高阶放置张量的同时阿代尔比较",
         "formula": "P_\\lambda(T) \\le H(T), \\qquad \\sum_{p} \\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)",
         "explanation": "3 阶以上张量没有 Smith 标准型。定理给出一个几何泛函 $H$，并在每个素数处给出一个概率律，取值为 $(v, P_1)$，各尺度由 $P_\\lambda(T; x) = \\lambda P_1(T; x/\\lambda)$ 得到，对所有张量与所有尺度同时成立。"
+      },
+      {
+        "label": "矩阵情形的三步初等证明链（为何 3 阶以上才难）",
+        "formula": "\\sum_{p} \\ln \\frac{q}{\\sum_{j=1}^{q} |d_j|_p^{\\lambda}} \\le \\frac{\\lambda}{q} \\ln(d_1 \\cdots d_q) \\le \\lambda \\ln \\frac{‖T‖_F}{\\sqrt{q}} \\le \\lambda \\ln ‖T‖_F",
+        "explanation": "矩阵原型本身并不深，三行即可证毕：① 逐素数对凹函数 $\\ln$ 用 Jensen 不等式并按素数求和得 $(\\lambda/q)\\ln(d_1\\cdots d_q)$；② $d_1\\cdots d_q$ 整除所有 $q$ 阶子式，由 Cauchy–Binet 与均值不等式得 $d_1\\cdots d_q \\le (‖T‖_F/\\sqrt{q})^q$；③ $\\sqrt{q} \\ge 1$。真正困难在于 3 阶以上没有 Smith 因子与奇异值，只能靠几何泛函与逐素数概率律替代。"
       }
     ],
     "pseudocode": "function smith_adelic_comparison(smith_factors, lam):\n  q = len(smith_factors)\n  primes = union(prime_divisors(d) for d in smith_factors)\n  total_loss = 0\n  for p in primes:\n    denom = sum(p ** (-lam * v_p(d)) for d in smith_factors)\n    total_loss += ln(q / denom)\n  arch_bound = lam * ln(sqrt(sum(d^2 for d in smith_factors)))\n  return (total_loss, arch_bound, total_loss <= arch_bound)",

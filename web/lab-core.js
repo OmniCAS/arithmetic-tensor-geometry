@@ -69,6 +69,36 @@ export function tripodRatio(armLength = 1, unitSharedLabelRate = 8 / 3) {
   return {armLength, pairwiseDistance, perimeter, sharedLabelRate, ratio: perimeter / sharedLabelRate, euclideanRatio: 2};
 }
 
+/**
+ * Rectangular matrix multiplication exponent omega(F; a, b, c) from openai/math lean/docs/379.md:
+ * sort positive weights as x >= y >= z > 0, then x + y + [max(0, (x + y)z - xy)]^2 / (4xyz).
+ */
+export function rectangularExponent(a, b, c) {
+  const vals = [Number(a), Number(b), Number(c)];
+  if (vals.some(v => !Number.isFinite(v) || v <= 0)) throw new RangeError('Weights a, b, c must be finite positive numbers.');
+  const [x, y, z] = vals.sort((u, v) => v - u);
+  const excess = Math.max(0, (x + y) * z - x * y);
+  return x + y + (excess * excess) / (4 * x * y * z);
+}
+
+/**
+ * Quantitative two-error stability bound from 'Arithmetic tensor geometry' Eq. (1) & Cor. 1:
+ * returns alpha, beta, perCopyLossBound, totalLossBound when alpha + beta < 1.
+ */
+export function twoErrorBound(diamS, deltaS, log2DY, relLNorm, b, q, copies = 1) {
+  if (!Number.isSafeInteger(b) || b < 0) throw new RangeError('b must be a nonnegative integer.');
+  if (!Number.isSafeInteger(q) || q < 1) throw new RangeError('q must be a positive integer.');
+  if (!Number.isSafeInteger(copies) || copies < 1) throw new RangeError('copies n must be a positive integer.');
+  const nums = [Number(diamS), Number(deltaS), Number(log2DY), Number(relLNorm)];
+  if (nums.some(v => !Number.isFinite(v) || v < 0)) throw new RangeError('Geometric and norm parameters must be finite and nonnegative.');
+  const [ds, dl, ld, rl] = nums;
+  const alpha = Math.log2(1 + 3 * rl);
+  const beta = b / (b + q);
+  if (alpha + beta >= 1) throw new RangeError('Two-error stability requires alpha + beta < 1.');
+  const perCopyLossBound = ((alpha + beta) * ds * ld + (dl * Math.log2(3)) / copies) / (1 - alpha - beta);
+  return {alpha, beta, copies, perCopyLossBound, totalLossBound: perCopyLossBound * copies};
+}
+
 /** Trial-division factorization of a positive safe integer; returns Map(prime -> exponent). */
 export function factorize(n) {
   if (!Number.isSafeInteger(n) || n < 1) throw new RangeError('Expected an integer between 1 and 2^53 - 1.');
@@ -119,7 +149,9 @@ export function smithAdelic(factors, lam = 1) {
   });
   const frobenius = Math.hypot(...ds);
   const archBound = lam * Math.log(frobenius);
-  return {rank: q, factors: ds, lambda: lam, frobenius, perPrime, totalLoss, archBound, margin: archBound - totalLoss, holds: totalLoss <= archBound + 1e-12};
+  const jensenBound = (lam / q) * ds.reduce((acc, d) => acc + Math.log(d), 0);
+  const sharpArchBound = lam * Math.log(frobenius / Math.sqrt(q));
+  return {rank: q, factors: ds, lambda: lam, frobenius, perPrime, totalLoss, jensenBound, sharpArchBound, archBound, margin: archBound - totalLoss, holds: totalLoss <= archBound + 1e-12};
 }
 
 /** b_T(c, d) = d - max(0, sqrt(T max(0, d)) - sqrt(2c - d))^2 / (T - 1) for T > 1, c >= 0, d <= c. */
