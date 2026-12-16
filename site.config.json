@@ -1,0 +1,22 @@
+{
+  "template": "algorithm-deep-dive",
+  "slug": "arithmetic-tensor-geometry",
+  "repository": "OmniCAS/arithmetic-tensor-geometry",
+  "checkedAt": "2026-12-16",
+  "brand": {
+    "zh": {
+      "name": "算术张量几何",
+      "subtitle": "谱系与公理 · 张量几何机制 · 数值实验与审计",
+      "footer": "OmniCAS · 算术张量几何研究库"
+    },
+    "en": {
+      "name": "Arithmetic Tensor Geometry",
+      "subtitle": "Genealogy & Axioms · Tensor Mechanisms · Lab & Audits",
+      "footer": "OmniCAS · Arithmetic Tensor Geometry Lab"
+    }
+  },
+  "lean": {
+    "dir": "lean",
+    "defaultBranch": "main"
+  }
+}

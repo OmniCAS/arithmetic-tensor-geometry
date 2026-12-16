@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "groups": [
+    {"id": "atg-targets", "zh": "核心目标参考陈述（本地 stated / 外部 MIT 审计）", "en": "Reference Target Statements (Local stated / External MIT Audit)"}
+  ],
+  "items": [
+    {
+      "id": "beal-target",
+      "group": "atg-targets",
+      "kind": "conjecture",
+      "status": "stated",
+      "paperRef": "Family 385 · Thm 1.1",
+      "titleZh": "Beal 猜想参考陈述（本地 stated；OpenAI 完整证明已获 MIT 多内核重放）",
+      "titleEn": "Beal's Conjecture Reference Statement (Local stated; OpenAI proof audited at MIT)",
+      "summaryZh": "本地仅收录等价初等算术陈述以供阅读核对；OpenAI 176,218 行完整 Lean 证明的多内核审计见验证章节与 math.mit.edu/~drew/beal/。",
+      "summaryEn": "Local reference statement only; independent four-kernel audit of OpenAI's 176,218-line Lean proof is indexed in the Verification chapter and math.mit.edu/~drew/beal/.",
+      "linkedTargets": ["algorithm:spectral-height-beal"],
+      "lean": [
+        {"name": "ATGLab.bealConjecture", "file": "Challenge/Main.lean", "role": "definition"},
+        {"name": "ATGLab.beal_conjecture_reference", "file": "Challenge/Main.lean", "role": "challenge"}
+      ]
+    },
+    {
+      "id": "tripod-ratio",
+      "group": "atg-targets",
+      "kind": "lemma",
+      "status": "stated",
+      "paperRef": "Family 379 · §1.3",
+      "titleZh": "CAT(0) 三脚架 9/4 比值参考陈述（本地 stated）",
+      "titleEn": "CAT(0) Tripod 9/4 Ratio Reference Statement (Local stated)",
+      "summaryZh": "对应矩阵乘法下界中周长 6 与三点共享率 8/3 的精确比值 9/4；完整 9/4 形式化范围见 openai/math lean/docs/379.md。",
+      "summaryEn": "Captures the exact 6 / (8/3) = 9/4 ratio of the unit-arm CAT(0) tripod; see openai/math lean/docs/379.md for the full division-free formalization scope.",
+      "linkedTargets": ["algorithm:mean-width-pricing"],
+      "lean": [
+        {"name": "ATGLab.tripod_ratio_reference", "file": "Challenge/Main.lean", "role": "challenge"}
+      ]
+    }
+  ]
+}
