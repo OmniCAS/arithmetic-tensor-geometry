@@ -114,7 +114,7 @@ export function labPageHTML(params) {
     </header>
     <div class="lab-grid">
       <section class="lab-panel">
-        <form id="atg-lab-form">
+        <form id="atg-lab-form" novalidate>
           <label>${e(tr('选择实验模块', 'Experiment'))}
             <select id="lab-mode" name="mode">
               <option value="mean-width"${mode === 'mean-width' ? ' selected' : ''}>${e(tr('凸包平均宽度 W(S) 与导线对比', 'Convex-Hull Mean Width W(S) & Wires'))}</option>
@@ -132,7 +132,7 @@ export function labPageHTML(params) {
           </div>
           <div id="lab-fields-adelic"${mode === 'adelic' ? '' : ' hidden'}>
             <label>${e(tr('Smith 因子（逗号分隔正整数）', 'Smith factors (comma-separated positive integers)'))}<input name="factors" type="text" value="1, 6, 36"></label>
-            <label>${e(tr('尺度参数 λ > 0', 'Scale λ > 0'))}<input name="lam" type="number" step="0.25" min="0.05" value="1"></label>
+            <label>${e(tr('尺度参数 λ > 0', 'Scale λ > 0'))}<input name="lam" type="number" step="any" min="0.01" value="1"></label>
           </div>
           <div id="lab-fields-height"${mode === 'spectral-height' ? '' : ' hidden'}>
             <label>${e(tr('奇素数 p', 'Prime p'))}<input name="prime" type="number" min="2" value="5"></label>
@@ -192,7 +192,7 @@ export function bindLab(root) {
         const ok = res.totalLoss <= res.arch + 1e-12;
         out.innerHTML = `<p><strong>${e(tr('总损失', 'Total loss'))} ${res.totalLoss.toFixed(4)} ≤ ${res.arch.toFixed(4)}</strong> ${ok ? '✓' : '✗'}</p>`
           + `<p>${e(tr('秩 q', 'Rank q'))} = ${res.q}, ‖T‖_F = ${res.frob.toFixed(4)}, ${e(tr('安全余量', 'Margin'))} = ${res.margin.toFixed(4)}</p>`
-          + `<pre><code>${e(res.rows.join('\n') || tr('所有素数处无降秩（全为单位）', 'No rank drop at any prime'))}</code></pre>`;
+          + `<pre style="overflow-x:auto"><code>${e(res.rows.join('\n') || tr('所有素数处无降秩（全为单位）', 'No rank drop at any prime'))}</code></pre>`;
       } else {
         const p = Number(fd.get('prime')), ord = Number(fd.get('order')), T = Number(fd.get('paramT'));
         if (!Number.isInteger(p) || p < 2 || factorizeInt(p).size !== 1 || [...factorizeInt(p).values()][0] !== 1) throw new Error(tr('p 必须是素数。', 'p must be prime.'));
