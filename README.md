@@ -2,23 +2,15 @@
 
 OmniCAS 面向**欧氏 / $\mathrm{CAT}(0)$ 张量谱几何**与**算术张量几何（Arithmetic Tensor Geometry, ATG）**的独立研究知识库、数值验证实验包与独立审计台账。
 
-> **证据状态**：本站讨论的定理全部出自 2026 年 11–12 月尚未经同行评审的预印本；其中部分陈述有 Lean 证明并经第三方重放。数学状态、出处、Lean 状态与本地数值实验四者分开记录，见 `docs/book/*/verification-audit.md`。当前版本的评审意见、已知问题与分阶段计划见 [`docs/REVIEW-AND-ROADMAP.md`](docs/REVIEW-AND-ROADMAP.md)。
+调研窗口为 2026-10-16 至 2026-12-16。核心文献取自 [OpenAI 发布记录](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/history.md) 中的 23 篇预印本，包含 11 月 24 日的 7 篇、12 月 12 日的 8 + 3 + 1 篇和 12 月 14 日的 4 篇。另收录外部论文、讲解与复核。每个新结果按来源及条件陈述，数学论证、来源、外部核验和本地实验分开记录。
 
-类比姊妹仓 [OmniCAS/cryptography-lab](https://github.com/OmniCAS/cryptography-lab) 与 [OmniCAS/integer-factorization-lab](https://github.com/OmniCAS/integer-factorization-lab)，本仓库把 2026 年 11–12 月兴起的算术张量几何新数学体系组织为：
+## 阅读路径
 
-1. **中英双语理论地图与章节书**（`docs/book/{zh,en}/`）：系统拆解人类已有地基（Strassen 张量渐近谱、$\mathrm{CAT}(0)$ 非正曲率几何、交叉分解、Gaudron–Rémond 张量斜率、Fontaine 周期环 $A_{\mathrm{inf}}$、Stepanov–Bombieri 方法）与 AI 新建结构（放置张量、双误差稳定性、同时阿代尔比较定理、绝对谱高度不等式、张量版 ERH），并横向对照同期 Alpöge–Anonymous–Claude 路线。
-2. **核心机制独立页与具体数学图示**（`content/{zh,en}/algorithms.json`、`web/diagrams.js`）：逐一拆解「放置张量与 $\mathrm{CAT}(0)$ 9/4 三脚架」「Smith 降秩阿代尔比较」「Fontaine 两层局部探测与 Beal 谱高度界」，每页自带具体几何/数值 SVG 与可步进手算演示。
-3. **纯标准库 Python 数值核验包**（`atglab/` + `tests/`）：可复现地计算 2D 凸包平均宽度与蒙特卡洛高斯期望、`soft_w` 温度直和、由 $\omega \le 9/4$ 迫出的临界共享率 $8/3$ 与三脚架比值、Smith 降秩阿代尔不等式（含对随机整矩阵先求 Smith 不变因子再检验）、Fontaine 两层局部量 $(c_v, d_v)$ 与 $b_T(c, d)$、$abc$ 质量及 $3$-full/$4$-full 素因子阶数诊断。`atglab/` 是参考实现，它生成的向量文件 `tests/fixtures/atg_vectors.json` 同时约束浏览器实现、图示与正文小例里的数字。
-4. **零后端浏览器交互实验台**（`web/lab.js` 界面 + `web/lab-core.js` 数值内核）：直接在静态站中试算上述三组数学模型；内核与 `atglab/` 对同一份向量回放，防止两套实现漂移。
-5. **四维证据独立分离与 MIT 审计台账**（`docs/book/*/verification-audit.md`、`lean/`）：严格区分数学状态、一手出处、本地参考声明（`stated`）与 MIT Andrew Sutherland 的外部多内核 Lean 4 审计结果（不虚标本地 `certified`）。
-
-## 内容结构
-
-| 部分 | 章节 / 机制页 | 对应源码 / 实验 |
-|---|---|---|
-| 一、理论谱系与核心公理 | 谱系与原创性 · 欧氏张量谱几何与 CAT(0) · 双误差稳定性与阿代尔比较 | `docs/book/{zh,en}/genealogy.md` 等 |
-| 二、核心工具与机制拆解 | 放置张量与凸包平均宽度定价 · 阿代尔比较与 Smith 降秩 · Fontaine 两层探测与 Beal 谱高度 | `atglab/{mean_width,adelic,spectral_height}.py` |
-| 三、数论应用与审计追踪 | 四大数论家族与 Alpöge–Claude 对照 · 四维证据口径与 MIT 多内核审计台账 | `docs/book/{zh,en}/verification-audit.md`, `lean/Challenge/Main.lean` |
+- 从 [一个比特与素数](docs/book/zh/first-steps.md) 入门。站内可拖动指数，对比模 2 的秩和局部损失。
+- 在 #/papers 按问题、定理和编号查 23 篇导读。每篇含原始 PDF 页码、TeX、关联文章、论证位置与 Lean 范围。编号后缀按各组 lean/docs 中的论文顺序排列，展示顺序按阅读关系排列。
+- [欧氏几何与复杂度](docs/book/zh/euclidean-cat0.md) 和 [双误差与阿代尔比较](docs/book/zh/adelic-comparison.md) 说明可迁移的工具。[数论分支总览](docs/book/zh/number-theory-bridges.md) 解释不同论文的具体引用关系。
+- 分别阅读 [周期与超越](docs/book/zh/periods.md)、[素数、零点与高度](docs/book/zh/zeta-and-heights.md)、[谱高度与强幂数](docs/book/zh/spectral-height.md)。后者区分原文推导、实际复算的有限枚举和未重跑的搜索。
+- [后续研究](docs/book/zh/follow-ups.md) 收录图张量、有限精度检索、数论算例及 Gamma 值的进展。其他延伸接在相应主题章末。[独立核验](docs/book/zh/verification-audit.md) 对照 Andrew Sutherland 的来源页。本站 Lean 文件只有两项参考陈述，未在本地重放上游证明。
 
 ## 本地构建与全量核验
 
@@ -36,13 +28,15 @@ python3 -m unittest discover -s tests -v
 
 ```text
 site.config.json          站点元数据与双语品牌配置
-content/{zh,en}/          首页、知识地图、三个核心机制的结构化双语配置
-docs/book/{zh,en}/        五篇中英双语理论研究与审计章节
+content/papers.json       固定提交、各篇题名、页码、相关论文及讲解小节序号
+content/audits.json       逐项审计版本、检查器结果与边界说明
+content/{zh,en}/          首页、地图、三个机制和逐篇导读的双语内容
+docs/book/{zh,en}/        十篇中英双语讲解与审计章节
 docs/AUTHORING.md         OmniCAS 制图与四维证据写作规范
 atglab/                   Python 教学与数值核验模块（零第三方依赖）
 tests/                    Python 单元测试；tests/fixtures/atg_vectors.json 是 Python 与浏览器两套实现共用的向量
 lean/                     本地参考陈述（stated）与声明导出脚本
-web/                      零依赖静态前端（3 组由 lab-core.js 现算的 SVG、3 模式交互实验台）
+web/                      零依赖静态前端（论文检索、可视化与四模式交互实验台）
 scripts/                  build.mjs、check.mjs、dev.mjs、markdown.mjs、export_vectors.py、site.test.mjs、lab-core.test.mjs
 docs/REVIEW-AND-ROADMAP.md  评审记录、问题清单、重构方案与分阶段计划
 ```

@@ -1,23 +1,63 @@
 {
-  "kicker": "OmniCAS 研究实验室 · 新数学结构体系",
-  "title": "算术张量几何：谱系、公理、几何机制与独立审计",
-  "statement": "围绕 2026 年 11–12 月兴起的**欧氏 / CAT(0) 张量谱几何**与**算术张量几何（ATG）**建立可复核的研究知识库：把“放置张量、凸包平均宽度、同时阿代尔比较与 Fontaine 环两层探测”拆解成清晰的定义、可手算机制、Python 数值检验与多内核 Lean 4 审计台账。\n\n$$H(T; x) = W(S) \\log_2 F_S(T), \\qquad \\sum_{p} \\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)$$",
-  "about": "严格遵循四维证据独立分离口径：区分数学论证、一手出处、外部 Lean 4 审计与本地 Python 小规模数值验证；本站讨论的定理均出自尚未经同行评审的预印本，源码与声明直链 GitHub。",
+  "kicker": "OmniCAS 数学研究 · 2026 年 12 月 16 日",
+  "title": "算术张量几何",
+  "statement": "三人共享一个比特，和每两人各有一个秘密，哪种代价更高？在边长为 1 的等边三角形上，两种张量的价格分别是 **3/2 和 3**。\n\n再从不同素数的角度看同一个张量，整除会让部分信息消失。总损失能有多大？这个问题把矩阵乘法、数的逼近和 ζ 函数联系起来。",
+  "about": "按问题串读 OpenAI 三组 12 篇预印本、此前的 7 篇几何与复杂度论文、后续的 4 篇高次幂论文和独立研究。",
   "actions": [
-    {"label": "浏览知识地图 →", "href": "#/contents", "primary": true},
-    {"label": "核心机制精讲", "href": "#/algorithms"},
-    {"label": "打开交互实验台", "href": "#/lab"}
+    {
+      "label": "从例子读起 →",
+      "primary": true,
+      "href": "#/read/first-steps"
+    },
+    {
+      "label": "23 篇论文导读",
+      "href": "#/papers"
+    },
+    {
+      "label": "后续研究",
+      "href": "#/read/follow-ups"
+    },
+    {
+      "label": "动手试算",
+      "href": "#/lab"
+    }
   ],
-  "standingTitle": "核心尺度与关键边界",
+  "standingTitle": "两处容易误读的数字",
   "standing": [
-    {"figure": "ω = 9/4", "text": "纯欧氏平直谱空间只给矩阵乘法平凡下界 2；下界 9/4 要用到非欧的单位臂三脚架：端点周长 6，临界共享率 8/3，比值 6 / (8/3) = 9/4。"},
-    {"figure": "176k – 2.6M 行", "text": "MIT 的 Andrew Sutherland 在无网沙箱中独立重放了 OpenAI 的 Beal（17.6 万行）、ERH（20 万行）、abc（24.8 万行）与 Vojta（37.5 万行）等 Lean 证明，最大的家族达 260.7 万行；逐项检查结果与尚未对齐的条目见审计台账。"}
+    {
+      "figure": "9/4",
+      "text": "平面定价只给出矩阵乘法指数下界 2。更强的主张还需要分析非欧氏三脚架和张量网络压缩。"
+    },
+    {
+      "figure": "2⁵⁷",
+      "text": "这条界针对本原的 3-full 和，且至少两项在素数 3 之外都为 4-full。两个立方的情形要另算。"
+    }
   ],
-  "doorsTitle": "从哪里开始读",
+  "doorsTitle": "从一个问题往下读",
   "doors": [
-    {"label": "谱系与原创性", "title": "人类地基 vs. AI 原创的边界", "text": "逐篇核对引文谱系，拆清 5 条人类理论地基与 5 项实质性体系原创。", "href": "#/read/genealogy"},
-    {"label": "核心机制", "title": "放置张量、凸包平均宽度与 CAT(0) 三脚架", "text": "含平面三角形半周长与三导线的对比、临界三脚架 9/4 的几何图及步进验证。", "href": "#/algorithm/mean-width-pricing"},
-    {"label": "核心机制", "title": "阿代尔比较与 Smith 降秩不等式", "text": "从矩阵模 p 降秩理解高阶张量版“乘积公式”，附 diag(1, 6, 36) 逐素数核验。", "href": "#/algorithm/adelic-smith-comparison"},
-    {"label": "动手实验", "title": "ATG 浏览器交互实验台", "text": "在线计算 2D 凸包平均宽度、Smith 降秩阿代尔界、Fontaine 两层探测与 abc 质量。", "href": "#/lab"}
+    {
+      "label": "382 · 周期与超越数",
+      "title": "为什么把 1 和 iπ 放在一起？",
+      "text": "两个指数值是 e 和 −1。顺着这个例子，读懂代数无关、周期轨道和奇 ζ 值。",
+      "href": "#/read/periods"
+    },
+    {
+      "label": "383 · 384 · 素数与高度",
+      "title": "一个素数出现十次，该算几次？",
+      "text": "在 abc 中只计一次，在零点问题中却要放大重数。比较两种论证的上界和下界。",
+      "href": "#/read/zeta-and-heights"
+    },
+    {
+      "label": "385 · 高次幂",
+      "title": "有了 abc，为什么还要另证 Beal？",
+      "text": "从 8 和 9 这对强幂数出发，区分一般高度界、两层局部测量和最后的有限搜索。",
+      "href": "#/read/spectral-height"
+    },
+    {
+      "label": "379 · 复杂度",
+      "title": "三角形怎样约束矩阵乘法？",
+      "text": "把一个求和编号变成三条独立导线。看平面下界停在哪里，以及三脚架为何出现。",
+      "href": "#/read/euclidean-cat0"
+    }
   ]
 }

@@ -1,0 +1,334 @@
+{
+  "checkedAt": "2026-12-16",
+  "commit": "d8a83e95f2784780115951f4e26343f0de305676",
+  "items": [
+    {
+      "id": "382-1",
+      "title": "Arithmetic tensor geometry",
+      "slug": "Arithmetic-tensor-geometry-December-11-2026",
+      "locator": "Thm 1.1 · Cor 1.2",
+      "page": 2,
+      "pages": 104,
+      "chapter": "adelic-comparison",
+      "related": [
+        "379-1",
+        "382-2",
+        "382-7"
+      ],
+      "section": 1
+    },
+    {
+      "id": "382-2",
+      "title": "Adelic comparison for tensors and Hodge filtrations",
+      "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+      "locator": "Thm A.1 · Thm H.1",
+      "page": 6,
+      "pages": 218,
+      "chapter": "adelic-comparison",
+      "related": [
+        "382-1",
+        "382-3",
+        "384-1",
+        "385-3"
+      ],
+      "section": 4
+    },
+    {
+      "id": "382-3",
+      "title": "Monodromy and algebraic relations among periods",
+      "slug": "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+      "locator": "Thm 7.3",
+      "page": 61,
+      "pages": 125,
+      "chapter": "periods",
+      "related": [
+        "382-2",
+        "382-4",
+        "382-5",
+        "382-6"
+      ],
+      "section": 4
+    },
+    {
+      "id": "382-4",
+      "title": "Schanuel’s conjecture",
+      "slug": "Schanuels-conjecture-December-11-2026",
+      "locator": "Thm 1.1 · Cor 1.2–1.4",
+      "page": 1,
+      "pages": 21,
+      "chapter": "periods",
+      "related": [
+        "382-3",
+        "382-8"
+      ],
+      "section": 1
+    },
+    {
+      "id": "382-5",
+      "title": "The Mumford–Tate conjecture for abelian varieties",
+      "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+      "locator": "Thm 1.1–1.2",
+      "page": 1,
+      "pages": 21,
+      "chapter": "periods",
+      "related": [
+        "382-3"
+      ],
+      "section": 4
+    },
+    {
+      "id": "382-6",
+      "title": "Algebraic independence of odd zeta values",
+      "slug": "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+      "locator": "Thm 1.1–1.2",
+      "page": 1,
+      "pages": 18,
+      "chapter": "periods",
+      "related": [
+        "382-3"
+      ],
+      "section": 5
+    },
+    {
+      "id": "382-7",
+      "title": "The conjectures of Leopoldt and Gross–Kuz’min",
+      "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+      "locator": "Thm 1.1–1.2",
+      "page": 1,
+      "pages": 83,
+      "chapter": "periods",
+      "related": [
+        "382-1",
+        "382-8"
+      ],
+      "section": 6
+    },
+    {
+      "id": "382-8",
+      "title": "The p-adic Schanuel conjecture",
+      "slug": "The-p-adic-Schanuel-conjecture-December-11-2026",
+      "locator": "Thm A · Prop 1.1",
+      "page": 1,
+      "pages": 163,
+      "chapter": "periods",
+      "related": [
+        "382-7",
+        "382-4"
+      ],
+      "section": 6
+    },
+    {
+      "id": "383-1",
+      "title": "The abc conjecture",
+      "slug": "The-abc-conjecture-December-11-2026",
+      "locator": "Thm A · §13.2",
+      "page": 1,
+      "pages": 82,
+      "chapter": "zeta-and-heights",
+      "related": [
+        "383-2",
+        "384-1",
+        "385-1"
+      ],
+      "section": 5
+    },
+    {
+      "id": "383-2",
+      "title": "Vojta’s conjecture and strong Bombieri–Lang",
+      "slug": "Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026",
+      "locator": "Thm A · Thms B–C",
+      "page": 2,
+      "pages": 113,
+      "chapter": "zeta-and-heights",
+      "related": [
+        "383-1",
+        "383-3"
+      ],
+      "section": 5
+    },
+    {
+      "id": "383-3",
+      "title": "Effective Zilber–Pink for mixed Shimura varieties",
+      "slug": "Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026",
+      "locator": "Thms 1.1–1.2",
+      "page": 1,
+      "pages": 156,
+      "chapter": "zeta-and-heights",
+      "related": [
+        "382-3",
+        "383-2"
+      ],
+      "section": 6
+    },
+    {
+      "id": "384-1",
+      "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+      "slug": "The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026",
+      "locator": "Thm 1.1 · Thms 5.5–5.6",
+      "page": 1,
+      "pages": 145,
+      "chapter": "zeta-and-heights",
+      "related": [
+        "382-2",
+        "383-1"
+      ],
+      "section": 1
+    },
+    {
+      "id": "385-3",
+      "title": "Simultaneous adelic comparison and arithmetic tensor geometry",
+      "slug": "Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026",
+      "locator": "Thm 1.3",
+      "page": 3,
+      "pages": 162,
+      "chapter": "adelic-comparison",
+      "related": [
+        "382-2",
+        "385-2",
+        "385-4"
+      ],
+      "section": 3
+    },
+    {
+      "id": "385-2",
+      "title": "The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions",
+      "slug": "The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026",
+      "locator": "Thms 1.1–1.2 · 6.6",
+      "page": 1,
+      "pages": 187,
+      "chapter": "spectral-height",
+      "related": [
+        "385-3",
+        "385-4",
+        "385-1"
+      ],
+      "section": 7
+    },
+    {
+      "id": "385-4",
+      "title": "Absolute spectral height inequalities on the projective line",
+      "slug": "Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026",
+      "locator": "Thm 1.1 · Thm 3.3 (p. 18)",
+      "page": 1,
+      "pages": 207,
+      "chapter": "spectral-height",
+      "related": [
+        "385-3",
+        "385-2",
+        "385-1"
+      ],
+      "section": 4
+    },
+    {
+      "id": "385-1",
+      "title": "Beal’s conjecture and primes of order three",
+      "slug": "Beals-conjecture-and-primes-of-order-three-December-14-2026",
+      "locator": "Thms 1.1–1.2",
+      "page": 1,
+      "pages": 45,
+      "chapter": "spectral-height",
+      "related": [
+        "385-4",
+        "385-2",
+        "383-1"
+      ],
+      "section": 5
+    },
+    {
+      "id": "379-1",
+      "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+      "slug": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+      "locator": "Thms 1.1–1.2 · Cor 6.2",
+      "page": 2,
+      "pages": 86,
+      "chapter": "euclidean-cat0",
+      "related": [
+        "382-1",
+        "379-6",
+        "379-4"
+      ],
+      "section": 2
+    },
+    {
+      "id": "379-6",
+      "title": "The matrix multiplication exponent is nine fourths",
+      "slug": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+      "locator": "Thm 1.1 · Cor 1.2–1.3",
+      "page": 1,
+      "pages": 111,
+      "chapter": "euclidean-cat0",
+      "related": [
+        "379-1",
+        "379-2"
+      ],
+      "section": 3
+    },
+    {
+      "id": "379-2",
+      "title": "Paths, trees and grids separate Valiant’s hierarchy",
+      "slug": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+      "locator": "Thm 1.1",
+      "page": 2,
+      "pages": 21,
+      "chapter": "euclidean-cat0",
+      "related": [
+        "379-1",
+        "379-3"
+      ],
+      "section": 5
+    },
+    {
+      "id": "379-3",
+      "title": "Circuit lower bounds for Hamiltonian cycle and the permanent",
+      "slug": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+      "locator": "Thm 1.1",
+      "page": 1,
+      "pages": 80,
+      "chapter": "euclidean-cat0",
+      "related": [
+        "379-2"
+      ],
+      "section": 5
+    },
+    {
+      "id": "379-4",
+      "title": "The logarithmic exponent of finite Fourier transforms",
+      "slug": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+      "locator": "Thm 1.1",
+      "page": 1,
+      "pages": 41,
+      "chapter": "euclidean-cat0",
+      "related": [
+        "379-1",
+        "379-5"
+      ],
+      "section": 5
+    },
+    {
+      "id": "379-5",
+      "title": "The logarithmic exponent of integer multiplication on tapes",
+      "slug": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+      "locator": "Thms 1.1–1.2",
+      "page": 1,
+      "pages": 43,
+      "chapter": "euclidean-cat0",
+      "related": [
+        "379-4"
+      ],
+      "section": 5
+    },
+    {
+      "id": "379-7",
+      "title": "An exponential bound for sunflowers",
+      "slug": "An-exponential-bound-for-sunflowers-November-24-2026",
+      "locator": "Thm 1.1 · Prop 2.1",
+      "page": 1,
+      "pages": 36,
+      "chapter": "euclidean-cat0",
+      "related": [
+        "379-1"
+      ],
+      "section": 5
+    }
+  ]
+}

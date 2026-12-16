@@ -1,10 +1,12 @@
 // Book model, home, knowledge map, mechanism pages, theory chapters, notation sidebars, and inline figure hydration.
 import {escapeHTML as e, inlineHTML, mathHTML, routeURL, githubBlobURL} from './lib.js';
+import {readingList, recentResearchHTML} from './papers.js';
 import {isEn, tr} from './i18n.js';
 import {
   algorithmDiagramHTML,
   miniDiagramHTML,
   homeArchitectureHTML,
+  sharedBitHTML,
   knowledgeMapDAGHTML,
   figureHTML,
   FIGURE_TRIANGLE,
@@ -17,6 +19,22 @@ const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 // Per-chapter metadata: related mechanisms, lab preset, and notation glossary for the right sidebar.
 const ARTICLE_META = {
+  'first-steps': {
+    mechanisms: ['mean-width-pricing', 'adelic-smith-comparison'], lab: 'adelic',
+    notation: [['v_p(m)', '素数 p 在 m 中的次数', 'Exponent of p in m'], ['W(S)', '平面凸包的半周长', 'Planar hull half-perimeter']],
+  },
+  periods: {
+    mechanisms: ['adelic-smith-comparison'], lab: 'adelic',
+    notation: [['r(z)', '输入的有理秩', 'Rational rank'], ['M=c^{-1}', '周期矩阵', 'Period matrix'], ['d_w', '权 w 的多重 ζ 值空间维数', 'Dimension in weight w']],
+  },
+  'zeta-and-heights': {
+    mechanisms: ['adelic-smith-comparison'], lab: 'adelic',
+    notation: [['e(T)', '平均每个输出的额外增量', 'Excess per output'], ['N_S^{(1)}', '截断计数', 'Truncated count'], ['δ(Z)', '特殊缺陷', 'Special defect']],
+  },
+  'spectral-height': {
+    mechanisms: ['spectral-height-beal'], lab: 'spectral-height',
+    notation: [['(c_v,d_v)', '普通深度与一阶提升深度', 'Ordinary and lifted depths'], ['P(T)', '恰三次整除 T 的素数 p ≥ 5 的积', 'Product of primes ≥ 5 of order exactly three']],
+  },
   genealogy: {
     mechanisms: ['mean-width-pricing', 'adelic-smith-comparison'],
     lab: 'mean-width',
@@ -52,7 +70,7 @@ const ARTICLE_META = {
     notation: [
       ['\\operatorname{rad}(abc)', '无平方因子素因子乘积', 'Squarefree product of prime divisors'],
       ['\\mathrm{tow}_h(t)', 'h 层指数塔函数', 'Height-h exponential tower function'],
-      ['P(T)', '整除 T 的所有素数之积', 'Product of primes dividing T'],
+      ['P(T)', '恰三次整除 T 的素数 p ≥ 5 的积', 'Product of primes ≥ 5 of order exactly three'],
       ['(c_v, d_v)', 'Fontaine 两层局部赋值与提升层', 'Fontaine two-layer valuation & lift depth'],
     ],
   },
@@ -186,10 +204,10 @@ function evidenceStripHTML(data) {
   const localStated = data.formalization?.summary?.stated ?? 0;
   const auditItems = data.audits?.items || [];
   const passAudits = auditItems.filter(i => i.status === 'pass').length;
-  const flaggedAudits = auditItems.filter(i => !i.reconciled).length;
+  const partial = auditItems.filter(i => i.status === 'partial').length;
   const cells = [
     {k: tr('1. 数学状态', '1. Math Status'), v: tr('2026.11–12 预印本（未同行评审）', 'Nov–Dec 2026 preprints (unrefereed)'), tone: 'neutral', href: '#/read/genealogy'},
-    {k: tr('2. MIT 外部审计', '2. MIT Audits'), v: tr(`${passAudits} 项全过 · ${flaggedAudits} 项待对账`, `${passAudits} all-pass · ${flaggedAudits} flagged`), tone: 'warn', href: '#/read/verification-audit'},
+    {k: tr('2. MIT 外部审计', '2. MIT Audits'), v: tr(`${passAudits} 页总评通过 · ${partial} 项部分完成`, `${passAudits} pass · ${partial} partial`), tone: 'warn', href: '#/read/verification-audit'},
     {k: tr('3. 本地 Lean 4', '3. Local Lean 4'), v: tr(`${localStated} 条 stated（0 本地证明）`, `${localStated} stated (0 proved locally)`), tone: 'neutral', href: '#/algorithm/spectral-height-beal'},
     {k: tr('4. 数值核验', '4. Numerics'), v: tr('atglab ↔ 浏览器 62 组向量对齐', 'atglab ↔ Browser 62 shared vectors'), tone: 'ok', href: '#/lab'},
   ];
@@ -205,10 +223,15 @@ export function homeHTML(model, data) {
     <section class="home-hero">
       <p class="home-kicker">${e(h.kicker)}</p>
       <h1>${e(h.title)}</h1>
-      <div class="home-statement">${block(h.statement)}</div>
+      <div class="home-statement"><div>${block(h.statement)}</div>${sharedBitHTML()}</div>
       <p class="home-about">${inlineHTML(h.about)}</p>
       <div class="actions">${h.actions.map(a => `<a class="button${a.primary ? ' primary' : ''}" href="${e(a.href)}">${e(a.label)}</a>`).join('')}</div>
       ${evidenceStripHTML(data)}
+    </section>
+    ${recentResearchHTML(data, true)}
+    <section>
+      <h2 class="home-title">${e(h.doorsTitle)}</h2>
+      <div class="home-doors">${h.doors.map(d => `<a class="home-door" href="${e(d.href)}"><span class="home-door-label">${e(d.label)}</span><strong>${e(d.title)}</strong><span class="home-door-text">${e(d.text)}</span><span class="door-arrow">${e(tr('进入板块 →', 'Open section →'))}</span></a>`).join('')}</div>
     </section>
     <section>
       <h2 class="home-title">${e(tr('体系总览与依赖结构', 'System Architecture & Dependency Flow'))}</h2>
@@ -218,10 +241,7 @@ export function homeHTML(model, data) {
       <h2>${e(h.standingTitle)}</h2>
       <dl class="home-facts">${h.standing.map(f => `<div class="standing-card"><dt>${inlineHTML(f.figure)}</dt><dd>${inlineHTML(f.text)}</dd></div>`).join('')}</dl>
     </section>
-    <section>
-      <h2 class="home-title">${e(h.doorsTitle)}</h2>
-      <div class="home-doors">${h.doors.map(d => `<a class="home-door" href="${e(d.href)}"><span class="home-door-label">${e(d.label)}</span><strong>${e(d.title)}</strong><span class="home-door-text">${e(d.text)}</span><span class="door-arrow">${e(tr('进入板块 →', 'Open section →'))}</span></a>`).join('')}</div>
-    </section>
+
   </div>`;
 }
 
@@ -231,6 +251,7 @@ export function contentsHTML(model, data) {
       <h1>${e(tr('知识地图', 'Knowledge Map'))}</h1>
       <p class="chapter-lead">${e(tr('三部分按依赖顺序排列：先分清人类已有地基与新建结构并建立欧氏 / CAT(0) 张量谱几何，再逐个拆解三个可手算的机制，最后看数论应用与外部 Lean 审计。', 'Three parts in dependency order: separate inherited foundations from new structures and set up Euclidean / CAT(0) tensor geometry, then take three hand-computable mechanisms apart, then turn to the number-theory applications and the external Lean audits.'))}</p>
     </header>
+    <div class="actions"><a href="#/read/first-steps" class="button primary">${tr('从一个例子开始','Start with an example')}</a><a href="#/papers" class="button">${tr('逐篇导读','Paper guides')}</a><a href="#/read/follow-ups" class="button">${tr('后续研究','Follow-ups')}</a></div>
     ${knowledgeMapDAGHTML(model)}
     ${model.parts.map(p => `<section id="part-${e(p.id)}" class="map-part-sec">
       <div class="map-part-head">
@@ -363,7 +384,8 @@ export function articlePageHTML(model, data, id) {
   const rawBody = renumberLinks(model, art.html.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, ''));
   const body = hydrateFigures(rawBody, data);
   const figCount = (rawBody.match(/data-figure="/g) || []).length;
-  const wordEst = isEn() ? Math.max(2, Math.round((art.text || '').split(/\s+/).length / 210)) : Math.max(2, Math.round((art.text || '').length / 420));
+  const prose = art.text.replace(/\]\(https?:\/\/[^)]+\)/g, ']').replace(/\]\(#\/[^)]+\)/g, ']');
+  const wordEst = Math.max(2, Math.round(isEn() ? prose.split(/\s+/).length / 210 : prose.length / 420));
   const meta = ARTICLE_META[id] || {};
   const relatedAlgs = (meta.mechanisms || []).map(mid => data.algorithms.find(a => a.id === mid)).filter(Boolean);
 
@@ -382,12 +404,12 @@ export function articlePageHTML(model, data, id) {
     </ul>
   </section>` : '';
 
-  const aside = `<section><h4>${e(tr('本章目录', 'Contents'))}</h4><ul class="book-links">${(art.toc || []).filter(t => t.level === 2).map(t => `<li><a href="${e(routeURL(`/read/${id}`, {section: t.id}))}">${inlineHTML(t.title)}</a></li>`).join('')}</ul></section>`
-    + notationCardHTML(meta.notation)
+  const sectionNav = `<section><h4>${e(tr('本章目录', 'Contents'))}</h4><ul class="book-links">${(art.toc || []).filter(t => t.level === 2).map(t => `<li><a href="${e(routeURL(`/read/${id}`, {section: t.id}))}">${inlineHTML(t.title)}</a></li>`).join('')}</ul></section>`;
+  const aside = sectionNav + notationCardHTML(meta.notation)
     + relatedAside;
 
   return {
-    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header><article class="prose">${body}</article>${ch ? pagerHTML(model, ch) : ''}`,
+    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header><details class="mobile-sections"><summary>${tr("本章目录","On this page")}</summary>${sectionNav}</details>${id === 'follow-ups' ? recentResearchHTML(data) : ''}<article class="prose">${body}</article>${readingList(data, id)}${ch ? pagerHTML(model, ch) : ''}`,
     aside, chapter: ch, title: ch ? `${ch.label} ${ch.title}` : art.title,
   };
 }

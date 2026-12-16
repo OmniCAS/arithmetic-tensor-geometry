@@ -40,5 +40,5 @@ export function setLang(next, {persist = true, emit = true} = {}) {
 export function localizedData(raw, targetLang = lang) {
   if (!raw) return raw;
   const pack = targetLang === 'en' && raw.en ? raw.en : raw.zh;
-  return {config: raw.config, formalization: raw.formalization, audits: raw.audits, ...pack};
+  return {config: raw.config, formalization: raw.formalization, audits: raw.audits, papers: raw.papers, ...pack};
 }

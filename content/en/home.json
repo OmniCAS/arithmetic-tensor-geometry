@@ -1,23 +1,63 @@
 {
-  "kicker": "OmniCAS Research Lab · New Mathematical Structure",
-  "title": "Arithmetic Tensor Geometry: Genealogy, Axioms, Mechanisms & Audits",
-  "statement": "A reproducible research lab dedicated to **Euclidean / CAT(0) tensor spectral geometry** and **Arithmetic Tensor Geometry (ATG)** (Nov–Dec 2026): unpacking placed tensors, convex-hull mean width, simultaneous adelic comparison, and Fontaine two-layer probes into readable theory, Python checks, interactive experiments, and third-party Lean 4 audit ledgers.\n\n$$H(T; x) = W(S) \\log_2 F_S(T), \\qquad \\sum_{p} \\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)$$",
-  "about": "Strict four-dimensional evidence separation: mathematical status, primary citations, external Lean 4 audits, and local Python finite models are tracked independently. The theorems discussed here come from preprints that have not been refereed.",
+  "kicker": "OmniCAS Mathematics · 16 December 2026",
+  "title": "Arithmetic tensor geometry",
+  "statement": "One bit shared by three people, or a separate secret for each pair? On an equilateral triangle of side one, the geometric prices are **3/2 and 3**.\n\nNow examine a tensor at each prime. Divisibility can hide information. How large can the combined loss be? That question connects matrix multiplication, approximation and zeta functions.",
+  "about": "Explore the 12 papers of 12 December alongside seven earlier geometry and complexity papers, four later papers on powers and independent research.",
   "actions": [
-    {"label": "Browse Knowledge Map →", "href": "#/contents", "primary": true},
-    {"label": "Core Mechanisms", "href": "#/algorithms"},
-    {"label": "Open Interactive Lab", "href": "#/lab"}
+    {
+      "label": "Start with an example →",
+      "primary": true,
+      "href": "#/read/first-steps"
+    },
+    {
+      "label": "23 paper guides",
+      "href": "#/papers"
+    },
+    {
+      "label": "Follow-ups",
+      "href": "#/read/follow-ups"
+    },
+    {
+      "label": "Try the lab",
+      "href": "#/lab"
+    }
   ],
-  "standingTitle": "Key Thresholds & Verification Scale",
+  "standingTitle": "Two numbers to read carefully",
   "standing": [
-    {"figure": "ω = 9/4", "text": "Euclidean spectral flats give only the trivial lower bound 2 for matrix multiplication; the bound 9/4 needs a non-Euclidean unit-arm tripod: tip perimeter 6, critical shared-label rate 8/3, ratio 6 / (8/3) = 9/4."},
-    {"figure": "176k – 2.6M LOC", "text": "Andrew Sutherland (MIT) independently replayed OpenAI's Lean proofs for Beal (176k lines), ERH (200k), abc (248k), Vojta (375k) and larger families up to 2.61M lines in sandboxes without network access; per-check results and rows not yet reconciled are in the audit ledger."}
+    {
+      "figure": "9/4",
+      "text": "Planar prices give a matrix exponent lower bound of two. The stronger claim needs tripods and tensor network compression."
+    },
+    {
+      "figure": "2⁵⁷",
+      "text": "This bound needs a primitive 3-full sum with two terms 4-full away from 3. Two cubes need a separate argument."
+    }
   ],
-  "doorsTitle": "Where to Start",
+  "doorsTitle": "Choose a question",
   "doors": [
-    {"label": "Genealogy", "title": "Human Foundations vs. AI Inventions", "text": "Bibliography-grounded audit separating five human lineages from five genuine structural inventions.", "href": "#/read/genealogy"},
-    {"label": "Mechanism", "title": "Placed Tensors, Mean Width & CAT(0) Tripod", "text": "Planar half-perimeter vs. three wires, the critical tripod behind 9/4, and a step-through check.", "href": "#/algorithm/mean-width-pricing"},
-    {"label": "Mechanism", "title": "Adelic Comparison & Smith Rank-Drop", "text": "Matrix prototype of the higher-order tensor product formula with worked prime-by-prime losses.", "href": "#/algorithm/adelic-smith-comparison"},
-    {"label": "Hands-On Lab", "title": "Interactive Browser Lab", "text": "Compute planar convex-hull mean widths, Smith adelic bounds, Fontaine b_T probes, and abc ratios.", "href": "#/lab"}
+    {
+      "label": "382 · Periods",
+      "title": "Why pair 1 with iπ?",
+      "text": "Their exponentials are e and −1. Follow the example into independence, period orbits and odd zeta values.",
+      "href": "#/read/periods"
+    },
+    {
+      "label": "383 · 384 · Primes",
+      "title": "How often should a repeated prime count?",
+      "text": "Count once for abc, amplify multiplicity for zeta zeros. Compare the opposing bounds in each proof.",
+      "href": "#/read/zeta-and-heights"
+    },
+    {
+      "label": "385 · Powers",
+      "title": "Why does Beal need more than abc?",
+      "text": "Start with 8 and 9. Follow local lifts, absolute heights and the role of finite search.",
+      "href": "#/read/spectral-height"
+    },
+    {
+      "label": "379 · Complexity",
+      "title": "How can a triangle constrain multiplication?",
+      "text": "Turn one summation label into three wires. See where the planar bound stops and why tripods appear.",
+      "href": "#/read/euclidean-cat0"
+    }
   ]
 }

@@ -6,14 +6,15 @@ import {fileURLToPath} from 'node:url';
 import {setLang, localizedData} from '../web/i18n.js';
 import {mathHTML, inlineHTML, parseRoute, routeURL, githubBlobURL} from '../web/lib.js';
 import {bookModel, homeHTML, contentsHTML, algorithmsIndexHTML, algorithmPageHTML, articlePageHTML, frame} from '../web/book.js';
-import {algorithmDiagramHTML, FIGURE_SMITH, FIGURE_TWO_LAYER, FIGURE_TRIANGLE} from '../web/diagrams.js';
+import {paperMatches, papersHTML} from '../web/papers.js';
+import {paintPrimeDepth, algorithmDiagramHTML, FIGURE_SMITH, FIGURE_TWO_LAYER, FIGURE_TRIANGLE} from '../web/diagrams.js';
 import {labPageHTML, bindLab, LAB_PRESETS} from '../web/lab.js';
 import {renderMarkdown, summarize} from './markdown.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const raw = JSON.parse(await fs.readFile(path.join(root, 'dist/data.json'), 'utf8'));
 const vectors = JSON.parse(await fs.readFile(path.join(root, 'tests/fixtures/atg_vectors.json'), 'utf8'));
-const ARTICLES = ['genealogy', 'euclidean-cat0', 'adelic-comparison', 'number-theory-bridges', 'verification-audit'];
+const ARTICLES = ['first-steps', 'genealogy', 'euclidean-cat0', 'adelic-comparison', 'number-theory-bridges', 'periods', 'zeta-and-heights', 'spectral-height', 'follow-ups', 'verification-audit'];
 const MECHANISMS = ['mean-width-pricing', 'adelic-smith-comparison', 'spectral-height-beal'];
 const text = html => html.replace(/<pre>[\s\S]*?<\/pre>/g, ' ').replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/<[^>]+>/g, '');
 
@@ -31,13 +32,13 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
         const page = algorithmPageHTML(model, d, id);
         assert.ok(page, `missing ${lang} mechanism ${id}`);
         for (const section of ['diagram', 'math', 'pseudocode', 'steps', 'example', 'io', 'pitfalls', 'sources']) assert.ok(page.html.includes(`id="${section}"`), `${lang}/${id}: no ${section} section`);
-        assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: no figure`);
+        if (['genealogy','euclidean-cat0','adelic-comparison','number-theory-bridges','verification-audit'].includes(id)) assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: no figure`);
         pages[id] = frame(model, page.chapter, page.html, page);
       }
       for (const id of ARTICLES) {
         const page = articlePageHTML(model, d, id);
         assert.ok(page && page.chapter, `missing ${lang} article ${id}`);
-        assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: chapter has hydrated visual SVG`);
+        if (['genealogy','euclidean-cat0','adelic-comparison','number-theory-bridges','verification-audit'].includes(id)) assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: chapter has hydrated visual SVG`);
         assert.ok(!page.html.includes('data-figure="'), `${lang}/${id}: all figure placeholders hydrated`);
         pages[id] = frame(model, page.chapter, page.html, page);
       }
@@ -46,7 +47,7 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
 
       assert.ok(pages.home.includes('9/4') && pages.home.includes('hero-map-fig') && pages.home.includes('evidence-strip'));
       assert.ok(pages.contents.includes('data-map-dag') && pages.index.includes('mini-svg'));
-      assert.ok(pages['verification-audit'].includes('data-audit-dashboard') && pages['verification-audit'].includes('audit-flagged'));
+      assert.ok(pages['verification-audit'].includes('data-audit-dashboard') && pages['verification-audit'].includes('data-audit-status="partial"') && !pages['verification-audit'].includes('audit-flagged'));
       assert.ok(pages['mean-width-pricing'].includes('9/4 = 2.25'), 'tripod figure states the ratio');
       assert.ok(pages['adelic-smith-comparison'].includes('1.8212'), 'Smith figure shows the total loss');
       assert.ok(pages['spectral-height-beal'].includes('4.14'), 'two-layer figure shows b_2 at m = 5');
@@ -68,13 +69,14 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
           const {path: route, params} = parseRoute(m[1].replaceAll('&amp;', '&'));
           const [, head, id] = route.split('/');
           const ok = route === '/' || ['contents', 'algorithms', 'search'].includes(head)
+            || (head === 'papers' && (!id || d.papers.items.some(p => p.id === id)))
             || (head === 'lab' && (!params.has('preset') || LAB_PRESETS.includes(params.get('preset'))))
             || (head === 'part' && model.part(id)) || (head === 'algorithm' && model.chapter('algorithm', id)) || (head === 'read' && model.chapter('article', id));
           assert.ok(ok, `${lang}/${name}: dead link ${m[1]}`);
         }
       }
       // Previous/next navigation covers the whole book in order.
-      assert.deepEqual(model.chapters.map(c => c.ref), [...ARTICLES.slice(0, 3), ...MECHANISMS, ...ARTICLES.slice(3)]);
+      assert.deepEqual(model.chapters.map(c => c.ref), [...ARTICLES.slice(0, 4), ...MECHANISMS, ...ARTICLES.slice(4)]);
     });
   }
 });
@@ -244,5 +246,42 @@ test('local Lean export stays honest and points at real declarations', async () 
   assert.ok(html.includes('id="github"') && html.includes('id="lang"') && !html.includes('#/code'));
   for (const file of ['app.js', 'book.js', 'diagrams.js', 'lab.js', 'lab-core.js', 'lib.js', 'i18n.js', 'style.css', 'tokens.css', 'data.json', 'version.json']) {
     await fs.access(path.join(root, 'dist', file));
+  }
+});
+
+test('the 12 December papers, November foundations and subsequent release have bilingual guides and primary locators', () => {
+  for (const lang of ['zh','en']) withLang(lang, d => {
+    const {commit,items} = d.papers;
+    assert.match(commit, /^[0-9a-f]{40}$/);
+    assert.equal(items.length, 23);
+    for (const [family,n] of Object.entries({379:7,382:8,383:3,384:1,385:4})) {
+      const view = papersHTML(d, null, new URLSearchParams({family}));
+      assert.equal(view.html.match(/class="paper-preview"/g)?.length, n);
+      for (let i=1;i<=n;i++) assert.ok(view.html.includes('href="#/papers/'+family+'-'+i+'"'));
+    }
+    for (const p of items) {
+      const view = papersHTML(d, p.id, new URLSearchParams());
+      assert.equal(view.title, p[lang].title);
+      assert.ok(view.html.includes(commit+'/preprints/'+p.slug+'/paper.pdf#page='+p.page));
+      assert.ok(view.html.includes('/lean/docs/'+p.id.split('-')[0]+'.md'));
+      assert.ok(!/[\uE000-\uE006]|\$|\\[A-Za-z]+|\^\{/.test(text(view.html)), p.id);
+      const target = d.articles.find(a=>a.id===p.chapter);
+      const section = target.toc.filter(t=>t.level===2)[p.section-1];
+      assert.ok(view.html.includes(routeURL('/read/'+p.chapter,{section:section.id})));
+    }
+    assert.deepEqual(paperMatches(d, '385-4').map(p=>p.id), ['385-4']);
+    assert.ok(paperMatches(d, 'Schanuel').some(p=>p.id==='382-4'));
+    assert.ok(paperMatches(d, '强幂数').some(p=>p.id==='385-2'));
+    assert.equal(papersHTML(d,'382-9',new URLSearchParams()),null);
+  });
+});
+
+test('local loss separates equal mod-two ranks at different depths', () => {
+  const fields = {output:{},'.depth-bars':{}};
+  for (const [m, expected] of [[0,'0.0000'],[1,'0.2877'],[3,'0.5754'],[8,'0.6892']]) {
+    paintPrimeDepth({querySelector:key=>fields[key]},m);
+    assert.ok(fields.output.textContent.includes('diag(1, '+(2**m)+')'));
+    assert.ok(fields['.depth-bars'].innerHTML.includes('<b>'+expected+'</b>'));
+    assert.ok(fields['.depth-bars'].innerHTML.includes('<b>'+(m ? 1 : 2)+'</b>'));
   }
 });

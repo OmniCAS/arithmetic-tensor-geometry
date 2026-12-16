@@ -1,0 +1,163 @@
+{
+  "382-1": {
+    "title": "Arithmetic tensor geometry",
+    "question": "Can rounding and modular wraparound defeat the geometric price?",
+    "result": "Each independent d-way label contributes its planar hull half-perimeter times log₂ d. The asymptotic lower bound survives vanishing relative norm error and a vanishing ratio of denominator bits to congruence bits.",
+    "bridge": "Taking traces brings the data back to rational numbers but introduces both kinds of error. This is where the November geometry needs strengthening.",
+    "lean": "No separate Comparator challenge for the general two-error bound."
+  },
+  "382-2": {
+    "title": "Adelic comparison for tensors and Hodge filtrations",
+    "question": "How do we add up local losses without a determinant?",
+    "result": "Over a totally imaginary field at a fixed positive scale, weighted expected local gaps are bounded by scale times tensor height. Under H1 one pair of embeddings serves a prescribed list of filtration tests.",
+    "bridge": "Choosing a different pair for each test would lose simultaneous control of the same period matrix.",
+    "lean": "The general comparison and Hodge transport are outside the Comparator statements."
+  },
+  "382-3": {
+    "title": "Monodromy and algebraic relations among periods",
+    "question": "Where else must a polynomial relation between integrals hold?",
+    "result": "For compatible cohomological systems as specified, relations on the period matrix persist along the connected 2-adic algebraic monodromy orbit. The group dimension bounds transcendence degree from below.",
+    "bridge": "For a non-CM elliptic curve this gives four independent periods and quasiperiods. Other applications require identifying the relevant group.",
+    "lean": "Separate challenges cover curve-period approximation and subspaces, not the general orbit theorem."
+  },
+  "382-4": {
+    "title": "Schanuel’s conjecture",
+    "question": "How many independent quantities must inputs and exponentials contain?",
+    "result": "For complex inputs of rational rank r, adjoining both the inputs and their exponentials gives transcendence degree at least r over the rationals.",
+    "bridge": "Use 1 and iπ. Their exponentials are e and −1. Only e and π remain after removing algebraic constants, so degree at least two forces algebraic independence.",
+    "lean": "Challenges include complex Schanuel, e and π, and four exponentials. Decidability of the real exponential field is outside their scope."
+  },
+  "382-5": {
+    "title": "The Mumford–Tate conjecture for abelian varieties",
+    "question": "Do the complex Hodge structure and torsion points see the same symmetries?",
+    "result": "For an abelian variety over a number field and each prime ℓ, the identity component of its ℓ-adic monodromy group equals its Mumford–Tate group after extension to ℚℓ.",
+    "bridge": "Interpolation at Hecke points uses the period-orbit estimate on a tuple of matrix units. The identity-component qualification matters.",
+    "lean": "The Mumford–Tate theorem is outside the 382 Comparator statements."
+  },
+  "382-6": {
+    "title": "Algebraic independence of odd zeta values",
+    "question": "How far beyond the irrationality of ζ(3) does this go?",
+    "result": "Every finite sublist of π, ζ(3), ζ(5), … is claimed algebraically independent over the algebraic numbers. Words in 2 and 3, including the empty word, index a basis of multiple zeta values.",
+    "bridge": "Encode iterated integrals as periods and establish a sufficiently large 2-adic image. In weight five, (2,3) and (3,2) give dimension two.",
+    "lean": "Challenges cover odd zeta values, the Hoffman basis and Zagier dimensions."
+  },
+  "382-7": {
+    "title": "The conjectures of Leopoldt and Gross–Kuz’min",
+    "question": "Can p-adic logarithms of units unexpectedly lose rank?",
+    "result": "With logₚ p = 0, rationally independent p-adic logarithms of nonzero algebraic numbers are algebraically independent over the algebraic numbers. This yields both rank formulas for every number field and prime.",
+    "bridge": "Determinants here only need logarithms of algebraic numbers. The full p-adic paper goes beyond algebraic exponential values.",
+    "lean": "Upstream scope covers the rank formulas. The Gross leading-term formula is outside the Comparator statements."
+  },
+  "382-8": {
+    "title": "The p-adic Schanuel conjecture",
+    "question": "What if the exponential values themselves are transcendental?",
+    "result": "For each prime p take inputs satisfying vₚ(z) > 1/(p−1), with vₚ(p)=1. Inputs and exponentials together have transcendence degree at least the rational rank of the inputs.",
+    "bridge": "The surplus above rank is expressed as a local intersection dimension for the exponential graph. At p=2 the valuation must strictly exceed one.",
+    "lean": "The disk inequality is covered. The local dimension identity is outside the challenge statements."
+  },
+  "383-1": {
+    "title": "The abc conjecture",
+    "question": "Can the set of prime divisors alone control the size of a sum?",
+    "result": "For coprime positive integers a+b=c and any ε>0, c ≤ Kε $rad(abc)^{1+ε}$, counting each prime once. For rational ε the optimum Kε is computable.",
+    "bridge": "A direct argument bounds how many height intervals contain exceptions. Locating the last one requires the explicit three-marked Vojta estimate.",
+    "lean": "Classical, effective and number-field forms are covered. Computability says little about feasible search size."
+  },
+  "383-2": {
+    "title": "Vojta’s conjecture and strong Bombieri–Lang",
+    "question": "What replaces 0, 1 and infinity in higher dimensions?",
+    "result": "For bounded-degree points on smooth proper integral varieties over number fields with normal crossings boundary, the paper computes a proper exceptional set and a constant in a truncated height inequality.",
+    "bridge": "Truncation counts repeated contact at each prime just once. On projective varieties of general type the application gives finiteness outside a geometric exceptional locus.",
+    "lean": "Truncated, effective and relative forms appear upstream. No curve point count depending only on genus and field follows here."
+  },
+  "383-3": {
+    "title": "Effective Zilber–Pink for mixed Shimura varieties",
+    "question": "Which unusually large intersections deserve a separate entry?",
+    "result": "For a fixed projective immersion of a complex mixed Shimura variety, the degree of an irreducible locally closed input computably bounds the sum of degrees of its optima.",
+    "bridge": "Finite-precision period comparison controls Hodge tensors. Under the stated algebraic model, embedding and input hypotheses the algorithm also lists defects and special closures.",
+    "lean": "The statements distinguish a bound from an enumeration. Arbitrary complex coefficients need not be computable inputs."
+  },
+  "384-1": {
+    "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+    "question": "Could a surplus of primes at selected scales be amplified?",
+    "result": "The paper claims that every zero of the Dedekind zeta function of every number field in the open critical strip has real part 1/2. Taking K=ℚ recovers RH.",
+    "bridge": "A hypothetical surplus becomes multiplicity. Adelic comparison bounds an information gain by a vanishing quantity, while an explicit family forces growth.",
+    "lean": "ERH and related Hecke and Artin statements are covered. For Artin, zeros and poles in the open strip are confined to the line. Poles on it remain possible."
+  },
+  "385-3": {
+    "title": "Simultaneous adelic comparison and arithmetic tensor geometry",
+    "question": "What if every change of precision required a new measurement?",
+    "result": "One geometric functional and one probability law per prime work for all nonzero algebraic-integer tensors and all positive scales. Total expected loss is bounded by scale times archimedean height.",
+    "bridge": "Rescaling the same sample compares precisions. Limits over finite rings then give measurements on frequency intervals.",
+    "lean": "The general simultaneous comparison theorem is outside the 385 challenges."
+  },
+  "385-2": {
+    "title": "The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions",
+    "question": "8 and 9 are powerful. Can three consecutive integers be powerful?",
+    "result": "Every prime divisor must occur at least twice. If n>d>0 and n−d, n and n+d are powerful, then d ≥ 3 and d > $n^{1−3/√10}$/52.",
+    "bridge": "The growing gap bound is independent of finite search. Lattice searches finish steps one and two. Beal uses the interval product formula in Theorem 6.6.",
+    "lean": "The EMW result is outside the 385 formalization. The paper directory links the computational supplement."
+  },
+  "385-4": {
+    "title": "Absolute spectral height inequalities on the projective line",
+    "question": "Can simultaneous closeness at many primes be bounded without a degree penalty?",
+    "result": "For nonrational algebraic points the weighted two-layer coordinate sum is strictly below twice the height minus 0.8588. For totally real points use b₃ and subtract 1.3753.",
+    "bridge": "The second layer measures what survives a first-order lift. Changing targets in Beal requires the more general Theorem 3.3.",
+    "lean": "No separate challenge covers these height bounds. The lab computes local terms only."
+  },
+  "385-1": {
+    "title": "Beal’s conjecture and primes of order three",
+    "question": "Can a Fermat-type sum have coprime bases when the exponents differ?",
+    "result": "For positive integers x, y, z and integer exponents i, j, k ≥ 3 with xⁱ+yʲ=zᵏ, one prime divides all three bases. Equal exponents and cancellation give Fermat’s Last Theorem.",
+    "bridge": "Two 4-full terms away from 3 give M < 2⁵⁷. Two cubes require a separate argument. Applications include positive Nagell–Ljunggren and signed rational Catalan.",
+    "lean": "Beal and FLT have challenges. Lean takes another proof route and does not certify the other three manuscripts."
+  },
+  "379-1": {
+    "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+    "question": "How much does one shared label cost compared with three wires?",
+    "result": "Over any field a price exists for placed tensors. A bit shared across a set costs its normalized mean width, half the convex perimeter in the plane.",
+    "bridge": "Local linear maps cannot raise the price. Transforming cheap resources into an expensive target therefore imposes a lower bound.",
+    "lean": "Upstream covers finite dimensions. The infinite-dimensional Hilbert extension remains outside."
+  },
+  "379-6": {
+    "title": "The matrix multiplication exponent is nine fourths",
+    "question": "How many summands turn one label into three independent indices?",
+    "result": "For formal polynomial identities over every field, the square exponent is 9/4 and the dual exponent is 1/2.",
+    "bridge": "Planar pricing always gives ratio two. The stronger bound uses nonflat geometry, synchronized sphere-tensor prices and network compression.",
+    "lean": "Challenges cover the exponents and rectangular formula. The explicit nonscalar gate bound at each size is outside."
+  },
+  "379-2": {
+    "title": "Paths, trees and grids separate Valiant’s hierarchy",
+    "question": "How much does reuse, then summing over witnesses, buy?",
+    "result": "State sums on paths, binary trees and grids separate VF ⊊ VBP ⊊ VP ⊊ VNP over every field.",
+    "bridge": "A labeling selects one table entry per vertex. Computing its product is easy. Summing across all labelings can be hard.",
+    "lean": "Exact arithmetic separations are covered. These classes of polynomial families do not settle Boolean P versus NP."
+  },
+  "379-3": {
+    "title": "Circuit lower bounds for Hamiltonian cycle and the permanent",
+    "question": "Can cancellations make the permutation sum cheap?",
+    "result": "Directed Hamiltonian cycle needs superpolynomial arithmetic circuits over every field. The permanent does too in characteristic other than two.",
+    "bridge": "In characteristic two both signs coincide and the permanent becomes the determinant, explaining the exception.",
+    "lean": "Upstream covers superpolynomial exact lower bounds. The stronger approximation estimate is outside."
+  },
+  "379-4": {
+    "title": "The logarithmic exponent of finite Fourier transforms",
+    "question": "How much logarithmic overhead survives sharing across outputs?",
+    "result": "For a finite abelian group of order N invertible in the field, with required roots of unity present, binary linear gate cost is $N(log N)^{1/2+o(1)}$.",
+    "bridge": "The cost per independent transform survives cross-batch mixing. The unit is a linear gate, distinct from a tape operation.",
+    "lean": "Single and batched transforms are covered. The corresponding formal polynomial multiplication lower bound is outside."
+  },
+  "379-5": {
+    "title": "The logarithmic exponent of integer multiplication on tapes",
+    "question": "What happens when tape movement counts?",
+    "result": "One deterministic multitape machine uses $n(1+log n)^{1/2+o(1)}$ time and linear space. The Ω(n√log n) lower bound assumes variable-count Weak ETH.",
+    "bridge": "Even the low n bits face that conditional bound. An infimum of 1/2 leaves attainment open.",
+    "lean": "Separate statements cover the upper and conditional lower bounds. Division and square root extensions are outside."
+  },
+  "379-7": {
+    "title": "An exponential bound for sunflowers",
+    "question": "How many small sets force r equal pairwise intersections?",
+    "result": "For each fixed r ≥ 3 a base Bᵣ exists. More than Bᵣᵏ distinct sets of size at most k force an r-petal sunflower.",
+    "bridge": "Translate equal intersections into shared-label tests. The exponential base depends only on r, unlike the old factorial bound.",
+    "lean": "The uniform-size, fixed-base result is covered. The paper’s quantitative base is outside."
+  }
+}

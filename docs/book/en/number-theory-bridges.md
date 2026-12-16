@@ -1,37 +1,51 @@
-# Four Number-Theory Families & Concurrent Routes
+# Four number-theory families and concurrent work
 
-Across December 12–14, 2026, OpenAI's repository applied Arithmetic Tensor Geometry to four major number-theory families (16 preprints in total). During the same week, Levent Alpöge and an anonymous colleague, working with Claude along a traditional arithmetic-geometry route, submitted a separate, very large Lean formalization covering some of the same conjectures.
+Hide the titles of the twelve papers and ask a common question. If a mathematical object were unusually special, what traces would it leave at many primes? Arithmetic tensor geometry compares such local effects with global size. Choosing two quantities worth comparing is a central step in each application.
 
-## The Four ATG Number-Theory Families
+## How to read the twelve papers in three groups
 
-| Family | Date | Papers | Claimed Theorems | Role of ATG |
-|---|---|---|---|---|
-| **Family 382** (Transcendence & Periods) | 2026-12-12 | 8 | Complex & $p$-adic Schanuel (hence algebraic independence of $e, \pi$ and four exponentials), joint independence of $\pi, ζ(3), ζ(5), \dots$, Zagier MZV dimensions, Leopoldt & Gross–Kuz'min, Mumford–Tate for abelian varieties | Core ATG + adelic Hodge-filtration comparison + period monodromy to rule out unexpected algebraic relations. |
-| **Family 383** (Diophantine Problems) | 2026-12-12 | 3 | Effective $abc$ ($c \le \max\{\mathrm{tow}_6(10^{15}N), \mathrm{rad}(abc)^{1+ε}\}$ with $N = 1 + \lceil 1/ε \rceil$; the least constant $K_ε$ is computable for rational $ε$), number-field $abc$, effective truncated Vojta & strong Bombieri–Lang, effective Zilber–Pink | Encodes coprime triples and boundary contact orders into multi-prime congruence tensors bounded via spectral comparison. |
-| **Family 384** (Zeta Functions) | 2026-12-12 | 1 | Extended Riemann Hypothesis (ERH) for Dedekind $ζ_K(s)$ over every number field (yielding RH, GRH for primitive Dirichlet characters, finite-order Hecke & Artin $L$-functions) | **Tensor Stepanov–Bombieri**: modeled on the multiplicity method for curves over finite fields, with a weighted count of primes and a tensor in place of a single determinant to give each prime high multiplicity (the auxiliary prime $q$, $b^m \equiv b \pmod{q}$ and related details come from the body of the paper and are not yet checked line by line). |
-| **Family 385** (Perfect Powers & Beal) | 2026-12-14 | 4 | Beal's conjecture ($x^i + y^j = z^k, i,j,k \ge 3 \implies \gcd(x,y,z) > 1$), new FLT proof (6-line Lean deduction), positive Nagell–Ljunggren, signed rational Catalan, Erdős–Mollin–Walsh (EMW) conjecture | Bypasses the six-fold tower of effective $abc$ via simultaneous adelic comparison + Fontaine $A_{\mathrm{inf}}$ height bounds + degree 6 & 12 covers ($U^6 = 1$) + Eisenstein factorization, reaching $M < 2^{57}$. |
+The [release log](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/history.md) lists the first three groups on 12 December 2026 and four more papers on 14 December. Dates on the PDFs or edition folders may be earlier. This reading order follows preprint arguments checked through 16 December.
+
+| Entry | Mathematical step | Continue |
+|---|---|---|
+| [First two in 382](#/papers/382-1) | Stabilize planar prices against norm and congruence errors, then compare tensors across places of a number field. | [Two errors and adelic comparison](#/read/adelic-comparison) |
+| [Other six in 382](#/papers?family=382) | Period relations propagate along orbits, feeding complex Schanuel, odd zeta values and Mumford–Tate. Logarithms of algebraic numbers and the general p-adic graph have separate arguments. | [Periods and transcendence](#/read/periods) |
+| [Three in 383](#/papers?family=383) | Effective Vojta on a three-marked line yields explicit abc. Zilber–Pink on mixed Shimura varieties uses finite-precision period comparison. | [Three marks and optima](#/read/zeta-and-heights) |
+| [One in 384](#/papers/384-1) | Amplify multiplicities from a hypothetical prime surplus and bound the same information gain twice. The rational field gives RH. Critical-line Artin poles are allowed. | [Primes and zeros](#/read/zeta-and-heights) |
+| [Four in 385](#/papers?family=385) | Measurements across scales yield a product formula on frequency intervals and lead to spectral heights and perfect powers. | [Powerful numbers and Beal](#/read/spectral-height) |
 
 ```figure
 fig-four-families
 ```
 
-## Why Effective abc Alone Does Not Close Beal
+## Three distinctions in the dependencies
 
-Following Darmon and Granville, applying Family 383's effective $abc$ bound at $ε = 1/42$ to a primitive solution of hyperbolic signature ($1/i + 1/j + 1/k < 1$) yields a uniform bound of $\mathrm{tow}_6(43 \cdot 10^{15})$ — astronomically beyond exhaustive search. Family 385 therefore develops a degree-independent absolute spectral height inequality with small explicit constants: with at least two $4$-full terms (away from the prime 3) it gives $M < 2^{57}$, within reach of exhaustive search; the remaining two-cube case is handled over the Eisenstein integers $\mathbb{Z}[ζ_3]$ (primitive sums of $4$-full terms satisfy $M < 2^{55}$, hence $k \le 38$). The paper states that its proof is independent of the $abc$ estimate above; and per `lean/docs/385.md` in `openai/math`, the Lean proof of Beal follows yet another path than the paper.
+**Separate branches can share tools.** Both the matrix exponent $9/4$ and the arithmetic arguments draw on [Euclidean prices in 379](#/papers/379-1). The later simultaneous theorem was also unnecessary for the earlier release. Begin with [fixed-scale comparison](#/papers/382-2).
+
+**A citation can refer to an intermediate theorem.** [Beal](#/papers/385-1) uses Theorem 6.6 of [EMW](#/papers/385-2). One can skip the final search ruling out three consecutive powerful numbers while following the interval product formula into Beal.
+
+**Different strengths of a result matter.** In the [abc paper](#/papers/383-1), Theorem D bounds the number of height intervals containing exceptions. Even a single such interval could be extremely far away. Theorem A uses the quantitative Vojta appendix to bound its location.
+
+## Why effective abc still leaves work for Beal
+
+Consider $x^i+y^j=z^k=M$ in coprime positive integers with exponents at least two and reciprocal sum below one. In increasing order the exponents dominate one of $(2,3,7)$, $(2,4,5)$ or $(3,3,4)$ coordinatewise. Their reciprocal sum is at most $41/42$. Bounding each base by the corresponding root of M gives
+
+$$\operatorname{rad}(xyz)\le xyz\le M^{1/i+1/j+1/k}\le M^{41/42}.$$
+
+Apply [abc Theorem A](#/papers/383-1) to the three powers with $\epsilon=1/42$. Powers leave the set of prime factors unchanged. The radical term satisfies
+
+$$\operatorname{rad}(xyz)^{43/42}\le M^{1763/1764}<M.$$
+
+Only $M\le \mathrm{tow}_6(43\cdot10^{15})$ remains. Start inside the parentheses and raise two to the current value six times. **The bound is finite but far beyond enumeration.** [Page 2 of Beal](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf#page=2) gives this calculation and explains that the proof is independent of this estimate.
 
 ```figure
 fig-fermat-signatures
 ```
 
-## Concurrent Control Experiment: OpenAI ATG vs. Alpöge–Claude
+When all exponents are at least three, only $(3,3,3)$ lies on the boundary. The new approach retains which primes occur exactly three times. In a primitive 3-full sum with two terms 4-full away from the prime three it gives $M<2^{57}$. Two cubes require a separate factorization. Follow the [two covers and finite search](#/read/spectral-height).
 
-On December 7, 2026, Levent Alpöge published 41 statements-only Lean files (`statements_only.tar.gz`) produced heavily with Claude; on December 12 his team delivered **15 complete Lean projects totaling 100,327 modules and 14,577,554 lines of Lean**, all independently checked by Andrew Sutherland at MIT by December 14.
+## Comparing concurrent results
 
-| Dimension | OpenAI Internal Model (ATG) | Alpöge–Anonymous–Claude |
-|---|---|---|
-| **Authorship & workflow** | Manuscripts signed OpenAI; the papers say the theory was built with AI and do not describe the workflow | Alpöge and a colleague used Claude to obtain the results (per `history.md`, relaying their announcement) |
-| **Mathematical Language** | Strassen asymptotic tensor spectra + $\mathrm{CAT}(0)$ + adelic tensor comparison | Classical arithmetic geometry / representation theory extensions (theta lifts, candidate "absolute shtukas") |
-| **Distinct Highlights** | $\omega = 9/4$, Valiant hierarchy, Schanuel, odd $ζ$ values, Beal & EMW | Effective Roth, effective Mordell / Shafarevich, Artin/Dedekind conjectures, Skolem decidability |
-| **Lean Scale** | 176k – 2.61M lines per audited family | 14.58M lines across 15 projects |
+Alpöge and a collaborator announced 41 formal statements on 7 December. The [readable edition of 16 December](https://github.com/AndrewVSutherland/alpoge-anon-claude) allows comparison by topic. For zeta zeros, compare the fields being quantified over, then the treatment of poles and the definition of analytic continuation. Similar titles can hide differences. See [external checks](#/read/verification-audit) for versions and coverage.
 
-Two routes in entirely different languages touching ERH, $abc$, Vojta, and Zilber–Pink in the same week make a rare parallel sample; the ERH paper says its work was done independently of any knowledge of the other proofs and makes no claim of priority.
+[Follow-up research](#/read/follow-ups) explores how the geometry improves graph tensor rank bounds and constrains finite-precision retrieval.

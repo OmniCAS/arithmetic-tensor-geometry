@@ -45,7 +45,16 @@ export async function buildSite() {
   for (const file of await fs.readdir(path.join(root, 'web'))) {
     await fs.copyFile(path.join(root, 'web', file), path.join(distDir, file));
   }
-  const data = {config, formalization, audits, zh, en};
+  const papers = await readJSON('content/papers.json');
+  for (const lang of ['zh', 'en']) {
+    const copy = await readJSON('content/' + lang + '/papers.json');
+    if (Object.keys(copy).length !== papers.items.length) throw Error('Wrong paper count for ' + lang);
+    for (const item of papers.items) {
+      if (!copy[item.id]) throw Error('Missing ' + lang + ' paper ' + item.id);
+      item[lang] = copy[item.id];
+    }
+  }
+  const data = {config, formalization, audits, papers, zh, en};
   await fs.writeFile(path.join(distDir, 'data.json'), JSON.stringify(data, null, 2) + '\n', 'utf8');
   await fs.writeFile(path.join(distDir, 'version.json'), JSON.stringify({
     repository: config.repository, template: config.template, commit: gitCommit(), builtAt: new Date().toISOString(),

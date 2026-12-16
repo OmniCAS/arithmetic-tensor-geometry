@@ -1,41 +1,36 @@
 # 四维证据口径与 MIT 多内核 Lean 4 审计追踪
 
-面对数十万至上千万行由 AI 产出的形式化代码与数百页未经过同行评审的预印本，最容易犯的错误是把**机器内核验真**、**定义忠实度**、**未形式化正文审查**与**人类数学理解**混为一谈。本仓库严格采用四维独立口径记录状态。
+一条 Lean 定理通过核验，可以支持论文中的一个结论。同一篇论文的其他结果、文字证明和数值实验仍各有自己的证据。先看核验了哪一句，再看用了哪些检查器。
 
-## 拆清“形式化保证什么”与“不能保证什么”
+## 八份独立审计记录
 
-许多大众科普声称“Lean 形式化只能保推导步没错，保不了中间核心引理有没有隐藏漏洞”。这一说法对**零 `sorry`、仅依赖三大标准公理、经多个独立检查器重放且命题与标准库逐字一致的简单定理**并不准确：
-
-1. **机器多内核已彻底消除的风险**：当 `#print axioms` 仅打印 Lean 三大标准公理（`propext`、`Classical.choice`、`Quot.sound`），不含 `sorry`、不含自定义公理、也不依赖 `Lean.ofReduceBool` / `native_decide`，且 Lean 自带内核的逐模块重放（`leanchecker`）与独立实现的检查器（`lean4lean`、`nanoda`、`con-leche`、`con-ron`）都接受时，**中间十几万行里的引理即使写得再绕，也不会让最终陈述在逻辑上落空**（前提是这些内核本身健全）。对于 `BealConjecture.beal_conjecture`（3 行初等自然数算术，与 DeepMind `FormalConjectures` 逐字一致）、`FermatLastTheorem` 与 `RiemannHypothesis`（直接使用 Mathlib 标准定义），逻辑真值仅取决于类型论内核健全性与基础定义本身。
-2. **依然需要数月乃至数年人工核验的四个真实边界**：
-   - **未形式化手稿**：`openai/math` 的 `history.md` 最近一次给出的比例是 2026-10-07 的 300 / 719 ≈ 42% 顶层结论有 Lean 证明，此后新增的家族没有更新这个数字。就本站涉及的家族而言，Family 385 另外三篇论文的主要结果（含 EMW 猜想）、Family 382 的 Mumford–Tate 猜想与 Hodge 滤过阿代尔比较均**不在形式化范围内**。稿件出错并非假想：同一份 `history.md` 记录了 2026-10-07 因一处符号错误使抵消论证失效而撤回三篇关联稿件。
-   - **Lean 路径与论文正文路径不同**：`openai/math` 的 `lean/docs/385.md` 明确写明，Beal 猜想的 Lean 证明**不同于第一篇论文的证明**，且形式化不覆盖另外三篇论文的主要结果；因此论文正文仍需独立数学审稿。
-   - **复杂几何命题的定义忠实度**：Vojta 截断高度不等式、混合 Shimura 簇 Zilber–Pink、Artin $L$ 函数等的 challenge 文件长达数百至上千行，需领域专家逐行审计其定义是否完全等价于经典文献陈述。
-   - **同行评审、人类理解与奖项规则**：Beal 百万美元悬赏与克雷千禧年奖均要求在权威同行评审期刊正式发表并获得数学界广泛认可。
-
-## MIT Andrew Sutherland 独立多内核审计台账（截至 2026-12-16）
+2026-12-16 18:10 UTC 核对了 [MIT 的 Andrew Sutherland](https://math.mit.edu/~drew/) 发布的七份 OpenAI 审计和一份对照记录。卡片总评沿用各页结论，按工具列出的状态另保留明确中断的全闭包重放。各页可能共用大量依赖，行数不能相加当作独立证明的规模。
 
 ```figure
 fig-audit-dashboard
 ```
 
-以下数据转录自 MIT 计算数论学家 Andrew Sutherland 维护的公开审计页面（192 核 AWS 机器，运行证明代码的步骤都在无网沙箱内，借 Claude Code 编排，`Lean v4.34.1` / `Mathlib d13f23b7`）。“状态”一列是各页面的总括结论，逐项检查以页面为准：
+## 看懂一次核验
 
-| 审计项目（`math.mit.edu/~drew/`） | 来源与家族 | 模块数 | Lean 行数 | 当前状态 | 关键声明对齐 |
-|---|---|---:|---:|---|---|
-| [beal/](https://math.mit.edu/~drew/beal/) | `openai/math` Family 385 (`d8a83e95`) | 925 | 176,218 | **全部通过**（12.15） | `Beal` 逐字匹配 `FormalConjectures`；FLT 为 6 行推论；3 标准公理 |
-| [erh/](https://math.mit.edu/~drew/erh/) | `openai/math` Family 384 (`0a7d702b`) | 1,081 | 199,784 | **全部通过**（12.12） | `riemannHypothesis` 直接使用 Mathlib 标准定义；5/5 定理仅 3 标准公理 |
-| [abc/](https://math.mit.edu/~drew/abc/) | `openai/math` Family 383 (`d8a83e95`) | 1,189 | 248,201 | **全部通过**（12.15） | `ClassicalABC` 逐字匹配 `FormalConjectures` |
-| [vojta/](https://math.mit.edu/~drew/vojta/) | `openai/math` Family 383 (`d8a83e95`) | 1,789 | 374,926 | **全部通过**（12.15） | 需专家继续复核截断 Vojta 与强 Bombieri–Lang 的复杂陈述定义 |
-| [schanuel/](https://math.mit.edu/~drew/schanuel/) | `openai/math` Family 382 (`0a7d702b`) | 5,993 | 1,410,020 | 截至 12.12 重放进行中 | 含复 Schanuel、$e, \pi$ 代数独立、四指数等 |
-| [leopoldt/](https://math.mit.edu/~drew/leopoldt/) | `openai/math` Family 382 (`0a7d702b`) | 6,313 | 1,472,152 | 截至 12.12 重放进行中 | 含 $p$-adic Schanuel、Leopoldt、奇数 $ζ$ 值、Zagier MZV |
-| [zilber-pink/](https://math.mit.edu/~drew/zilber-pink/) | `openai/math` Family 383 (`d8a83e95`) | 13,808 | 2,607,454 | 截至 12.15 重放进行中 | 混合 Shimura 簇最优子簇列表与次数界 |
-| [alpoge-anon-claude/](https://math.mit.edu/~drew/alpoge-anon-claude/) | Alpöge–Anonymous–Claude（15 项目） | 100,327 | 14,577,554 | **全部通过**（12.14） | 附带 $abc$/ERH 桥接到 `FormalConjectures` 与 RFC 3161 时间戳 |
+1. **先找陈述。** 挑战文件规定要证明的命题，解答给出证明。挑战模板可含 `sorry`。检查解答时，要看目标实际依赖的公理。这里的三个标准公理为 `propext`、`Classical.choice`、`Quot.sound`。
+2. **再看比对。** Comparator 检查解答是否满足挑战。与 Formal Conjectures 的源码文本对照另算一层。例如 [ERH](https://math.mit.edu/~drew/erh/) 的 RH 命题使用 Mathlib 定义，而 Artin 命题只限制开带内零点和极点的位置，不能据此排除临界线上的极点。
+3. **看重放范围。** `--from-export` 检查导出文件，逐模块重放分别检查各模块，`--fresh` 在一个进程内从头重放整个依赖闭包，包含 Mathlib。Lean 4.36 捆绑的 lean4lean 读不了这些 4.34 导出文件时，审计使用兼容版本重放。徽章概括工具级证据，具体运行方式见原页。
+4. **回到数学。** 在所用公理和内核健全性的前提下，重放支持形式命题的逻辑推导。人仍需核对定义、量词、例外集与论文表述。再现小例可以检验公式的实现，不能证明一般命题。
 
-读这张表时要注意三点：
+## 为什么两处中断只有一处总评为部分完成
 
-- **“全部通过”不是单一检查**：各审计页逐项列出沙箱构建、`#print axioms`、Lean 自带内核逐模块重放（`leanchecker`）、`lean4lean` 重放，以及对导出证明运行的 `nanoda`、`con-leche`、`con-ron` 与 Comparator 式陈述比对。审计页同时声明：被检查的是 OpenAI 挑战文件里的陈述，这些陈述是否就是论文所称的定理，不在检查范围内。
-- **状态随提交变化，其中两行尚未对上**：`abc/` 页记录，12 月 12 日 `MinimalFourTermException` 曾被 `lake comparator` 拒绝（挑战与解答中一个辅助实例的证明项不一致，陈述相同），OpenAI 修改挑战文件后于 12 月 15 日在 `d8a83e95` 上重跑通过。本仓库在 2026-12-16 复查时，能取到的 `vojta/` 与 `zilber-pink/` 页面快照（抓取于 12 月 15 日 15:00 UTC）仍停在提交 `0a7d702b`：三个 Vojta 挑战与 Zilber–Pink 挑战各有 `lake comparator` 一项因同类原因未过，其余已完成的检查通过；Zilber–Pink 另有三项未跑完（其中 `nanoda` 因导出体积超出其容量上限而中止），行数记为 2,607,453。上表这两行的提交号、日期与状态沿用首版台账，尚未与实时页面再次对上，引用前请以审计页为准。
-- **本台账没有 Family 379 的条目**：$\omega = 9/4$ 所在家族的外部重放记录尚未收录；其上游形式化范围见 `openai/math` 的 `lean/docs/379.md`（例如无限维希尔伯特空间的推广与逐尺寸下界 $\lceil n^{9/4}/2 \rceil$ 未形式化）。
+- [复 Schanuel](https://math.mit.edu/~drew/schanuel/) 的九个挑战逐项通过，lean4lean 全闭包也通过。Lean 自带内核的全闭包重放耗尽内存，原页将这次中止列入总评，故标为部分完成。
+- [Zilber–Pink](https://math.mit.edu/~drew/zilber-pink/) 的导出检查和 lean4lean 全闭包通过。机器中断的那次 `leanchecker --fresh` 在原页正文说明，未计入结果表。因此保留原页通过的总评，并标出这次未完成的尝试。两次中断均没有拒绝任何声明。
+- [Leopoldt 与周期](https://math.mit.edu/~drew/leopoldt/) 的 Lean 导出检查通过。lean4lean 全闭包的成功退出码可在时间线追溯，原日志没有保留。
 
-> **本仓库范围声明**：本仓库不重复托管上述百兆级 Lean 证明导出树；本地 `lean/Challenge/Main.lean` 仅收录用于阅读对照的参考声明（明确标注为 `stated`），数值实验统一由 `atglab/` 与 `tests/test_atglab.py` 本地复现。
+## 重新运行时改了什么
+
+12 月 12 日曾出现挑战与解答中的辅助证明项不同，导致 Comparator 拒收。到提交 `d8a83e95f278`，[abc](https://math.mit.edu/~drew/abc/) 与 [Vojta](https://math.mit.edu/~drew/vojta/) 修改了挑战侧的实例选择，解答导出文件逐字节未变。Zilber–Pink 同时修改了挑战文件和三个证明模块。引用重跑结果时需要带上版本。
+
+**对照组也有两个版本。** Alpöge–Anonymous–Claude 的[原始交付](https://math.mit.edu/~drew/alpoge-anon-claude/release/index.html)包含 14 个压缩包、15 个项目，按项目累计 14,577,554 行。41 条公开陈述均通过目标比对和 Lean 内核检查，部分独立工具遇到限制。核验团队在不改变声明命题的情况下做了 12 处调整并整理命名。[12 月 16 日可读版](https://math.mit.edu/~drew/alpoge-anon-claude/)累计 14,579,190 行，卡片使用这一版。56 个证明文件各做八项检查，共 448 项，另有 50 次全闭包重放。另列的 62 条后续定理中，60 条有独立挑战，未计入最初 41 条。
+
+## 论文与本地复现的边界
+
+- [Beal 审计](https://math.mit.edu/~drew/beal/)覆盖 Beal 和由此推出的费马大定理。[Family 385 说明](https://github.com/openai/math/blob/main/lean/docs/385.md)明确指出 Lean 证明走了另一条路线，其余三篇的主结果，包括 EMW，未在这组形式化中覆盖。
+- [Family 382 的范围](https://github.com/openai/math/blob/main/lean/docs/382.md)未包括一般张量界、Hodge 滤过比较、周期关系的单值群定理与阿贝尔簇的 Mumford–Tate 猜想。[Family 379](https://github.com/openai/math/blob/main/lean/docs/379.md)在本站仅追踪上游范围，矩阵乘法指数与逐尺寸门数下界也须分别核对。
+- 本站的 `lean/Challenge/Main.lean` 仅有两个标为 `stated` 的参考目标，均含 `sorry`。一个改写了 Beal 的公因数条件，另一个只核对三脚架比值的算术等式。[实验台](#/lab)与 `atglab/` 使用共享测试数据，覆盖有限输入。

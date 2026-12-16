@@ -4,11 +4,28 @@
     {
       "id": "foundations",
       "title": "Genealogy & Core Axioms",
-      "intro": "Separate inherited human foundations from genuine structural inventions, then build Euclidean / CAT(0) tensor geometry and adelic comparison.",
+      "intro": "Begin with an example, then trace spectral points, geometric prices and global comparison.",
       "chapters": [
-        {"kind": "article", "ref": "genealogy", "title": "Genealogy & Originality: From Strassen's Spectrum to ATG"},
-        {"kind": "article", "ref": "euclidean-cat0", "title": "Euclidean Tensor Geometry & CAT(0) Spaces"},
-        {"kind": "article", "ref": "adelic-comparison", "title": "Two-Error Stability, Adelic Comparison & Hodge Filtrations"}
+        {
+          "kind": "article",
+          "ref": "first-steps",
+          "title": "From one shared bit to all primes"
+        },
+        {
+          "kind": "article",
+          "ref": "genealogy",
+          "title": "Genealogy & Originality: From Strassen's Spectrum to ATG"
+        },
+        {
+          "kind": "article",
+          "ref": "euclidean-cat0",
+          "title": "Euclidean Tensor Geometry & CAT(0) Spaces"
+        },
+        {
+          "kind": "article",
+          "ref": "adelic-comparison",
+          "title": "Two-Error Stability, Adelic Comparison & Hodge Filtrations"
+        }
       ]
     },
     {
@@ -16,18 +33,58 @@
       "title": "Core Mechanisms & Calculators",
       "intro": "Each mechanism includes a concrete geometric/numerical SVG diagram, formulas, pseudocode, worked example verified by atglab/, and interactive lab preset.",
       "chapters": [
-        {"kind": "algorithm", "ref": "mean-width-pricing", "title": "Placed Tensors, Mean Width & the 9/4 CAT(0) Tripod"},
-        {"kind": "algorithm", "ref": "adelic-smith-comparison", "title": "Adelic Comparison & Smith Rank-Drop Inequality"},
-        {"kind": "algorithm", "ref": "spectral-height-beal", "title": "Fontaine Two-Layer Probe & Beal Spectral Height"}
+        {
+          "kind": "algorithm",
+          "ref": "mean-width-pricing",
+          "title": "Placed Tensors, Mean Width & the 9/4 CAT(0) Tripod"
+        },
+        {
+          "kind": "algorithm",
+          "ref": "adelic-smith-comparison",
+          "title": "Adelic Comparison & Smith Rank-Drop Inequality"
+        },
+        {
+          "kind": "algorithm",
+          "ref": "spectral-height-beal",
+          "title": "Fontaine Two-Layer Probe & Beal Spectral Height"
+        }
       ]
     },
     {
       "id": "applications",
-      "title": "Number-Theory Bridges & Audits",
-      "intro": "Map the four ATG number-theory families alongside the concurrent Alpöge–Claude route, and track MIT multi-kernel Lean 4 audits.",
+      "title": "Number theory, follow-ups and checks",
+      "intro": "Follow periods, primes and powers from shared tools to distinct results, extensions and formal checks.",
       "chapters": [
-        {"kind": "article", "ref": "number-theory-bridges", "title": "Four Number-Theory Families & Concurrent Routes"},
-        {"kind": "article", "ref": "verification-audit", "title": "Four-Dimensional Evidence & MIT Multi-Kernel Lean 4 Audits"}
+        {
+          "kind": "article",
+          "ref": "number-theory-bridges",
+          "title": "Four Number-Theory Families & Concurrent Routes"
+        },
+        {
+          "kind": "article",
+          "ref": "periods",
+          "title": "From period matrices to Schanuel and odd zeta values"
+        },
+        {
+          "kind": "article",
+          "ref": "zeta-and-heights",
+          "title": "Prime multiplicities, zeta zeros and height bounds"
+        },
+        {
+          "kind": "article",
+          "ref": "spectral-height",
+          "title": "From spectral heights to Beal and gaps between powerful numbers"
+        },
+        {
+          "kind": "article",
+          "ref": "follow-ups",
+          "title": "Follow-up research and independent readings"
+        },
+        {
+          "kind": "article",
+          "ref": "verification-audit",
+          "title": "Four-Dimensional Evidence & MIT Multi-Kernel Lean 4 Audits"
+        }
       ]
     }
   ]

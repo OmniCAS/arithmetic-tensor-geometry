@@ -4,11 +4,28 @@
     {
       "id": "foundations",
       "title": "理论谱系与核心公理",
-      "intro": "先厘清人类已有基础与 AI 新建结构的边界，再系统建立欧氏 / CAT(0) 张量谱几何与阿代尔比较框架。",
+      "intro": "先算一个例子，再追溯谱点、几何定价和全局比较的来源。",
       "chapters": [
-        {"kind": "article", "ref": "genealogy", "title": "谱系与原创性：从 Strassen 渐近谱到算术张量几何"},
-        {"kind": "article", "ref": "euclidean-cat0", "title": "欧氏张量谱几何与 CAT(0) 空间"},
-        {"kind": "article", "ref": "adelic-comparison", "title": "双误差稳定性、阿代尔比较定理与 Hodge 滤过"}
+        {
+          "kind": "article",
+          "ref": "first-steps",
+          "title": "从一个共享比特到所有素数"
+        },
+        {
+          "kind": "article",
+          "ref": "genealogy",
+          "title": "谱系与原创性：从 Strassen 渐近谱到算术张量几何"
+        },
+        {
+          "kind": "article",
+          "ref": "euclidean-cat0",
+          "title": "欧氏张量谱几何与 CAT(0) 空间"
+        },
+        {
+          "kind": "article",
+          "ref": "adelic-comparison",
+          "title": "双误差稳定性、阿代尔比较定理与 Hodge 滤过"
+        }
       ]
     },
     {
@@ -16,18 +33,58 @@
       "title": "核心工具与机制逐一拆解",
       "intro": "每个核心机制配具体几何或数值示意 SVG、精确数学公式、伪代码、由 atglab/ 复算验证的步进小例与在线实验入口。",
       "chapters": [
-        {"kind": "algorithm", "ref": "mean-width-pricing", "title": "放置张量与凸包平均宽度定价（含 9/4 三脚架）"},
-        {"kind": "algorithm", "ref": "adelic-smith-comparison", "title": "阿代尔比较与 Smith 降秩不等式"},
-        {"kind": "algorithm", "ref": "spectral-height-beal", "title": "Fontaine 两层局部探测与 Beal 谱高度界"}
+        {
+          "kind": "algorithm",
+          "ref": "mean-width-pricing",
+          "title": "放置张量与凸包平均宽度定价（含 9/4 三脚架）"
+        },
+        {
+          "kind": "algorithm",
+          "ref": "adelic-smith-comparison",
+          "title": "阿代尔比较与 Smith 降秩不等式"
+        },
+        {
+          "kind": "algorithm",
+          "ref": "spectral-height-beal",
+          "title": "Fontaine 两层局部探测与 Beal 谱高度界"
+        }
       ]
     },
     {
       "id": "applications",
-      "title": "数论应用与独立审计追踪",
-      "intro": "汇总四大数论家族与同期 Alpöge–Claude 对照路线，并以四维证据口径追踪 MIT 多内核 Lean 4 审计状态。",
+      "title": "数论应用、后续研究与核验",
+      "intro": "从同一套比较工具出发，沿周期、素数和高次幂三条路读原文，再比较后续研究与形式化范围。",
       "chapters": [
-        {"kind": "article", "ref": "number-theory-bridges", "title": "四大数论家族与同期对照路线"},
-        {"kind": "article", "ref": "verification-audit", "title": "四维证据口径与 MIT 多内核 Lean 4 审计追踪"}
+        {
+          "kind": "article",
+          "ref": "number-theory-bridges",
+          "title": "四大数论家族与同期对照路线"
+        },
+        {
+          "kind": "article",
+          "ref": "periods",
+          "title": "从周期矩阵到 Schanuel 与奇 ζ 值"
+        },
+        {
+          "kind": "article",
+          "ref": "zeta-and-heights",
+          "title": "从素数重数到零点，从三标点到高度界"
+        },
+        {
+          "kind": "article",
+          "ref": "spectral-height",
+          "title": "从谱高度到 Beal 与强幂数间隔"
+        },
+        {
+          "kind": "article",
+          "ref": "follow-ups",
+          "title": "后续研究与独立解读"
+        },
+        {
+          "kind": "article",
+          "ref": "verification-audit",
+          "title": "四维证据口径与 MIT 多内核 Lean 4 审计追踪"
+        }
       ]
     }
   ]

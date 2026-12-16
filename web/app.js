@@ -2,6 +2,8 @@
 import {escapeHTML as e, inlineHTML, parseRoute, routeURL, searchMatch} from './lib.js';
 import {isEn, tr, applyLang, setLang, localizedData} from './i18n.js';
 import {bookModel, frame, homeHTML, contentsHTML, algorithmsIndexHTML, algorithmPageHTML, articlePageHTML} from './book.js';
+import {paintPrimeDepth} from './diagrams.js';
+import {paperMatches, paperPreview, papersHTML} from './papers.js';
 import {labPageHTML, bindLab} from './lab.js';
 
 const main = typeof document !== 'undefined' ? document.querySelector('#main') : null;
@@ -16,7 +18,7 @@ function applyChrome() {
   set('#brand-sub', brand.subtitle);
   set('.skip-link', tr('跳至正文', 'Skip to content'));
   set('#menu-toggle', tr('导航', 'Menu'));
-  const navLabels = {contents: tr('知识地图', 'Map'), algorithms: tr('核心机制', 'Mechanisms'), lab: tr('在线实验', 'Lab')};
+  const navLabels = {papers: tr('研究论文', 'Papers'), contents: tr('知识地图', 'Map'), algorithms: tr('核心机制', 'Mechanisms'), lab: tr('在线实验', 'Lab')};
   document.querySelectorAll('#primary-nav a[data-nav]').forEach(a => { if (navLabels[a.dataset.nav]) a.textContent = navLabels[a.dataset.nav]; });
   const s = document.querySelector('#site-search');
   if (s) s.placeholder = tr('搜索理论、机制、公式…', 'Search theory, mechanisms, math…');
@@ -31,10 +33,12 @@ function applyChrome() {
 
 function searchHTML(params) {
   const q = params.get('q') || '';
+  const papers = paperMatches(data, q);
   const algs = data.algorithms.filter(a => searchMatch(a, q));
   const arts = data.articles.filter(a => searchMatch({title: a.title, text: a.text}, q));
   return `<header class="chapter-head"><h1>${e(tr('搜索', 'Search'))}</h1></header>
     <form class="filters" data-filter="/search"><label>${e(tr('关键词', 'Query'))}<input type="search" name="q" value="${e(q)}" autofocus></label><button class="button primary" type="submit">${e(tr('搜索', 'Search'))}</button></form>
+    <h2>${e(tr('研究论文','Papers'))} (${papers.length})</h2><div class="paper-grid">${papers.map(paperPreview).join('')}</div>
     <h2>${e(tr('机制页', 'Mechanisms'))} (${algs.length})</h2><div class="card-grid">${algs.map(a => `<a class="card-link" href="#/algorithm/${e(a.id)}"><h3>${e(a.title)}</h3><p>${inlineHTML(a.intuition)}</p></a>`).join('')}</div>
     <h2>${e(tr('理论章', 'Chapters'))} (${arts.length})</h2><div class="card-grid">${arts.map(a => `<a class="card-link" href="#/read/${e(a.id)}"><h3>${e(a.title)}</h3><p>${inlineHTML(a.summary)}</p></a>`).join('')}</div>`;
 }
@@ -47,6 +51,7 @@ function render() {
   const {path, params} = parseRoute(location.hash);
   let view = null;
   if (path === '/' || path === '') view = {html: homeHTML(book, data), home: true, nav: ''};
+  else if (/^\/papers(?:\/[^/]+)?$/.test(path)) view = papersHTML(data, path.split('/')[2], params);
   else if (path === '/contents') view = {html: contentsHTML(book, data), current: 'contents', wide: true, nav: 'contents', title: tr('知识地图', 'Knowledge Map')};
   else if (path.startsWith('/part/')) view = {html: contentsHTML(book, data), current: book.part(path.split('/')[2]), wide: true, nav: 'contents', title: tr('知识地图', 'Knowledge Map')};
   else if (path === '/algorithms') view = {html: algorithmsIndexHTML(book, data), noToc: true, nav: 'algorithms', title: tr('核心机制', 'Mechanisms')};
@@ -113,6 +118,11 @@ function render() {
       if (counter) counter.textContent = `${shown} / ${cards.length}`;
     }));
   });
+  main.querySelectorAll('[data-depth]').forEach(box => {
+    const input = box.querySelector('input');
+    input.addEventListener('input', () => paintPrimeDepth(box, Number(input.value)));
+    paintPrimeDepth(box, Number(input.value));
+  });
   bindLab(main);
   const sec = params.get('section');
   const anchor = sec || (path.startsWith('/part/') ? `part-${path.split('/')[2]}` : '');
@@ -124,7 +134,7 @@ if (typeof document !== 'undefined' && main) {
     const open = document.querySelector('#primary-nav').classList.toggle('is-open');
     ev.currentTarget.setAttribute('aria-expanded', String(open));
   });
-  document.querySelector('#primary-nav')?.addEventListener('click', ev => { if (ev.target.closest('a')) document.querySelector('#primary-nav')?.classList.remove('is-open'); });
+  document.querySelector('#primary-nav')?.addEventListener('click', ev => { if (ev.target.closest('a')) { document.querySelector('#primary-nav')?.classList.remove('is-open'); document.querySelector('#menu-toggle').setAttribute('aria-expanded', 'false'); } });
   document.querySelector('#site-search')?.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); location.hash = routeURL('/search', {q: ev.currentTarget.value.trim()}); } });
   document.querySelector('#lang')?.addEventListener('click', () => setLang(isEn() ? 'zh' : 'en'));
   document.querySelector('#theme')?.addEventListener('click', () => {
@@ -133,7 +143,17 @@ if (typeof document !== 'undefined' && main) {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('site-theme', next); } catch {}
   });
-  document.addEventListener('site-lang-change', render);
+  document.addEventListener('site-lang-change', () => {
+    const {path, params} = parseRoute(location.hash);
+    if (path.startsWith('/read/') && params.has('section')) {
+      const id = path.split('/')[2];
+      const find = pack => pack.articles.find(a => a.id === id);
+      const idx = find(data)?.toc.findIndex(t => t.id === params.get('section'));
+      const next = find(localizedData(rawData))?.toc[idx];
+      if (next) history.replaceState(null, '', routeURL(path, {section:next.id}));
+    }
+    render();
+  });
   window.addEventListener('hashchange', render);
   fetch(new URL('data.json', document.baseURI))
     .then(r => { if (!r.ok) throw new Error(`data.json: HTTP ${r.status}`); return r.json(); })

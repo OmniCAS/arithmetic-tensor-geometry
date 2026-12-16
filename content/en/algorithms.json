@@ -24,10 +24,22 @@
     ],
     "pseudocode": "function mean_width_2d(points):\n  hull = monotone_chain_convex_hull(points)\n  if len(hull) <= 1: return 0\n  if len(hull) == 2: return dist(hull[0], hull[1])\n  P = sum(dist(hull[i], hull[(i+1) % len(hull)]) for i in range(len(hull)))\n  return P / 2\n\nfunction soft_w(values, w):\n  m = max(values)\n  if w == 0: return m\n  return m + w * ln(sum(exp((v - m) / w) for v in values))",
     "steps": [
-      {"title": "Compute the 2D convex hull", "body": "Run Andrew's monotone chain on all leg sites; interior points add zero shared-label price."},
-      {"title": "Evaluate half-perimeter W(S)", "body": "Use length for segments and P/2 for polygons: the value forced on every compatible planar Euclidean spectral price."},
-      {"title": "Compare shared bit vs. wire graph", "body": "Contrast W(S) against the sum of pairwise edge lengths to quantify sharing savings."},
-      {"title": "Compare with the critical tripod", "body": "The tripod tips have perimeter 6; $D \\ge \\text{perimeter} / \\omega$ with $\\omega \\le 9/4$ gives the least rate $8/3$ and the ratio $6 / (8/3) = 9/4$. This step is arithmetic only; it does not derive the rate."}
+      {
+        "title": "Compute the 2D convex hull",
+        "body": "Run Andrew's monotone chain on all leg sites; interior points add zero shared-label price."
+      },
+      {
+        "title": "Evaluate half-perimeter W(S)",
+        "body": "Use length for segments and P/2 for polygons: the value forced on every compatible planar Euclidean spectral price."
+      },
+      {
+        "title": "Compare shared bit vs. wire graph",
+        "body": "Contrast W(S) against the sum of pairwise edge lengths to quantify sharing savings."
+      },
+      {
+        "title": "Compare with the critical tripod",
+        "body": "The tripod tips have perimeter 6; $D \\ge \\text{perimeter} / \\omega$ with $\\omega \\le 9/4$ gives the least rate $8/3$ and the ratio $6 / (8/3) = 9/4$. This step is arithmetic only; it does not derive the rate."
+      }
     ],
     "example": {
       "input": "Unit equilateral triangle $S = \\{(0,0), (1,0), (1/2, \\sqrt{3}/2)\\}$ and the CAT(0) unit-arm tripod",
@@ -46,8 +58,8 @@
       "“$D = 8/3$” is an if-clause in the paper's introduction (if the shared-label rate is 8/3); the proposition that determines this rate (a rectangular multiplication decoder plus rigidity of polynomial multiplication) is not yet unpacked in this repository."
     ],
     "sources": [
-      "Euclidean geometry in the asymptotic spectrum of tensors (2026-11-24), Theorem 1.1",
-      "The matrix multiplication exponent is nine fourths (2026-11-24), Section 1.3"
+      "[Euclidean geometry in the asymptotic spectrum of tensors (2026-11-24), Theorem 1.1](#/papers/379-1)",
+      "[The matrix multiplication exponent is nine fourths (2026-11-24), Section 1.3](#/papers/379-6)"
     ]
   },
   {
@@ -80,10 +92,22 @@
     ],
     "pseudocode": "function smith_adelic_comparison(smith_factors, lam):\n  q = len(smith_factors)\n  primes = union(prime_divisors(d) for d in smith_factors)\n  total_loss = 0\n  for p in primes:\n    denom = sum(p ** (-lam * v_p(d)) for d in smith_factors)\n    total_loss += ln(q / denom)\n  arch_bound = lam * ln(sqrt(sum(d^2 for d in smith_factors)))\n  return (total_loss, arch_bound, total_loss <= arch_bound)",
     "steps": [
-      {"title": "Collect active primes", "body": "Gather all primes $p$ dividing some Smith factor $d_j$ (at every other prime $|d_j|_p = 1$ and the local loss is 0)."},
-      {"title": "Evaluate per-prime weighted denominator", "body": "At each prime $p$ sum $\\sum_j |d_j|_p^{\\lambda} = \\sum_j p^{-\\lambda v_p(d_j)}$ and take the local loss $\\ln(q / \\text{denominator})$."},
-      {"title": "Sum global spectral loss", "body": "Aggregate local losses across all active primes to obtain the left-hand side."},
-      {"title": "Compare with archimedean height", "body": "Compute the right-hand side $\\lambda \\ln ‖T‖_F$ and check that the total loss does not exceed it (the margin is 0 when $q = 1$)."}
+      {
+        "title": "Collect active primes",
+        "body": "Gather all primes $p$ dividing some Smith factor $d_j$ (at every other prime $|d_j|_p = 1$ and the local loss is 0)."
+      },
+      {
+        "title": "Evaluate per-prime weighted denominator",
+        "body": "At each prime $p$ sum $\\sum_j |d_j|_p^{\\lambda} = \\sum_j p^{-\\lambda v_p(d_j)}$ and take the local loss $\\ln(q / \\text{denominator})$."
+      },
+      {
+        "title": "Sum global spectral loss",
+        "body": "Aggregate local losses across all active primes to obtain the left-hand side."
+      },
+      {
+        "title": "Compare with archimedean height",
+        "body": "Compute the right-hand side $\\lambda \\ln ‖T‖_F$ and check that the total loss does not exceed it (the margin is 0 when $q = 1$)."
+      }
     ],
     "example": {
       "input": "Rank-3 integer matrix $T = \\operatorname{diag}(1, 6, 36)$ at scale $\\lambda = 1$",
@@ -98,11 +122,11 @@
     },
     "pitfalls": [
       "*Simultaneous adelic comparison* uses natural logarithms $\\ln$ throughout, whereas the November *Euclidean geometry* paper and *Arithmetic tensor geometry* use binary logarithms $\\log_2$; convert bases when reading them together.",
-      "The matrix prototype only covers the Smith-factor case; higher-order tensors cannot be diagonalized, and the theorem relies on expectations $\\mathbb{E}_{\\lambda, p}$ under a probability law and on monotonicity under integral maps at a point.",
+      "The matrix prototype only covers the Smith-factor case; higher-order tensors have no general Smith form, and the theorem relies on expectations $\\mathbb{E}_{\\lambda, p}$ under a probability law and on monotonicity under integral maps at a point.",
       "The same Smith factors can belong to matrices of different norm ($\\operatorname{diag}(2, 3)$ has Smith factors $(1, 6)$); the lab uses the norm of the diagonal matrix, which is not the tightest case, and `atglab.matrix_adelic_comparison` tests an actual matrix."
     ],
     "sources": [
-      "Simultaneous adelic comparison and arithmetic tensor geometry (2026-12-14), Section 1 and Theorem 1.3"
+      "[Simultaneous adelic comparison and arithmetic tensor geometry (2026-12-14), Section 1 and Theorem 1.3](#/papers/385-3)"
     ]
   },
   {
@@ -110,10 +134,10 @@
     "title": "Fontaine Two-Layer Probe & Beal Spectral Height",
     "kind": "Spectral Heights & Diophantine",
     "maturity": "Source: OpenAI Family 385 (2026-12-14)",
-    "intuition": "A first-order arithmetic lift $\\partial t$ in Fontaine's $p$-adic period ring $A_{\\mathrm{inf}}$ yields two local layers $(c_v, d_v)$: a simple zero ($m = 1$) contributes zero and only higher powers ($m \\ge 2$) contribute positively. The Beal paper uses this to obtain $M < 2^{57}$ for primitive sums with at least two 4-full terms.",
+    "intuition": "A first-order arithmetic lift $\\partial t$ in Fontaine's $p$-adic period ring $A_{\\mathrm{inf}}$ yields two local layers $(c_v, d_v)$: a simple zero ($m = 1$) contributes zero and only higher powers ($m \\ge 2$) contribute positively. The Beal paper uses this to obtain $M < 2^{57}$ for primitive 3-full sums with at least two 4-full terms.",
     "input": "Unramified prime $p$, multiplicity $m \\ge 0$, parameter $T > 1$ (or coprime triple $a + b = c$)",
     "output": "Two local layers $(c_v, d_v)$, Theorem 1.1 contribution $b_T(c_v, d_v)$, and $abc$ radical/quality stats",
-    "conditions": "At unramified places $t_v = p^m u$ ($u$ a unit) has an explicit $d_v$; ramified places can contribute negatively (e.g. $t^2 = p$ gives $d_v = -(\\ln p)/2$). The two formulas on this page are transcribed from the paper, whose introduction is not in the source cache used for this repository's review; they still need a line-by-line check against the PDF.",
+    "conditions": "At unramified places write $t_v=p^m u$ with $u$ a unit. Ramification can give a negative contribution. For odd $p$ and $t^2=p$ one has $d_v=-(\\ln p)/2$.",
     "githubPath": "atglab/spectral_height.py",
     "labPreset": "spectral-height",
     "math": [
@@ -125,15 +149,27 @@
       {
         "label": "Absolute Two-Layer Height Inequality (Theorem 1.1)",
         "formula": "b_T(c, d) = d - \\frac{(\\max(0, \\sqrt{T \\max(0, d)} - \\sqrt{2c - d}))^2}{T - 1}, \\qquad \\sum_v n_v b_2(c_v, d_v) < 2 h_2(x) - 0.8588",
-        "explanation": "The paper states the inequality for all nonrational algebraic $x$ with no degree-dependent error term; the Beal paper applies it on covers of degree 6 and 12 (the six vertices $U^6 = 1$) to obtain $M < 2^{57}$. The constant $0.8588$ and the expression for $b_T$ still need to be re-checked against the original."
+        "explanation": "Checked against Theorem 1.1. Here $x$ is algebraic but nonrational, and $n_v$ is the normalized local degree. Sections 3–4 of Beal use the more general Theorem 3.3 and the interval product formula in EMW Theorem 6.6. See [the argument](#/read/spectral-height)."
       }
     ],
     "pseudocode": "function unramified_two_layers(p, m, T=2):\n  c = m * ln(p)\n  if m == 0: d = 0\n  elif m % p != 0: d = (m - 1) * ln(p)\n  else: d = m * ln(p)\n  gap = max(0, sqrt(T * max(0, d)) - sqrt(2*c - d))\n  return (c, d, d - gap^2 / (T - 1))",
     "steps": [
-      {"title": "Compute ordinary p-adic depth c_v", "body": "For an unramified prime power $p^m$, set $c_v = m \\ln p$, the usual valuation depth."},
-      {"title": "Compute first-order lift layer d_v", "body": "Check whether $p$ divides the exponent $m$: use $d_v = (m-1) \\ln p$ when it does not and $d_v = m \\ln p$ when it does; in particular $m = 1$ gives $d_v = 0$."},
-      {"title": "Evaluate b_T(c_v, d_v)", "body": "Plug into the formula with $T = 2$ (general algebraic points) or $T = 3$ (totally real points) and watch how multiplicity $m \\ge 2$ raises the contribution."},
-      {"title": "Connect to Beal's signature split", "body": "When at least two terms are 4-full away from the prime 3, the Beal paper obtains $\\max_i |T_i| < 2^{57}$; the remaining two-cube case is handled over the Eisenstein integers."}
+      {
+        "title": "Compute ordinary p-adic depth c_v",
+        "body": "For an unramified prime power $p^m$, set $c_v = m \\ln p$, the usual valuation depth."
+      },
+      {
+        "title": "Compute first-order lift layer d_v",
+        "body": "Check whether $p$ divides the exponent $m$: use $d_v = (m-1) \\ln p$ when it does not and $d_v = m \\ln p$ when it does; in particular $m = 1$ gives $d_v = 0$."
+      },
+      {
+        "title": "Evaluate b_T(c_v, d_v)",
+        "body": "Plug into the formula with $T = 2$ (general algebraic points) or $T = 3$ (totally real points) and watch how multiplicity $m \\ge 2$ raises the contribution."
+      },
+      {
+        "title": "Connect to Beal's signature split",
+        "body": "For primitive 3-full sums, when at least two terms are 4-full away from the prime 3, the Beal paper obtains $\\max_i |T_i| < 2^{57}$; the remaining two-cube case is handled over the Eisenstein integers."
+      }
     ],
     "example": {
       "input": "Local contributions $b_2 / \\ln 5$ at the prime $p = 5$ for multiplicities $m = 1, 2, 3, 4, 5$",
@@ -148,12 +184,12 @@
     },
     "pitfalls": [
       "Per `lean/docs/385.md` in `openai/math`, the Lean proof of Beal's conjecture (925 modules and 176,218 lines in the MIT audit's count) differs from the proof in the first paper, and the formalization does not cover the main results of the other three papers; the 6 lines of Lean only deduce Fermat's Last Theorem from Beal.",
-      "At ramified places (e.g. $t^2 = p$) the first-order lift acquires a denominator and $d_v = -(\\ln p)/2$ is negative; the inequality keeps this negative contribution.",
-      "$M < 2^{57}$ only concerns primitive sums with at least two 4-full terms (away from the prime 3); when all three terms are merely 3-full the paper gives bounds involving powers of $P(T)$, for example $M < 2^{65} P(T_i T_j)^{37500/5027}$."
+      "At ramified places (e.g. $t^2 = p$ for odd $p$) the first-order lift acquires a denominator and $d_v = -(\\ln p)/2$ is negative; the inequality keeps this negative contribution.",
+      "$M < 2^{57}$ only concerns primitive 3-full sums with at least two 4-full terms (away from the prime 3); when all three terms are merely 3-full the paper gives bounds involving powers of $P(T)$, for example $M < 2^{65} P(T_i T_j)^{37500/5027}$."
     ],
     "sources": [
-      "Absolute spectral height inequalities on the projective line (2026-12-14), Theorem 1.1 and Section 1.1",
-      "Beal's conjecture and primes of order three (2026-12-14), Section 1.1"
+      "[Absolute spectral height inequalities on the projective line (2026-12-14), Theorem 1.1 and Section 1.1](#/papers/385-4)",
+      "[Beal's conjecture and primes of order three (2026-12-14), Section 1.1](#/papers/385-1)"
     ]
   }
 ]

@@ -61,3 +61,27 @@ This repository only recomputes the arithmetic ($6 / (8/3) = 9/4$, $D \ge \text{
 ```figure
 fig-rect-exponent
 ```
+
+## Stretching one side of matrix multiplication
+
+Suppose the inner dimension is $n^t$ and the outer two are both $n$. How close can the cost stay to output size? Order the growth exponents as $x\ge y\ge z>0$. The [379 scope document](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/379.md) gives the formula
+
+$$\omega(x,y,z)=x+y+\frac{\max(0,(x+y)z-xy)^2}{4xyz}.$$
+
+Take $x=y=1$ and $0<t=z\le1$. When does the square start adding to two? At $t=1/2$ it is still zero. At $t=3/4$ it adds $(1/2)^2/3=1/12$, giving $25/12$. At $t=1$ we recover $9/4$. [Move the short side](#/lab?preset=rect-softw) to see the curve rise smoothly out of its flat part. The exponent describes asymptotic growth. It gives no hardware timing.
+
+**Where upper and lower bounds meet.** [Pass, first posted 20 October, Theorem 1.1](https://arxiv.org/abs/2610.28627) packs polynomial products into a fixed block identity. For every $\gamma>0$ the recursion uses $O(n^{9/4+\gamma})$ integer arithmetic operations with enormous hidden constants. [Amanov, van den Berg and Zuiddam, 21 October, Theorems 1.1–1.2](https://arxiv.org/abs/2610.30054) give arbitrary-field and rectangular upper bounds. Their barrier concerns the existing degeneration ingredients. [Doğan and colleagues, 6 November](https://arxiv.org/abs/2611.09716) use a fractional symmetrized tensor value for sums with a shared leg. The [24 November lower bound](#/papers/379-6) must address every allowed algorithm, hence the compression argument above.
+
+## What else can these prices constrain?
+
+**The same exponent under different assumptions.** For [Fourier transforms](#/papers/379-4), each gate forms $au+bv$. For a finite abelian group whose order is invertible in the field and whose required roots of unity exist there, the claimed lower bound is $\Omega(n\sqrt{\log n})$ and the upper bound is $O_\epsilon(n(\log n)^{1/2+\epsilon})$ for every $\epsilon>0$. Batching independent inputs scales the lower bound linearly even with shared gates. [Integer multiplication](#/papers/379-5) counts reads, writes and movement on fixed tapes. The near-square-root logarithmic upper bound is unconditional. Its lower bound requires variable-count Weak ETH. Neither case guarantees attainment at the endpoint.
+
+**Paths, trees and grids.** Label each edge. At each vertex look up a table entry using incident labels. Multiply the entries and sum across all labelings to obtain the state sum. A path allows sequential updates. A tree lets us reuse subtree results. A grid cut crosses many edges at once. Width gives intuition, but excluding arbitrary cancellations and reuse still requires a circuit lower bound. The [hierarchy paper](#/papers/379-2) uses the three graphs to separate arithmetic formulas, branching programs, circuits and circuits with witness summation. The [cycle and permanent paper](#/papers/379-3) also gives degree-component border complexity at least $\exp(c(\log N)^2/(\log\log N)^2)$ for directed Hamiltonian cycle, for an absolute $c>0$ and N sufficiently large in each characteristic. The permanent requires excluding characteristic two.
+
+**A set-family test.** The [sunflower paper](#/papers/379-7) seeks r sets with identical pairwise intersections. Why is exponential dependence on k necessary? Partition a universe into k blocks of $r-1$ elements and choose one element in each block. This yields $(r-1)^k$ sets. In a sunflower, the r choices in each block must be all equal or all distinct. There are too few elements for the latter. The former makes all r sets identical. The claimed upper bound $B_r^k$ puts growth between two exponentials while leaving the optimal base open.
+
+## From exact expressions to approximate quantum states
+
+Can approximation sharply reduce the number of terms? [Labib, 13 December, Theorem 1 and Corollary 2](https://hexagonmath.org/pdf/2612.01650v1#page=2) considers m copies of a T state. Write $\chi_\delta$ for the fewest stabilizer states in a linear combination within Euclidean error $\delta$ of the target. Converting a CCZ approximation into one for two crossing identity wires makes [planar stability](#/papers/382-1) applicable.
+
+Under Hypothesis 3, at error $2^{-m}$ the paper gives $\liminf_m (\log_2\chi_{2^{-m}})/m\ge1/448$. For fixed error below $1/\sqrt{2}$ the corollary gives superpolynomial growth. An exponential lower bound at every fixed error below one additionally assumes transfer inequality (14). The precision regimes matter. Compare the [arc bound for retrieval](#/read/follow-ups).

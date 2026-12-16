@@ -255,19 +255,19 @@ export function homeArchitectureHTML() {
       </a>
 
       <!-- Right nodes (4 Families) -->
-      <a href="#/read/number-theory-bridges" class="svg-node">
+      <a href="#/read/periods" class="svg-node">
         <rect x="548" y="46" width="210" height="38" rx="7" class="tile-2"/>
         <text x="653" y="69" text-anchor="middle" class="tile-sub">${e(tr('382 · Schanuel / 周期 / Leopoldt', '382 · Schanuel / Periods / Leopoldt'))}</text>
       </a>
-      <a href="#/read/number-theory-bridges" class="svg-node">
+      <a href="#/read/zeta-and-heights" class="svg-node">
         <rect x="548" y="92" width="210" height="38" rx="7" class="tile-2"/>
         <text x="653" y="115" text-anchor="middle" class="tile-sub">${e(tr('383 · abc / Vojta / Zilber–Pink', '383 · abc / Vojta / Zilber–Pink'))}</text>
       </a>
-      <a href="#/read/number-theory-bridges" class="svg-node">
+      <a href="#/read/zeta-and-heights" class="svg-node">
         <rect x="548" y="138" width="210" height="38" rx="7" class="tile-2"/>
         <text x="653" y="161" text-anchor="middle" class="tile-sub">${e(tr('384 · ERH / RH / GRH', '384 · ERH / RH / GRH'))}</text>
       </a>
-      <a href="#/algorithm/spectral-height-beal" class="svg-node">
+      <a href="#/read/spectral-height" class="svg-node">
         <rect x="548" y="184" width="210" height="38" rx="7" class="tile-3"/>
         <text x="653" y="207" text-anchor="middle" class="tile-sub">${e(tr('385 · Beal / FLT / EMW', '385 · Beal / FLT / EMW'))}</text>
       </a>
@@ -276,7 +276,7 @@ export function homeArchitectureHTML() {
       <a href="#/read/verification-audit" class="svg-node">
         <rect x="10" y="246" width="498" height="48" rx="8" class="cell-mid"/>
         <text x="259" y="267" text-anchor="middle" class="tile-lbl">${e(tr('独立外部审计轨 · MIT 多内核 Lean 4 重放（176k – 14.58M 行）', 'Independent External Audit Track · MIT Multi-Kernel Lean 4 Replay (176k – 14.58M LOC)'))}</text>
-        <text x="259" y="284" text-anchor="middle" class="dim-txt">${e(tr('leanchecker · lean4lean · nanoda · con-leche · con-ron · Comparator（含未对账项标示）', 'leanchecker · lean4lean · nanoda · con-leche · con-ron · Comparator (unreconciled rows flagged)'))}</text>
+        <text x="259" y="284" text-anchor="middle" class="dim-txt">${e(tr('leanchecker · lean4lean · nanoda · con-leche · con-ron · Comparator', 'leanchecker · lean4lean · nanoda · con-leche · con-ron · Comparator'))}</text>
       </a>
       <a href="#/lab" class="svg-node">
         <rect x="522" y="246" width="248" height="48" rx="8" class="tile-1"/>
@@ -290,15 +290,15 @@ export function homeArchitectureHTML() {
 
 export function knowledgeMapDAGHTML() {
   const nodes = [
-    {id: 'genealogy', col: 0, y: 58, domain: 'foundation', cls: 'cell-mid', href: '#/read/genealogy', label: tr('1 谱系与原创性', '1 Genealogy & Originality'), sub: tr('人类地基 vs 五项新构造', 'Inherited vs 5 AI constructs')},
-    {id: 'euclidean', col: 1, y: 40, domain: 'geometry', cls: 'tile-1', href: '#/read/euclidean-cat0', label: tr('2 欧氏与 CAT(0) 几何', '2 Euclidean & CAT(0)'), sub: tr('W(S) · ω = 9/4 · 矩形指数', 'W(S) · ω = 9/4 · Rect exp')},
-    {id: 'adelic', col: 1, y: 124, domain: 'arithmetic', cls: 'tile-1', href: '#/read/adelic-comparison', label: tr('3 双误差与阿代尔比较', '3 Two-Error & Adelic'), sub: tr('双误差分解 · soft_w · Hodge', 'Two-error · soft_w · Hodge')},
-    {id: 'm-mean', col: 2, y: 28, domain: 'geometry', cls: 'tile-2', href: '#/algorithm/mean-width-pricing', label: tr('4 机制：平均宽度定价', '4 Mech: Mean-Width'), sub: tr('半周长 · 临界三脚架 8/3', 'Half-perimeter · Tripod 8/3')},
-    {id: 'm-smith', col: 2, y: 98, domain: 'arithmetic', cls: 'tile-2', href: '#/algorithm/adelic-smith-comparison', label: tr('5 机制：Smith 降秩比较', '5 Mech: Smith Adelic'), sub: tr('四级初等证明链 · 逐素数', '4-step chain · Prime-by-prime')},
-    {id: 'm-beal', col: 2, y: 168, domain: 'arithmetic', cls: 'tile-3', href: '#/algorithm/spectral-height-beal', label: tr('6 机制：两层探测与 Beal', '6 Mech: Two-Layer & Beal'), sub: tr('(c_v, d_v) · b_T · 3-full', '(c_v, d_v) · b_T · 3-full')},
-    {id: 'bridges', col: 3, y: 44, domain: 'arithmetic', cls: 'tile-3', href: '#/read/number-theory-bridges', label: tr('7 四大数论家族', '7 Four NT Families'), sub: tr('382–385 · 对照 Alpöge', '382–385 · vs Alpöge')},
-    {id: 'audit', col: 3, y: 120, domain: 'evidence', cls: 'cell-mid', href: '#/read/verification-audit', label: tr('8 四维证据与 MIT 审计', '8 Evidence & MIT Audits'), sub: tr('8 项外部审计 + 本地 stated', '8 external audits + local')},
-    {id: 'lab', col: 3, y: 190, domain: 'lab', cls: 'tile-1', href: '#/lab', label: tr('在线交互实验台', 'Interactive Visual Lab'), sub: tr('4 模式实时画板与曲线', '4 live visual modes')},
+    {id: 'genealogy', col: 0, y: 58, domain: 'foundation', cls: 'cell-mid', href: '#/read/genealogy', label: tr('谱系与原创性', 'Genealogy & Originality'), sub: tr('经典工具与新构造', 'Classical and new tools')},
+    {id: 'euclidean', col: 1, y: 40, domain: 'geometry', cls: 'tile-1', href: '#/read/euclidean-cat0', label: tr('欧氏与 CAT(0) 几何', 'Euclidean & CAT(0)'), sub: tr('W(S) · ω = 9/4 · 矩形指数', 'W(S) · ω = 9/4 · Rect exp')},
+    {id: 'adelic', col: 1, y: 124, domain: 'arithmetic', cls: 'tile-1', href: '#/read/adelic-comparison', label: tr('双误差与阿代尔比较', 'Two-Error & Adelic'), sub: tr('双误差分解 · soft_w · Hodge', 'Two-error · soft_w · Hodge')},
+    {id: 'm-mean', col: 2, y: 28, domain: 'geometry', cls: 'tile-2', href: '#/algorithm/mean-width-pricing', label: tr('机制：平均宽度定价', 'Mech: Mean-Width'), sub: tr('半周长 · 临界三脚架 8/3', 'Half-perimeter · Tripod 8/3')},
+    {id: 'm-smith', col: 2, y: 98, domain: 'arithmetic', cls: 'tile-2', href: '#/algorithm/adelic-smith-comparison', label: tr('机制：Smith 降秩比较', 'Mech: Smith Adelic'), sub: tr('四级初等证明链 · 逐素数', '4-step chain · Prime-by-prime')},
+    {id: 'm-beal', col: 2, y: 168, domain: 'arithmetic', cls: 'tile-3', href: '#/algorithm/spectral-height-beal', label: tr('机制：两层探测与 Beal', 'Mech: Two-Layer & Beal'), sub: tr('(c_v, d_v) · b_T · 3-full', '(c_v, d_v) · b_T · 3-full')},
+    {id: 'bridges', col: 3, y: 44, domain: 'arithmetic', cls: 'tile-3', href: '#/read/number-theory-bridges', label: tr('四大数论家族', 'Four NT Families'), sub: tr('382–385 · 对照 Alpöge', '382–385 · vs Alpöge')},
+    {id: 'audit', col: 3, y: 120, domain: 'evidence', cls: 'cell-mid', href: '#/read/verification-audit', label: tr('四维证据与 MIT 审计', 'Evidence & MIT Audits'), sub: tr('8 项外部审计 + 本地 stated', 'external audits + local')},
+    {id: 'lab', col: 3, y: 190, domain: 'lab', cls: 'tile-1', href: '#/lab', label: tr('在线交互实验台', 'Interactive Visual Lab'), sub: tr('4 模式实时画板与曲线', 'live visual modes')},
   ];
   const colX = [14, 206, 398, 590];
   const w = 176, h = 56;
@@ -369,7 +369,7 @@ function figGenealogyTimeline() {
     {x: 304, date: '2026-11-24', title: 'Family 379', sub: tr('欧氏/CAT(0) 9/4', 'Euclidean & 9/4'), cls: 'tile-1', yOff: 0},
     {x: 424, date: '2026-12-07', title: 'Alpöge–Claude', sub: tr('41 声明 · 14.58M', '41 stmts · 14.58M'), cls: 'tile-2', yOff: 1},
     {x: 544, date: '2026-12-12', title: '382 / 383 / 384', sub: tr('ATG · abc · ERH', 'ATG · abc · ERH'), cls: 'tile-1', yOff: 0},
-    {x: 664, date: '2026-12-14–15', title: 'Family 385', sub: tr('同时阿代尔 · Beal', 'Simult. Adelic · Beal'), cls: 'tile-3', yOff: 1},
+    {x: 664, date: '2026-12-14', title: 'Family 385', sub: tr('同时阿代尔 · Beal', 'Simult. Adelic · Beal'), cls: 'tile-3', yOff: 1},
   ];
   const cap = tr(
     '从 Strassen 渐近谱（1986）到 2026 年 11–12 月四波数论与复杂度预印本的时间演化（蓝灰：人类经典地基；青色：OpenAI ATG 主线；琥珀：独立同期 Alpöge–Claude 路线；红褐：最新 Beal / 绝对谱高度）。',
@@ -546,8 +546,8 @@ function figSoftwCurve() {
 
 function figFourFamilies() {
   const cap = tr(
-    '统一引擎到四大数论预印本家族（382 / 383 / 384 / 385）的依赖分流图，右侧并列同期独立路线 Alpöge–Anonymous–Claude（41 条声明，不采用 ATG）。',
-    'Dependency fan-out from the unified ATG engine to the four number-theory preprint families (382 / 383 / 384 / 385), contrasted with the independent peer track Alpöge–Anonymous–Claude (41 statements, non-ATG).'
+    '统一引擎到四大数论预印本家族（382 / 383 / 384 / 385）的依赖分流图，右侧并列同期独立路线 Alpöge–Anonymous–Claude（41 条声明，分列核验）。',
+    'Dependency fan-out from the unified ATG engine to the four number-theory preprint families (382 / 383 / 384 / 385), contrasted with the independent peer track Alpöge–Anonymous–Claude (41 statements, audited separately).'
   );
   return `<figure class="math-fig">
     <svg viewBox="0 0 720 236" role="img" aria-label="${e(cap)}">
@@ -564,15 +564,15 @@ function figFourFamilies() {
       <a href="#/read/adelic-comparison" class="svg-node">
         <rect x="14" y="130" width="146" height="66" rx="8" class="tile-1"/>
         <text x="87" y="158" text-anchor="middle" class="tile-lbl">${e(tr('ATG 核心引擎', 'ATG Core Engine'))}</text>
-        <text x="87" y="178" text-anchor="middle" class="dim-txt">${e(tr('双误差 · 同时阿代尔', 'Two-Error · Adelic'))}</text>
+        <text x="87" y="178" text-anchor="middle" class="dim-txt">${e(tr('双误差 · 阿代尔比较', 'Two-Error · Adelic'))}</text>
       </a>
       <line x1="87" y1="104" x2="87" y2="128" stroke="var(--edge)" stroke-width="1.6" marker-end="url(#fam-arr)"/>
 
       ${[
-        {y: 16, f: '382', name: tr('周期与超越（8 篇）', 'Periods & Transcendence (8)'), desc: tr('Hodge 传输 · Schanuel · 奇数 ζ · Leopoldt', 'Hodge transport · Schanuel · odd ζ'), cls: 'tile-2', href: '#/read/verification-audit'},
-        {y: 70, f: '383', name: tr('丢番图高度（3 篇）', 'Diophantine Heights (3)'), desc: tr('有效 abc · Vojta · Bombieri–Lang · Zilber–Pink', 'Effective abc · Vojta · Zilber–Pink'), cls: 'tile-2', href: '#/read/verification-audit'},
-        {y: 124, f: '384', name: tr('扩展黎曼猜想（1 篇）', 'Extended RH (1)'), desc: tr('张量版 Stepanov–Bombieri · Dedekind ζ', 'Tensor Stepanov–Bombieri · Dedekind ζ'), cls: 'tile-2', href: '#/read/verification-audit'},
-        {y: 178, f: '385', name: tr('Beal 与强幂数（4 篇）', 'Beal & Powerful Gaps (4)'), desc: tr('Fontaine A_inf 两层探测 · Beal · FLT · EMW', 'Fontaine A_inf two-layer · Beal · FLT'), cls: 'tile-3', href: '#/algorithm/spectral-height-beal'},
+        {y: 16, f: '382', name: tr('周期与超越（8 篇）', 'Periods & Transcendence (8)'), desc: tr('Hodge 传输 · Schanuel · 奇数 ζ · Leopoldt', 'Hodge transport · Schanuel · odd ζ'), cls: 'tile-2', href: '#/read/periods'},
+        {y: 70, f: '383', name: tr('丢番图高度（3 篇）', 'Diophantine Heights (3)'), desc: tr('有效 abc · Vojta · Bombieri–Lang · Zilber–Pink', 'Effective abc · Vojta · Zilber–Pink'), cls: 'tile-2', href: '#/read/zeta-and-heights'},
+        {y: 124, f: '384', name: tr('扩展黎曼猜想（1 篇）', 'Extended RH (1)'), desc: tr('张量版 Stepanov–Bombieri · Dedekind ζ', 'Tensor Stepanov–Bombieri · Dedekind ζ'), cls: 'tile-2', href: '#/read/zeta-and-heights'},
+        {y: 178, f: '385', name: tr('Beal 与强幂数（4 篇）', 'Beal & Powerful Gaps (4)'), desc: tr('Fontaine A_inf 两层探测 · Beal · FLT · EMW', 'Fontaine A_inf two-layer · Beal · FLT'), cls: 'tile-3', href: '#/read/spectral-height'},
       ].map(row => `
         <path d="M 160 163 C 195 163, 195 ${row.y + 22}, 224 ${row.y + 22}" fill="none" stroke="var(--edge)" stroke-width="1.5" marker-end="url(#fam-arr)"/>
         <a href="${row.href}" class="svg-node">
@@ -589,8 +589,8 @@ function figFourFamilies() {
         <text x="625" y="98" text-anchor="middle" class="dim-txt">${e(tr('2026-12-07 公布', 'Dec 7, 2026'))}</text>
         <text x="625" y="122" text-anchor="middle" class="dim-txt">${e(tr('41 条 Lean 声明', '41 Lean statements'))}</text>
         <text x="625" y="146" text-anchor="middle" class="dim-txt">${e(tr('15 项目 · 14.58M 行', '15 proj · 14.58M LOC'))}</text>
-        <text x="625" y="176" text-anchor="middle" class="tile-gcd">${e(tr('不依赖 ATG 框架', 'Independent of ATG'))}</text>
-        <text x="625" y="200" text-anchor="middle" class="dim-txt">${e(tr('MIT 审计全通过 →', 'MIT audited →'))}</text>
+        <text x="625" y="176" text-anchor="middle" class="tile-gcd">${e(tr('同期独立工作', 'Parallel work'))}</text>
+        <text x="625" y="200" text-anchor="middle" class="dim-txt">${e(tr('MIT 核验记录 →', 'MIT audited →'))}</text>
       </a>
     </svg>
     <figcaption>${e(cap)}</figcaption>
@@ -605,25 +605,24 @@ function figFermatSignatures() {
   const py = v => y0 - (v / maxU) * (y0 - y1);
   // Hyperbolic region for z=3: u + v < 2/3, and Beal region: u <= 1/3 and v <= 1/3 (so x,y,z >= 3)
   const pts = [
-    {x: 2, y: 2, z: 3, lbl: '(2,2,3) 球面 >1', cls: 'bit-off'},
-    {x: 2, y: 3, z: 6, lbl: '(2,3,6) 欧氏 =1', cls: 'tile-2'},
-    {x: 2, y: 3, z: 3, lbl: '(2,3,3) Catalan', cls: 'tile-2'},
-    {x: 3, y: 3, z: 3, lbl: '(3,3,3) FLT 边界', cls: 'tile-3'},
-    {x: 3, y: 4, z: 5, lbl: '(3,4,5) Beal 双曲', cls: 'tile-1'},
-    {x: 4, y: 5, z: 6, lbl: '(4,5,6) Beal 双曲', cls: 'tile-1'},
+    {x: 2, y: 2, lbl: '(2,2,3)', cls: 'tile-2'},
+    {x: 2, y: 3, lbl: '(2,3,3)', cls: 'tile-2'},
+    {x: 3, y: 3, lbl: '(3,3,3)', cls: 'tile-3'},
+    {x: 3, y: 4, lbl: '(3,4,3)', cls: 'tile-1'},
+    {x: 4, y: 6, lbl: '(4,6,3)', cls: 'tile-1'},
   ];
   const cap = tr(
-    '广义费马方程 Aˣ + Bʸ = Cᶻ 的倒数指数平面（以 (1/x, 1/y) 投影，固定 z = 3 时临界线为 1/x + 1/y = 2/3）：左下深青色方框 [0, 1/3]² 对应 Beal 猜想区域 x, y, z ≥ 3（必然落在 Darmon–Granville 双曲区 1/x + 1/y + 1/z < 1 内）。',
-    'Reciprocal-exponent plane (1/x, 1/y) for Aˣ + Bʸ = Cᶻ (critical line 1/x + 1/y = 2/3 at z = 3): the lower-left teal box [0, 1/3]² is the Beal regime x, y, z ≥ 3, strictly inside the hyperbolic Darmon–Granville zone 1/x + 1/y + 1/z < 1.'
+    '固定 z = 3，横纵坐标是 1/x、1/y。虚线表示倒数和等于 1。青色方框内的 Beal 指数除右上角 (3,3,3) 外均在双曲区。',
+    'Fix z = 3 and plot 1/x against 1/y. The dashed line marks reciprocal sum one. All Beal signatures in the teal box are hyperbolic except the top right corner (3,3,3).'
   );
   return `<figure class="math-fig">
     <svg viewBox="0 0 640 236" role="img" aria-label="${e(cap)}">
       <!-- Beal box u <= 1/3, v <= 1/3 -->
       <rect x="${x0}" y="${py(1 / 3).toFixed(1)}" width="${(px(1 / 3) - x0).toFixed(1)}" height="${(y0 - py(1 / 3)).toFixed(1)}" class="tile-1" opacity="0.55"/>
-      <text x="${(x0 + px(1 / 3)) / 2}" y="${(py(1 / 3) + 20).toFixed(1)}" text-anchor="middle" class="tile-lbl">${e(tr('Beal 区域 (x, y, z ≥ 3)', 'Beal Regime (x, y, z ≥ 3)'))}</text>
+      <text x="${(x0 + px(0.28)) / 2}" y="${(py(1 / 3) + 28).toFixed(1)}" text-anchor="middle" class="tile-lbl">${e(tr('Beal 区域 (x, y, z ≥ 3)', 'Beal (x, y ≥ 3)'))}</text>
       <!-- Hyperbolic boundary u + v = 2/3 (z = 3) -->
       <line x1="${px(1 / 15).toFixed(1)}" y1="${py(0.6).toFixed(1)}" x2="${px(0.6).toFixed(1)}" y2="${py(1 / 15).toFixed(1)}" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="5 3"/>
-      <text x="${px(0.42).toFixed(1)}" y="${py(0.28).toFixed(1)}" class="tile-gcd">${e(tr('1/x + 1/y + 1/3 = 1', '1/x + 1/y + 1/3 = 1'))}</text>
+      <text x="${px(0.39).toFixed(1)}" y="${py(0.08).toFixed(1)}" class="tile-gcd">${e(tr('1/x + 1/y + 1/3 = 1', '1/x + 1/y + 1/3 = 1'))}</text>
 
       <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" class="dim-line"/>
       <line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y0}" class="dim-line"/>
@@ -656,7 +655,7 @@ function figAuditDashboard(data) {
   const audited = items.filter(it => it.lines > 0);
   const totalLines = audited.reduce((s, it) => s + it.lines, 0);
   const passCount = items.filter(it => it.status === 'pass').length;
-  const runCount = items.filter(it => it.status === 'running').length;
+  const partialCount = items.filter(it => it.status === 'partial').length;
   const unreconciledCount = items.filter(it => !it.reconciled).length;
 
   // Log-scale bar chart of Lean line counts with crisp non-truncating axis labels
@@ -695,17 +694,17 @@ function figAuditDashboard(data) {
   }[st] || st);
 
   const statusText = st => ({
-    pass: tr('全部通过', 'All pass'),
+    pass: tr('原页总评通过', 'Pass on source page'),
     running: tr('全闭包运行中', 'Running'),
-    partial: tr('存在未过 / 待对账', 'Partial / Flagged'),
+    partial: tr('部分完成', 'Partial'),
     'upstream-only': tr('仅上游说明', 'Upstream only'),
   }[st] || st);
 
   const filterBtns = [
     ['all', tr('全部', 'All')],
-    ['pass', tr('全部通过', 'All pass')],
-    ['running', tr('运行中', 'Running')],
-    ['flagged', tr('待人工对账', 'Needs review')],
+    ['pass', tr('原页总评通过', 'Pass on source page')],
+    ['partial', tr('部分完成', 'Partial')],
+    ['upstream-only', tr('仅上游说明', 'Upstream only')],
     ['openai-atg', 'OpenAI ATG'],
     ['alpoge-claude', 'Alpöge–Claude'],
   ];
@@ -739,15 +738,15 @@ function figAuditDashboard(data) {
 
   return `<section class="audit-dash" data-audit-dashboard>
     <div class="kpi-strip">
-      <div class="kpi-tile"><span class="kpi-val">${(totalLines / 1e6).toFixed(2)}M</span><span class="kpi-lbl">${e(tr('MIT 审计总代码行（含对照）', 'Total MIT-audited Lean LOC'))}</span></div>
-      <div class="kpi-tile"><span class="kpi-val">${passCount}</span><span class="kpi-lbl">${e(tr('全项通过（含 Beal/ERH/abc）', 'All-pass audit pages'))}</span></div>
-      <div class="kpi-tile"><span class="kpi-val">${runCount}</span><span class="kpi-lbl">${e(tr('全闭包重放运行中', 'Whole-closure running'))}</span></div>
-      <div class="kpi-tile kpi-warn"><span class="kpi-val">${unreconciledCount}</span><span class="kpi-lbl">${e(tr('快照待人工对账（Vojta/ZP）', 'Needs manual reconciliation'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${(totalLines / 1e6).toFixed(2)}M</span><span class="kpi-lbl">${e(tr('逐页累计行数（有重复）', 'LOC summed with overlaps'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${passCount}</span><span class="kpi-lbl">${e(tr('原页总评通过（含对照）', 'Source pages reporting pass'))}</span></div>
+      <div class="kpi-tile"><span class="kpi-val">${partialCount}</span><span class="kpi-lbl">${e(tr('原页部分完成', 'Partial on source page'))}</span></div>
+      <div class="kpi-tile kpi-warn"><span class="kpi-val">${unreconciledCount}</span><span class="kpi-lbl">${e(tr('待核对快照', 'Needs manual reconciliation'))}</span></div>
     </div>
 
     <figure class="math-fig">
       <svg viewBox="0 0 650 ${46 + audited.length * rowH}" role="img" aria-label="${e(tr('MIT 外部审计 Lean 代码规模对数柱状图', 'Log-scale bar chart of MIT-audited Lean line counts'))}">
-        <text x="325" y="22" text-anchor="middle" class="tile-lbl">${e(tr('MIT 独立审计 Lean 4 代码规模对比（对数刻度 · 标注 ! 表示快照待对账）', 'MIT-Audited Lean 4 Scale Comparison (log₁₀ scale · ! = snapshot unreconciled)'))}</text>
+        <text x="325" y="22" text-anchor="middle" class="tile-lbl">${e(tr('MIT 独立审计 Lean 4 代码规模对比（对数刻度）', 'MIT-Audited Lean 4 Scale Comparison (log₁₀ scale)'))}</text>
         ${bars}
       </svg>
       <figcaption>${e(tr(`数据源：content/audits.json（核查日 ${audits.checkedAt}，逐项取自 Andrew Sutherland MIT 页面快照）。仅表示外部工具对挑战陈述的重放结果，不等同于人工同行评审。`, `Source: content/audits.json (checked ${audits.checkedAt} from Andrew Sutherland's MIT snapshots). Tracks external checker verdicts on challenge statements only — separate from peer review.`))}</figcaption>
@@ -764,6 +763,7 @@ function figAuditDashboard(data) {
 }
 
 export const KNOWN_FIGURES = new Set([
+  'fig-prime-depth',
   'fig-genealogy-timeline',
   'fig-hull-absorption',
   'fig-rect-exponent',
@@ -776,6 +776,7 @@ export const KNOWN_FIGURES = new Set([
 
 export function figureHTML(id, data) {
   switch (id) {
+    case 'fig-prime-depth': return primeDepthHTML();
     case 'fig-genealogy-timeline': return figGenealogyTimeline();
     case 'fig-hull-absorption': return figHullAbsorption();
     case 'fig-rect-exponent': return figRectExponent();
@@ -786,4 +787,46 @@ export function figureHTML(id, data) {
     case 'fig-audit-dashboard': return figAuditDashboard(data);
     default: return '';
   }
+}
+
+// The two-column experiment in the opening chapter uses the same kernel as the full lab.
+function primeDepthHTML() {
+  return `<figure class="math-fig depth-figure" data-depth>
+    <label>diag(1, 2ᵐ) · m <input type="range" min="0" max="8" step="1" value="1"><output></output></label>
+    <div class="depth-bars" aria-live="polite"></div>
+    <figcaption>${tr('拨动指数，比较模 2 的秩和尺度 1 下的局部损失。两条刻度分别以 2 和 ln 2 为上限。','Move the exponent to compare rank modulo two and local loss at scale one. The two scales end at 2 and ln 2 respectively.')}</figcaption>
+  </figure>`;
+}
+
+export function paintPrimeDepth(box, m) {
+  const result = smithAdelic([1, 2 ** m], 1);
+  const rank = result.perPrime[0]?.rankModP ?? result.rank;
+  const loss = result.totalLoss;
+  box.querySelector('output').textContent = m + ' → diag(1, ' + result.factors[1] + ')';
+  const bar = (txt, n, bound, value) => `<div><span>${txt}</span><meter value="${n}" max="${bound}" aria-label="${txt}"></meter><b>${value}</b></div>`;
+  box.querySelector('.depth-bars').innerHTML = bar(tr('模 2 的秩','Rank mod 2'), rank, result.rank, rank)
+    + bar(tr('局部损失','Local loss'), loss, Math.log(result.rank), loss.toFixed(4));
+}
+
+export function sharedBitHTML() {
+  const {meanWidth,wireSum} = meanWidth2D(FIGURE_TRIANGLE);
+  const vertices = FIGURE_TRIANGLE.map(([x,y]) => [29+116*x,124-116*y]);
+  function triangle(shared) {
+    const labels = shared ? ['s','s','s'] : ['ki','ij','jk'];
+    const color = shared ? 'var(--accent)' : 'var(--accent-2)';
+    const cost = trim(shared ? meanWidth : wireSum);
+    const name = shared ? tr('三人共享','Shared bit') : tr('三对独立','Pairwise bits');
+    const pts = vertices.map(v=>v.join(',')).join(' ');
+    return `<g transform="translate(${shared?0:183},0)" text-anchor="middle">
+      <polygon points="${pts}" stroke="${color}" fill="${shared?'var(--accent-soft)':'none'}" stroke-width="2.2" stroke-dasharray="${shared?'4 4':'none'}"/>
+      ${shared ? '<text x="87" y="93" font-size="22" fill="var(--accent)">s</text>' :
+        '<g font-size="16" fill="var(--accent-2)"><text x="87" y="115">i</text><text x="133" y="72">j</text><text x="41" y="72">k</text></g>'}
+      ${vertices.map(([x,y],i) => `<g><circle cx="${x}" cy="${y}" r="17" stroke="${color}" stroke-width="1.6" fill="var(--surface)"/><text x="${x}" y="${y+5}" font-size="16" fill="var(--text)">${labels[i]}</text></g>`).join('')}
+      <text x="87" y="166" fill="var(--text)" font-size="14">${name}</text>
+      <text x="87" y="191" font-size="21" font-weight="650" fill="${color}">${cost}</text>
+    </g>`;
+  }
+  return `<a class="hero-bits" href="#/read/first-steps" aria-label="${tr('比较两种标签的价格','Compare the two prices')}">
+    <svg role="img" viewBox="0 0 357 202" aria-label="${tr('左侧共享一个 s，右侧每条边共享不同的 i、j、k','One common s on the left, separate i, j and k on the right')}">${triangle(true)}${triangle(false)}</svg>
+  </a>`;
 }

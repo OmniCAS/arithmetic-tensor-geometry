@@ -17,7 +17,7 @@
       "lines": 176218,
       "challenges": 2,
       "pageUpdatedAt": "2026-12-15 15:21 UTC",
-      "retrievedAt": "2026-12-16 09:42 UTC",
+      "retrievedAt": "2026-12-16 18:10 UTC",
       "status": "pass",
       "reconciled": true,
       "checks": {
@@ -28,8 +28,8 @@
         "con-ron": "pass",
         "comparator": "pass"
       },
-      "noteZh": "2 项挑战全部通过（含 FormalConjectures 匹配）；194 s 沙箱构建，lean4lean 逐模块重放通过（v4.36 导出器不读 v4.34 导出）；Lean 证明路径与论文正文不同。",
-      "noteEn": "2 of 2 challenges pass every check (Beal matches FormalConjectures); 194 s sandbox build, per-module lean4lean replay passes; Lean proof path differs from the paper."
+      "noteZh": "两项挑战均通过。并行检查耗尽内存后逐个重跑通过。Beal 的 Lean 证明路径与论文不同。",
+      "noteEn": "Both challenges pass. Sequential checks succeeded after the parallel run ran out of memory. Beal’s Lean proof differs from the paper."
     },
     {
       "id": "mit-erh",
@@ -42,8 +42,8 @@
       "modules": 1081,
       "lines": 199784,
       "challenges": 2,
-      "pageUpdatedAt": "2026-12-12 21:00 UTC",
-      "retrievedAt": "2026-12-16 00:51 UTC",
+      "pageUpdatedAt": "2026-12-14 01:05 UTC",
+      "retrievedAt": "2026-12-16 18:10 UTC",
       "status": "pass",
       "reconciled": true,
       "checks": {
@@ -54,8 +54,8 @@
         "con-ron": "pass",
         "comparator": "pass"
       },
-      "noteZh": "ExtendedRiemannHypothesis 与 HeckeArtin 两项挑战全部通过；推论不排除临界线极点。",
-      "noteEn": "Both ExtendedRiemannHypothesis and HeckeArtin pass every check; the Hecke–Artin corollary does not exclude critical-line poles."
+      "noteZh": "两项挑战共五条定理。1,081 个 ERH 模块与 927 个 abc 模块一同重放。Artin 命题容许临界线极点。",
+      "noteEn": "Five theorems in two challenges. Replay included 1,081 ERH modules plus 927 abc modules. The Artin statement allows critical-line poles."
     },
     {
       "id": "mit-abc",
@@ -69,7 +69,7 @@
       "lines": 248201,
       "challenges": 4,
       "pageUpdatedAt": "2026-12-15 14:23 UTC",
-      "retrievedAt": "2026-12-16 01:40 UTC",
+      "retrievedAt": "2026-12-16 18:10 UTC",
       "status": "pass",
       "reconciled": true,
       "checks": {
@@ -80,8 +80,8 @@
         "con-ron": "pass",
         "comparator": "pass"
       },
-      "noteZh": "4 项挑战全部通过（ClassicalABC 匹配 FormalConjectures）；12-12 时 MinimalFourTermException 因实例证明项不同被 Comparator 拒收，修改挑战文件后于 12-15 重跑全绿。",
-      "noteEn": "4 of 4 challenges pass (ClassicalABC matches FormalConjectures); MinimalFourTermException was rejected on Dec 12 due to an auxiliary instance proof term and re-ran cleanly on Dec 15."
+      "noteZh": "四项挑战通过。调整四项和例外集挑战的辅助实例后，Comparator 重跑通过。四份解答导出文件未变。",
+      "noteEn": "Four challenges pass. Comparator accepted MinimalFourTermException after a challenge-side instance adjustment. The four solution exports are unchanged."
     },
     {
       "id": "mit-vojta",
@@ -90,24 +90,24 @@
       "titleZh": "Vojta 猜想与强 Bombieri–Lang",
       "titleEn": "Vojta Conjecture & Strong Bombieri–Lang",
       "url": "https://math.mit.edu/~drew/vojta/",
-      "commit": "0a7d702ba75d",
+      "commit": "d8a83e95f278",
       "modules": 1789,
       "lines": 374926,
       "challenges": 3,
-      "pageUpdatedAt": "2026-12-12 21:39 UTC",
-      "retrievedAt": "2026-12-15 15:00 UTC",
-      "status": "partial",
-      "reconciled": false,
+      "pageUpdatedAt": "2026-12-15 15:13 UTC",
+      "retrievedAt": "2026-12-16 18:10 UTC",
+      "status": "pass",
+      "reconciled": true,
       "checks": {
         "leanchecker": "pass",
         "lean4lean": "pass",
         "nanoda": "pass",
         "con-leche": "pass",
         "con-ron": "pass",
-        "comparator": "fail"
+        "comparator": "pass"
       },
-      "noteZh": "待人工对账：2026-12-15 15:00 UTC 页面快照仍停在 0a7d702ba75d（12-12 更新），3 项挑战的 8 项独立内核与比对全过，但 lake comparator 失败（exit 1）；若后续已在 d8a83e95 重跑，请打开原页核实后更新。",
-      "noteEn": "Needs manual reconciliation: the 2026-12-15 15:00 UTC page snapshot still shows 0a7d702ba75d (Dec 12) where 8 kernel/comparison checks pass on all 3 challenges but lake comparator fails (exit 1); verify on the live page whether a later d8a83e95 rerun superseded it."
+      "noteZh": "三项挑战重跑通过。调整挑战文件的局部实例优先级以统一辅助证明项。定义和定理陈述未变，解答导出与 12 月 12 日逐字节相同。",
+      "noteEn": "All three reruns pass after local instance priorities in the challenges changed. Definitions and statements are unchanged. Solution exports match Dec 12 byte for byte."
     },
     {
       "id": "mit-schanuel",
@@ -120,20 +120,20 @@
       "modules": 5993,
       "lines": 1410020,
       "challenges": 9,
-      "pageUpdatedAt": "2026-12-12 22:01 UTC",
-      "retrievedAt": "2026-12-15 22:13 UTC",
-      "status": "running",
+      "pageUpdatedAt": "2026-12-14 01:05 UTC",
+      "retrievedAt": "2026-12-16 18:10 UTC",
+      "status": "partial",
       "reconciled": true,
       "checks": {
-        "leanchecker": "running",
+        "leanchecker": "incomplete",
         "lean4lean": "pass",
         "nanoda": "pass",
         "con-leche": "pass",
         "con-ron": "pass",
         "comparator": "pass"
       },
-      "noteZh": "9 项挑战的单目标比对、nanoda、con-leche、con-ron 与 lean4lean 全闭包重放（1h 05m）均已通过；单进程全闭包 leanchecker --fresh 仍在运行。",
-      "noteEn": "All 9 challenges pass per-target checks, nanoda, con-leche, con-ron, and whole-closure lean4lean replay (1h 05m); single-process leanchecker --fresh is still running."
+      "noteZh": "九项挑战的逐项检查与 lean4lean 全闭包重放通过。leanchecker --fresh 耗尽 384 GB 内存，运行 24 小时 35 分后终止，没有声明被拒绝。",
+      "noteEn": "All nine challenges pass individually, as does full lean4lean replay. The leanchecker --fresh run exhausted 384 GB and ended after 24 h 35 min without rejecting a declaration."
     },
     {
       "id": "mit-leopoldt",
@@ -146,60 +146,8 @@
       "modules": 6313,
       "lines": 1472152,
       "challenges": 8,
-      "pageUpdatedAt": "2026-12-12 23:36 UTC",
-      "retrievedAt": "2026-12-16 09:24 UTC",
-      "status": "running",
-      "reconciled": true,
-      "checks": {
-        "leanchecker": "running",
-        "lean4lean": "running",
-        "nanoda": "pass",
-        "con-leche": "pass",
-        "con-ron": "pass",
-        "comparator": "pass"
-      },
-      "noteZh": "8 项挑战的单目标检查、nanoda、con-leche、con-ron 与 comparator 均已通过；整闭包 leanchecker --fresh 与 lean4lean --fresh 仍在运行。",
-      "noteEn": "All 8 challenges pass per-target checks, nanoda, con-leche, con-ron, and comparator; whole-closure leanchecker --fresh and lean4lean --fresh are still running."
-    },
-    {
-      "id": "mit-zilber-pink",
-      "family": "383",
-      "route": "openai-atg",
-      "titleZh": "有效 Zilber–Pink 猜想",
-      "titleEn": "Effective Zilber–Pink Conjecture",
-      "url": "https://math.mit.edu/~drew/zilber-pink/",
-      "commit": "0a7d702ba75d",
-      "modules": 13808,
-      "lines": 2607453,
-      "challenges": 1,
-      "pageUpdatedAt": "2026-12-13 23:58 UTC",
-      "retrievedAt": "2026-12-15 15:00 UTC",
-      "status": "partial",
-      "reconciled": false,
-      "checks": {
-        "leanchecker": "incomplete",
-        "lean4lean": "incomplete",
-        "nanoda": "incomplete",
-        "con-leche": "pass",
-        "con-ron": "pass",
-        "comparator": "fail"
-      },
-      "noteZh": "待人工对账：2026-12-15 15:00 UTC 快照停在 0a7d702ba75d（2,607,453 行），沙箱构建与 con-leche/con-ron 通过，lake comparator 失败（exit 1），384 GB 机器上全闭包 leanchecker/lean4lean 内存耗尽、nanoda 触及 31 位表索引上限（均非拒绝声明）。",
-      "noteEn": "Needs manual reconciliation: the 2026-12-15 15:00 UTC snapshot shows 0a7d702ba75d (2,607,453 lines), sandbox build and con-leche/con-ron pass, lake comparator fails (exit 1), and whole-closure leanchecker/lean4lean OOM'd on 384 GB while nanoda hit its 31-bit table index cap (none rejected a declaration)."
-    },
-    {
-      "id": "mit-alpoge-claude",
-      "family": "Ref",
-      "route": "alpoge-claude",
-      "titleZh": "同期对照：Alpöge–Anonymous–Claude（15 项目 / 41 声明）",
-      "titleEn": "Peer Track: Alpöge–Anonymous–Claude (15 Projects / 41 Statements)",
-      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/",
-      "commit": "14 tarballs",
-      "modules": 100327,
-      "lines": 14577554,
-      "challenges": 41,
-      "pageUpdatedAt": "2026-12-14 16:28 UTC",
-      "retrievedAt": "2026-12-15 20:36 UTC",
+      "pageUpdatedAt": "2026-12-14 01:05 UTC",
+      "retrievedAt": "2026-12-16 18:10 UTC",
       "status": "pass",
       "reconciled": true,
       "checks": {
@@ -210,8 +158,60 @@
         "con-ron": "pass",
         "comparator": "pass"
       },
-      "noteZh": "41/41 条已公开声明通过全部已完成检查且无一失败（部分核验器在个别超大目标触及栈/步数上限但未拒收），仅依赖三条标准公理；陈述是否忠实表达原意另当别论。",
-      "noteEn": "41 of 41 published statements pass every finished check with zero failures (some checkers hit stack/step limits on select targets without rejecting anything), using only the 3 standard axioms; semantic fidelity remains separate."
+      "noteZh": "八项挑战与 Lean 导出检查通过。lean4lean --fresh 退出码 0 记在时间线，原日志未保留。未单列 leanchecker --fresh 结论。",
+      "noteEn": "Eight challenges and Lean export checks pass. The timeline records exit 0 for lean4lean --fresh without a retained log. No separate leanchecker --fresh verdict is listed."
+    },
+    {
+      "id": "mit-zilber-pink",
+      "family": "383",
+      "route": "openai-atg",
+      "titleZh": "有效 Zilber–Pink 猜想",
+      "titleEn": "Effective Zilber–Pink Conjecture",
+      "url": "https://math.mit.edu/~drew/zilber-pink/",
+      "commit": "d8a83e95f278",
+      "modules": 13808,
+      "lines": 2607454,
+      "challenges": 1,
+      "pageUpdatedAt": "2026-12-16 02:15 UTC",
+      "retrievedAt": "2026-12-16 18:10 UTC",
+      "status": "pass",
+      "reconciled": true,
+      "checks": {
+        "leanchecker": "incomplete",
+        "lean4lean": "pass",
+        "nanoda": "pass",
+        "con-leche": "pass",
+        "con-ron": "pass",
+        "comparator": "pass"
+      },
+      "noteZh": "更新挑战文件和三个证明模块后，页面所列检查全部通过，包括导出检查和 lean4lean 全闭包重放。另一次 leanchecker --fresh 在 7 小时后因机器中断而停止，未拒绝声明，未计入原页总评。",
+      "noteEn": "Listed checks pass after edits to the challenge and three proof modules, including export checks and full lean4lean replay. A machine interruption ended leanchecker --fresh after 7 h with no rejection. The verdict excludes that run."
+    },
+    {
+      "id": "mit-alpoge-claude",
+      "family": "Ref",
+      "route": "alpoge-claude",
+      "titleZh": "Alpöge–Anonymous–Claude 可读版（15 项目）",
+      "titleEn": "Alpöge–Anonymous–Claude readable edition (15 projects)",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/",
+      "commit": "readable 2026-12-16",
+      "modules": 100327,
+      "lines": 14579190,
+      "challenges": 41,
+      "pageUpdatedAt": "2026-12-16 16:08 UTC",
+      "retrievedAt": "2026-12-16 18:10 UTC",
+      "status": "pass",
+      "reconciled": true,
+      "checks": {
+        "leanchecker": "pass",
+        "lean4lean": "pass",
+        "nanoda": "pass",
+        "con-leche": "pass",
+        "con-ron": "pass",
+        "comparator": "pass"
+      },
+      "noteZh": "12 月 16 日可读版。41 条公开陈述对应 56 个证明文件、59 条定理。448 项逐文件检查和 50 项全闭包重放均通过。按项目累计，共用文件重复计入。",
+      "noteEn": "Dec 16 readable edition. The 41 public statements map to 59 theorems in 56 proof files. All 448 file checks and 50 whole-closure replays pass. Shared files count once per project."
     },
     {
       "id": "upstream-379",
@@ -236,8 +236,8 @@
         "con-ron": "na",
         "comparator": "na"
       },
-      "noteZh": "仅有 OpenAI 上游 Lean 范围说明（有限维欧氏定理、ω = 9/4 与 α = 1/2 等），尚未列入 MIT 第三方独立审计页；具体门数下界（9/4 次幂）等项仍未形式化。",
-      "noteEn": "Covered only by OpenAI's upstream Lean scope doc (finite-dimensional Euclidean prices, ω = 9/4, α = 1/2, etc.); not yet audited on MIT's independent pages, and several paper bounds (such as explicit 9/4-exponent gate lower bounds) remain unformalized."
+      "noteZh": "本站仅收录上游范围说明，包括有限维欧氏结果、ω = 9/4 与 α = 1/2。逐尺寸的非标量乘除门下界仍未形式化。",
+      "noteEn": "Only upstream scope is tracked here, including finite-dimensional Euclidean results, ω = 9/4 and α = 1/2. The per-size lower bound for nonscalar multiplication or division gates remains unformalized."
     }
   ]
 }

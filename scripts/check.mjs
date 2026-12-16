@@ -50,6 +50,7 @@ function routeChecker(locale) {
     if (extra !== undefined) return false;
     if (route === '/' || route === '') return true;
     if (['contents', 'algorithms', 'search'].includes(head)) return id === undefined;
+    if (head === 'papers') return !id || data.papers.items.some(p => p.id === id);
     if (head === 'lab') return id === undefined && (!params.has('preset') || LAB_PRESETS.includes(params.get('preset')));
     if (head === 'part') return partIds.includes(id);
     if (head === 'algorithm') return algIds.includes(id);
@@ -149,6 +150,19 @@ async function checkLocale(locale, tag) {
     }
   }
 
+  // Paper metadata is shared across languages and read by both search and chapter links.
+  const ids = new Set(data.papers.items.map(p => p.id));
+  if (ids.size !== data.papers.items.length) fail('duplicate paper id');
+  for (const p of data.papers.items) {
+    const sections = locale.articles.find(a => a.id === p.chapter)?.toc.filter(t => t.level === 2);
+    if (!sections?.[p.section - 1]) fail('Invalid discussion section ' + p.id);
+    if (!articleIds.includes(p.chapter) || !p.related.every(id => ids.has(id) && id !== p.id)) fail('Broken paper link ' + p.id);
+    if (!/^[a-zA-Z0-9-]+$/.test(p.slug) || !(p.page > 0 && p.page <= p.pages) || !p.locator) fail('Invalid primary source ' + p.id);
+    for (const field of ['title', 'question', 'result', 'bridge', 'lean']) {
+      const value = p[tag][field];
+      if (!value || residue(inlineHTML(value)).length) fail('Missing or malformed paper text ' + tag + '/' + p.id + '/' + field);
+    }
+  }
   // Home.
   const h = locale.home;
   for (const item of [...h.actions, ...h.doors]) if (!routeExists(item.href)) fail(`[${tag}] home: no such page ${item.href}`);
