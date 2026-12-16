@@ -70,7 +70,8 @@ function optionalLeanCard(formalization, targetKey) {
   const items = (formalization?.items || []).filter(i => (i.linkedTargets || []).includes(targetKey));
   if (!items.length) return '';
   return `<section class="lean-inline-box" id="lean-card">
-    <h2>${e(tr('可选 · Lean 4 形式化对应', 'Optional · In Lean 4'))}</h2>
+    <h2>${e(tr('本地 Lean 4 参考陈述', 'Local Lean 4 reference statements'))}</h2>
+    <p class="quiet">${e(tr('下列声明只供对照阅读，状态由 lean/docs/formalization.json 给出；外部多内核审计记录见“四维证据”一章，二者不可混读。', 'These declarations are for side-by-side reading only; their status comes from lean/docs/formalization.json. External multi-kernel audit records live in the evidence chapter and are a separate dimension.'))}</p>
     ${items.map(it => {
       const title = isEn() ? it.titleEn : it.titleZh;
       const summary = isEn() ? it.summaryEn : it.summaryZh;
@@ -78,7 +79,11 @@ function optionalLeanCard(formalization, targetKey) {
         const gh = githubBlobURL(formalization.repository, formalization.ref, `${formalization.leanDir}/${d.file}`, d.line);
         return `<p class="quiet"><code>${e(d.name)}</code> · <a href="${e(gh)}" target="_blank" rel="noopener noreferrer">${e(d.file)}:${e(d.line)} ↗</a></p><pre><code>${e(d.statement)}</code></pre>`;
       }).join('');
-      return `<div><strong>${e(title)}</strong><p class="quiet">${e(summary)}</p>${decls}</div>`;
+      const sorry = (it.lean || []).some(d => d.hasSorry);
+      const status = `<span class="badge status-${e(it.status)}">${e(tr('本地状态', 'local status'))}: ${e(it.status)}</span>`
+        + (sorry ? `<span class="badge status-open">${e(tr('证明体为 sorry（仅陈述）', 'proof body is sorry (statement only)'))}</span>` : '')
+        + (it.paperRef ? `<span class="badge">${e(it.paperRef)}</span>` : '');
+      return `<div><strong>${e(title)}</strong><div class="badges">${status}</div><p class="quiet">${e(summary)}</p>${decls}</div>`;
     }).join('')}
   </section>`;
 }
@@ -106,8 +111,8 @@ export function homeHTML(model, data) {
 }
 
 export function contentsHTML(model, data) {
-  return `<header class="chapter-head"><h1>${e(tr('知识地图', 'Knowledge Map'))}</h1><p class="chapter-lead">${e(tr('按学习顺序组织的问题定义、复杂度权衡与逐算法独立精讲。', 'Structured progression from problem formulation and complexity bounds to standalone algorithm pages.'))}</p></header>
-    ${model.parts.map(p => `<section>
+  return `<header class="chapter-head"><h1>${e(tr('知识地图', 'Knowledge Map'))}</h1><p class="chapter-lead">${e(tr('三部分按依赖顺序排列：先分清人类已有地基与新建结构并建立欧氏 / CAT(0) 张量谱几何，再逐个拆解三个可手算的机制，最后看数论应用与外部 Lean 审计。', 'Three parts in dependency order: separate inherited foundations from new structures and set up Euclidean / CAT(0) tensor geometry, then take three hand-computable mechanisms apart, then turn to the number-theory applications and the external Lean audits.'))}</p></header>
+    ${model.parts.map(p => `<section id="part-${e(p.id)}">
       <h2>${e(`${p.label} ${p.title}`)}</h2>
       <p class="quiet">${e(p.intro)}</p>
       <div class="card-grid">${p.chapters.map(ch => {
@@ -127,7 +132,7 @@ export function algorithmsIndexHTML(model, data) {
     </header>
     <div class="card-grid">${data.algorithms.map(a => {
       const ch = model.chapter('algorithm', a.id);
-      return `<a class="card-link" href="#/algorithm/${e(a.id)}"><div class="badges"><span class="badge">${e(a.kind)}</span><span class="badge status-certified">${e(a.maturity)}</span></div><h3>${e(a.title)}</h3><p>${inlineHTML(a.intuition)}</p><p class="quiet">${e(ch?.label || '')} · ${e(tr('阅读 →', 'Read →'))}</p></a>`;
+      return `<a class="card-link" href="#/algorithm/${e(a.id)}"><div class="badges"><span class="badge">${e(a.kind)}</span><span class="badge" title="${e(tr('一手来源（不是验证状态）', 'Primary source (not a verification status)'))}">${e(a.maturity)}</span></div><h3>${e(a.title)}</h3><p>${inlineHTML(a.intuition)}</p><p class="quiet">${e(ch?.label || '')} · ${e(tr('阅读 →', 'Read →'))}</p></a>`;
     }).join('')}</div>`;
 }
 
@@ -145,7 +150,7 @@ export function algorithmPageHTML(model, data, id) {
   const html = `<header class="chapter-head">
       <div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch.part.title)}</div>
       <h1><span class="book-num">${e(ch.number)}</span>${e(alg.title)}</h1>
-      <div class="badges"><span class="badge">${e(alg.kind)}</span><span class="badge status-certified">${e(alg.maturity)}</span></div>
+      <div class="badges"><span class="badge">${e(alg.kind)}</span><span class="badge" title="${e(tr('一手来源（不是验证状态）', 'Primary source (not a verification status)'))}">${e(alg.maturity)}</span></div>
       <p class="chapter-lead">${inlineHTML(alg.intuition)}</p>
       <div class="actions">
         <a class="button primary" href="${e(routeURL('/lab', {preset: alg.labPreset}))}">${e(tr('在实验台试算 →', 'Try in Lab →'))}</a>
@@ -153,12 +158,13 @@ export function algorithmPageHTML(model, data, id) {
       </div>
     </header>`
     + (diagram ? sec('diagram', tr('数学几何 / 数值直观图', 'Visual Intuition'), diagram) : '')
-    + sec('math', tr('核心数学推导', 'Core Mathematics'), alg.math.map(m => `<div class="card"><h3>${e(m.label)}</h3><div class="math-display">${mathHTML(m.formula)}</div><p>${inlineHTML(m.explanation)}</p></div>`).join(''))
+    + sec('math', tr('核心数学陈述', 'Core Statements'), alg.math.map(m => `<div class="card"><h3>${inlineHTML(m.label)}</h3><div class="math-display">${mathHTML(m.formula)}</div><p>${inlineHTML(m.explanation)}</p></div>`).join(''))
     + sec('pseudocode', tr('伪代码', 'Pseudocode'), `<div class="pseudocode-card"><div class="pseudocode-head"><span>${e(tr('伪代码', 'Pseudocode'))}</span><button type="button" class="text-button" data-copy-pseudo>${e(tr('复制', 'Copy'))}</button></div><pre><code>${e(alg.pseudocode)}</code></pre></div>`)
     + sec('steps', tr('执行步骤', 'Steps'), `<ol>${alg.steps.map(s => `<li><strong>${e(s.title)}</strong>${e(tr('：', ': '))}${inlineHTML(s.body)}</li>`).join('')}</ol>`)
     + sec('example', tr('步进手算演示', 'Worked Example'), `<div class="ch-example" data-stepper><p><strong>${inlineHTML(alg.example.input)}</strong></p><div class="stepper-bar"><button type="button" class="button secondary" data-step-prev>← ${e(tr('上一步', 'Prev'))}</button><button type="button" class="button secondary" data-step-next>${e(tr('下一步', 'Next'))} →</button><button type="button" class="text-button" data-step-all>${e(tr('全部显示', 'Show all'))}</button><span class="stepper-status" data-step-status>${e(isEn() ? `${stepLen} steps` : `共 ${stepLen} 步`)}</span></div><ol class="stepper-list">${alg.example.walkthrough.map((l, i) => `<li data-step-item="${i}">${inlineHTML(l)}</li>`).join('')}</ol><p><strong>${e(tr('结果：', 'Result: '))}</strong>${inlineHTML(alg.example.result)}</p><p class="quiet"><strong>${e(tr('核对：', 'Check: '))}</strong>${inlineHTML(alg.example.verification)}</p></div>`)
     + sec('io', tr('输入、输出与适用条件', 'Input, Output & Conditions'), `<dl class="ch-facts"><dt>${e(tr('输入', 'Input'))}</dt><dd>${inlineHTML(alg.input)}</dd><dt>${e(tr('输出', 'Output'))}</dt><dd>${inlineHTML(alg.output)}</dd><dt>${e(tr('适用条件', 'Conditions'))}</dt><dd>${inlineHTML(alg.conditions)}</dd></dl>`)
-    + sec('pitfalls', tr('工程与数学坑点', 'Pitfalls'), `<ul>${alg.pitfalls.map(p => `<li>${inlineHTML(p)}</li>`).join('')}</ul>`)
+    + sec('pitfalls', tr('常见误读与适用边界', 'Pitfalls & Scope'), `<ul>${alg.pitfalls.map(p => `<li>${inlineHTML(p)}</li>`).join('')}</ul>`)
+    + ((alg.sources || []).length ? sec('sources', tr('一手出处', 'Primary Sources'), `<ul>${alg.sources.map(src => `<li>${inlineHTML(src)}</li>`).join('')}</ul><p class="quiet">${e(tr('出处核对日期', 'Sources checked on'))} ${e(data.config.checkedAt || '')}${e(tr('；预印本，未经同行评审。', '; preprints, not peer reviewed.'))}</p>`) : '')
     + leanCard
     + pagerHTML(model, ch);
 

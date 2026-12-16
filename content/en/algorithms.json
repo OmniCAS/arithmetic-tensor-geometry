@@ -3,77 +3,82 @@
     "id": "mean-width-pricing",
     "title": "Placed Tensors, Mean Width & the 9/4 CAT(0) Tripod",
     "kind": "Tensor Spectral Geometry",
-    "maturity": "OpenAI Family 379 (2026-11-24)",
-    "intuition": "Place every tensor index at a site in Euclidean or CAT(0) space: sharing one bit across S costs the convex-hull half-perimeter W(S), while leaving Euclidean flats for a CAT(0) tripod jumps the triangle-perimeter-to-shared-label ratio from 2 to 9/4.",
+    "maturity": "Source: OpenAI Family 379 (2026-11-24)",
+    "intuition": "Place every tensor index at a site in the Euclidean plane or a $\\mathrm{CAT}(0)$ space: one bit shared across $S$ costs the convex-hull half-perimeter $W(S)$. On a Euclidean flat the ratio of triangle perimeter to three-way shared rate is always 2; only at the critical unit-arm tripod does it become 9/4.",
     "input": "Planar site set $S = \\{x_1, \\dots, x_r\\} \\subset \\mathbb{R}^2$ and shared-label size $q \\ge 1$",
-    "output": "Convex hull perimeter $P$, normalized mean width $W(S) = P/2$, shared-label cost $W(S)\\log_2 q$, and pairwise wire sum",
-    "conditions": "Euclidean pricing holds over every field and finite site set; the matrix multiplication bound 9/4 requires a non-Euclidean CAT(0) tripod.",
+    "output": "Convex hull perimeter $P$, normalized mean width $W(S) = P/2$, shared-label price $W(S) \\log_2 q$, and pairwise wire sum",
+    "conditions": "Euclidean pricing holds over every field and every finite site set; the ratio 9/4 belongs to a non-Euclidean unit-arm tripod and is a conditional statement in the paper (if the shared rate is 8/3). This page only recomputes its arithmetic.",
     "githubPath": "atglab/mean_width.py",
     "labPreset": "mean-width",
     "math": [
       {
         "label": "Planar Normalized Mean Width & Shared-Label Law",
-        "formula": "W(S) = \\sqrt{2\\pi} \\cdot E[\\max_{s \\in S} ⟨g, s⟩] = \\frac{\\operatorname{perimeter}(\\operatorname{conv}(S))}{2}, \\qquad H(Δ_S(q)) = W(S) \\log_2 q",
-        "explanation": "For two points u, v this equals Euclidean distance ‖u - v‖; on a unit equilateral triangle, one shared bit costs 3/2 while three independent edge wires cost 3."
+        "formula": "W(S) = \\sqrt{2\\pi} \\cdot \\mathbb{E}[\\max_{s \\in S} ⟨g, s⟩] = \\frac{\\operatorname{perimeter}(\\operatorname{conv}(S))}{2}, \\qquad H(Δ_S(q)) = W(S) \\log_2 q",
+        "explanation": "For two points $u, v$ this equals the Euclidean distance $‖u - v‖$; on a unit equilateral triangle, one shared bit costs 3/2 while three independent edge wires cost 3."
       },
       {
-        "label": "CAT(0) Unit-Arm Tripod Ratio",
-        "formula": "\\omega \\ge \\frac{\\text{perimeter}}{D} = \\frac{2 + 2 + 2}{8/3} = \\frac{9}{4}",
-        "explanation": "Euclidean flats lock D = P/2 and yield only the trivial bound 2; a CAT(0) unit-arm tripod has pairwise tip distances 2 (perimeter 6) and shared-label rate 8/3, pinning 9/4."
+        "label": "Shared-Rate Bound from Monotonicity & the Critical Tripod",
+        "formula": "\\text{perimeter} \\cdot \\log_2 n \\le D \\cdot \\log_2 r \\implies D \\ge \\frac{\\text{perimeter}}{\\omega}, \\qquad \\frac{2 + 2 + 2}{8/3} = \\frac{9}{4}",
+        "explanation": "On a Euclidean flat $D = P/2$ and the ratio is always 2. On a unit-arm tripod the tips are pairwise at distance 2 (perimeter 6); the known upper bound $\\omega \\le 9/4$ forces $D \\ge 8/3$, the critical tripod attaining $8/3$ has ratio 9/4, and under $\\omega < 9/4$ such a tripod cannot occur, which is where the lower-bound argument by contradiction starts."
       }
     ],
     "pseudocode": "function mean_width_2d(points):\n  hull = monotone_chain_convex_hull(points)\n  if len(hull) <= 1: return 0\n  if len(hull) == 2: return dist(hull[0], hull[1])\n  P = sum(dist(hull[i], hull[(i+1) % len(hull)]) for i in range(len(hull)))\n  return P / 2\n\nfunction soft_w(values, w):\n  m = max(values)\n  if w == 0: return m\n  return m + w * ln(sum(exp((v - m) / w) for v in values))",
     "steps": [
       {"title": "Compute the 2D convex hull", "body": "Run Andrew's monotone chain on all leg sites; interior points add zero shared-label price."},
-      {"title": "Evaluate half-perimeter W(S)", "body": "Use length for segments and P/2 for polygons — the unique compatible planar Euclidean spectral price."},
+      {"title": "Evaluate half-perimeter W(S)", "body": "Use length for segments and P/2 for polygons: the value forced on every compatible planar Euclidean spectral price."},
       {"title": "Compare shared bit vs. wire graph", "body": "Contrast W(S) against the sum of pairwise edge lengths to quantify sharing savings."},
-      {"title": "Move to the CAT(0) tripod", "body": "Divide tripod tip perimeter 6 by shared-label rate 8/3 to recover the exact lower bound 9/4."}
+      {"title": "Compare with the critical tripod", "body": "The tripod tips have perimeter 6; $D \\ge \\text{perimeter} / \\omega$ with $\\omega \\le 9/4$ gives the least rate $8/3$ and the ratio $6 / (8/3) = 9/4$. This step is arithmetic only; it does not derive the rate."}
     ],
     "example": {
       "input": "Unit equilateral triangle $S = \\{(0,0), (1,0), (1/2, \\sqrt{3}/2)\\}$ and the CAT(0) unit-arm tripod",
       "walkthrough": [
-        "Step 1: The convex hull has 3 vertices of unit side length, so perimeter $P = 3.0$.",
-        "Step 2: One shared bit costs $W(S) = P/2 = 1.5$; inserting a 4th copy at the centroid leaves the hull unchanged (zero extra cost).",
-        "Step 3: Three independent edge wires cost $3.0$, giving Euclidean flat ratio $3.0 / 1.5 = 2.0$.",
-        "Step 4: On a CAT(0) unit-arm tripod, tip distances are 2 (perimeter 6) and shared rate is $D = 8/3$, giving $6 / (8/3) = 9/4 = 2.25$."
+        "Step 1: The convex hull has 3 vertices and all sides have length 1, so the perimeter is $P = 3.0$.",
+        "Step 2: One shared bit costs $W(S) = P/2 = 1.5$; inserting a 4th copy at the centroid leaves the hull unchanged, so the increment is 0.",
+        "Step 3: Three independent edge wires (the $T_2$ layout) cost $3.0$, giving the Euclidean ratio $3.0 / 1.5 = 2.0$.",
+        "Step 4: On a unit-arm tripod the tips are pairwise at distance 2 (perimeter 6); the upper bound $\\omega \\le 9/4$ forces $D \\ge 6 / (9/4) = 8/3$, and at the critical value the ratio is $6 / (8/3) = 9/4 = 2.25$."
       ],
-      "result": "Planar triangle $W(S) = 1.5$ (wire ratio 2); CAT(0) tripod gives exact bound $\\omega \\ge 9/4$",
-      "verification": "Verified deterministically and via 30,000-sample Gaussian Monte Carlo in `atglab/mean_width.py` and `tests/test_atglab.py`."
+      "result": "Planar triangle $W(S) = 1.5$ (perimeter-to-shared-rate ratio 2); at the critical tripod ($D = 8/3$) the ratio is $9/4$",
+      "verification": "Recomputed by the deterministic formula and a 30,000-sample Gaussian Monte Carlo in `atglab/mean_width.py`; `tests/test_atglab.py` also checks that the tripod ratio does not depend on the arm length and that $D \\ge 6/(9/4) = 8/3$."
     },
     "pitfalls": [
-      "Euclidean flats alone do not prove ω = 9/4: they yield only ω ≥ 2; reaching 9/4 requires non-Euclidean CAT(0) tripods plus sphere-tensor compression.",
-      "W(S) = P/2 is exact only in the 2D plane; higher dimensions require the Gaussian projection integral √(2π) E[max ⟨g, s⟩]."
+      "Do not read this as “Euclidean geometry proves $\\omega = 9/4$”: Euclidean flats give only $\\omega \\ge 2$; the bound 9/4 rests on sphere-tensor price synchronization and network compression after the critical tripod is excluded.",
+      "$W(S) = P/2$ holds only in the plane; in higher-dimensional Euclidean space use the Gaussian projection expectation $\\sqrt{2\\pi} \\, \\mathbb{E}[\\max ⟨g, s⟩]$.",
+      "“$D = 8/3$” is an if-clause in the paper's introduction (if the shared-label rate is 8/3); the proposition that determines this rate (a rectangular multiplication decoder plus rigidity of polynomial multiplication) is not yet unpacked in this repository."
+    ],
+    "sources": [
+      "Euclidean geometry in the asymptotic spectrum of tensors (2026-11-24), Theorem 1.1",
+      "The matrix multiplication exponent is nine fourths (2026-11-24), Section 1.3"
     ]
   },
   {
     "id": "adelic-smith-comparison",
     "title": "Adelic Comparison & Smith Rank-Drop Inequality",
     "kind": "Adelic Tensor Comparison",
-    "maturity": "OpenAI Families 382 & 385 (2026-12)",
-    "intuition": "An integer matrix loses rank modulo primes dividing its Smith factors. Summing the weighted local losses over all primes is bounded above by the archimedean logarithmic Frobenius norm — the matrix prototype of ATG's higher-order product formula.",
+    "maturity": "Source: OpenAI Family 385 (2026-12-14); precursor in Family 382",
+    "intuition": "An integer matrix loses rank modulo primes dividing its Smith factors. The losses at all primes, weighted at scale $\\lambda$, add up to at most $\\lambda \\ln ‖T‖_F$ at infinity: the explicit matrix prototype of the simultaneous adelic comparison theorem for higher-order tensors.",
     "input": "Nonzero Smith factors $(d_1, \\dots, d_q)$, scale $\\lambda > 0$, and Frobenius norm $‖T‖_F$",
-    "output": "Per-prime losses $\\ln(q / \\sum_j |d_j|_p^{\\lambda})$, total adelic loss, and archimedean ceiling $\\lambda \\ln ‖T‖_F$",
-    "conditions": "Holds for every nonzero integer matrix and every $\\lambda > 0$; at $q = 1$ it collapses identically to the classical product formula.",
+    "output": "Per-prime losses $\\ln(q / \\sum_j |d_j|_p^{\\lambda})$, total adelic loss, and archimedean bound $\\lambda \\ln ‖T‖_F$",
+    "conditions": "Holds for every integer matrix of rank $q > 0$ and every scale $\\lambda > 0$; at $q = 1$ both sides agree and it is the classical product formula. When Smith factors are entered, this page uses the Frobenius norm of $\\operatorname{diag}(d_1, \\dots, d_q)$ on the right.",
     "githubPath": "atglab/adelic.py",
     "labPreset": "adelic",
     "math": [
       {
         "label": "Matrix Smith Rank-Drop Adelic Inequality",
         "formula": "\\sum_{p} \\ln \\frac{q}{\\sum_{j=1}^{q} |d_j|_p^{\\lambda}} \\le \\lambda \\ln ‖T‖_F",
-        "explanation": "As λ → ∞ the denominator converges to rank mod p; at finite λ it tracks prime-power divisibility depth, becoming exact equality for scalars (q = 1)."
+        "explanation": "As $\\lambda \\to \\infty$ the denominator tends to the rank modulo $p$; at finite scale it also records the depth of divisibility; for a scalar ($q = 1$) the two sides agree. With the two indices one unit apart, the geometric value is $H(T) = \\ln q$ and the local value at $p$ is $P_\\lambda(T) = \\ln \\sum_j |d_j|_p^{\\lambda}$."
       },
       {
         "label": "Simultaneous Adelic Comparison for Placed Tensors",
-        "formula": "P_\\lambda(T) \\le H(T), \\qquad \\sum_{p} E_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)",
-        "explanation": "Order ≥ 3 tensors lack Smith normal forms; ATG uses one geometric functional H and one probability law per prime (v, P_λ) across all tensors and scales."
+        "formula": "P_\\lambda(T) \\le H(T), \\qquad \\sum_{p} \\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)",
+        "explanation": "Tensors of order 3 and higher have no Smith normal form. The theorem provides one geometric functional $H$ and, at each prime, one probability law on pairs $(v, P_1)$; all scales come from $P_\\lambda(T; x) = \\lambda P_1(T; x/\\lambda)$, simultaneously for all tensors and all scales."
       }
     ],
     "pseudocode": "function smith_adelic_comparison(smith_factors, lam):\n  q = len(smith_factors)\n  primes = union(prime_divisors(d) for d in smith_factors)\n  total_loss = 0\n  for p in primes:\n    denom = sum(p ** (-lam * v_p(d)) for d in smith_factors)\n    total_loss += ln(q / denom)\n  arch_bound = lam * ln(sqrt(sum(d^2 for d in smith_factors)))\n  return (total_loss, arch_bound, total_loss <= arch_bound)",
     "steps": [
-      {"title": "Collect active primes", "body": "Gather all primes p dividing any Smith factor d_j (inactive primes contribute 0 loss)."},
-      {"title": "Evaluate per-prime weighted denominator", "body": "Sum |d_j|_p^λ = p^{-λ v_p(d_j)} across j = 1..q and compute local loss ln(q / denom)."},
+      {"title": "Collect active primes", "body": "Gather all primes $p$ dividing some Smith factor $d_j$ (at every other prime $|d_j|_p = 1$ and the local loss is 0)."},
+      {"title": "Evaluate per-prime weighted denominator", "body": "At each prime $p$ sum $\\sum_j |d_j|_p^{\\lambda} = \\sum_j p^{-\\lambda v_p(d_j)}$ and take the local loss $\\ln(q / \\text{denominator})$."},
       {"title": "Sum global spectral loss", "body": "Aggregate local losses across all active primes to obtain the left-hand side."},
-      {"title": "Compare with archimedean height", "body": "Compute λ ln ‖T‖_F and check the safety margin (margin = 0 for every scalar q = 1)."}
+      {"title": "Compare with archimedean height", "body": "Compute the right-hand side $\\lambda \\ln ‖T‖_F$ and check that the total loss does not exceed it (the margin is 0 when $q = 1$)."}
     ],
     "example": {
       "input": "Rank-3 integer matrix $T = \\operatorname{diag}(1, 6, 36)$ at scale $\\lambda = 1$",
@@ -81,60 +86,69 @@
         "Step 1: Active primes are $p \\in \\{2, 3\\}$; Frobenius norm $‖T‖_F = \\sqrt{1 + 36 + 1296} = \\sqrt{1333} \\approx 36.5103$.",
         "Step 2: At $p = 2$, $|d_j|_2 = (1, 1/2, 1/4)$, denominator $7/4 = 1.75$, loss $\\ln(12/7) \\approx 0.5390$ (rank mod 2 drops to 1).",
         "Step 3: At $p = 3$, $|d_j|_3 = (1, 1/3, 1/9)$, denominator $13/9 \\approx 1.4444$, loss $\\ln(27/13) \\approx 0.7309$ (rank mod 3 drops to 1).",
-        "Step 4: Total loss $0.5390 + 0.7309 = 1.2699$ vs. archimedean ceiling $\\ln(\\sqrt{1333}) \\approx 3.5976$ (margin $+2.3277$)."
+        "Step 4: Total loss $0.5390 + 0.7309 = 1.2699$ against the archimedean bound $\\ln(\\sqrt{1333}) \\approx 3.5976$, margin $+2.3277 > 0$."
       ],
       "result": "Total loss $1.2699 \\le 3.5976$ (holds with margin $2.3277$)",
-      "verification": "Recomputed in `atglab/adelic.py` and checked to $10^{-12}$ against $\\ln(12/7) + \\ln(27/13)$ in `tests/test_atglab.py`."
+      "verification": "Recomputed in `atglab/adelic.py` and checked to $10^{-12}$ against the exact expression $\\ln(12/7) + \\ln(27/13)$ in `tests/test_atglab.py`; the same test file also checks the inequality on more than 800 random integer matrices (Smith factors first, then the matrix's own Frobenius norm)."
     },
     "pitfalls": [
-      "'Simultaneous adelic comparison' uses natural logarithms (ln), whereas the November 'Euclidean geometry' paper uses binary logarithms (log_2); keep bases consistent when translating constants.",
-      "The Smith formula is the 2-leg matrix special case; higher-order tensors require probability laws of local functionals rather than diagonalization."
+      "*Simultaneous adelic comparison* uses natural logarithms $\\ln$ throughout, whereas the November *Euclidean geometry* paper and *Arithmetic tensor geometry* use binary logarithms $\\log_2$; convert bases when reading them together.",
+      "The matrix prototype only covers the Smith-factor case; higher-order tensors cannot be diagonalized, and the theorem relies on expectations $\\mathbb{E}_{\\lambda, p}$ under a probability law and on monotonicity under integral maps at a point.",
+      "The same Smith factors can belong to matrices of different norm ($\\operatorname{diag}(2, 3)$ has Smith factors $(1, 6)$); the lab uses the norm of the diagonal matrix, which is not the tightest case, and `atglab.matrix_adelic_comparison` tests an actual matrix."
+    ],
+    "sources": [
+      "Simultaneous adelic comparison and arithmetic tensor geometry (2026-12-14), Section 1 and Theorem 1.3"
     ]
   },
   {
     "id": "spectral-height-beal",
     "title": "Fontaine Two-Layer Probe & Beal Spectral Height",
     "kind": "Spectral Heights & Diophantine",
-    "maturity": "OpenAI Family 385 (2026-12-14)",
-    "intuition": "A first-order arithmetic lift ∂t in Fontaine's p-adic period ring A_inf builds two local layers (c_v, d_v): simple zeros (m = 1) contribute exactly zero while high prime powers (m ≥ 2) ramp steeply, compressing Beal's counterexample ceiling to M < 2^{57}.",
+    "maturity": "Source: OpenAI Family 385 (2026-12-14)",
+    "intuition": "A first-order arithmetic lift $\\partial t$ in Fontaine's $p$-adic period ring $A_{\\mathrm{inf}}$ yields two local layers $(c_v, d_v)$: a simple zero ($m = 1$) contributes zero and only higher powers ($m \\ge 2$) contribute positively. The Beal paper uses this to obtain $M < 2^{57}$ for primitive sums with at least two 4-full terms.",
     "input": "Unramified prime $p$, multiplicity $m \\ge 0$, parameter $T > 1$ (or coprime triple $a + b = c$)",
     "output": "Two local layers $(c_v, d_v)$, Theorem 1.1 contribution $b_T(c_v, d_v)$, and $abc$ radical/quality stats",
-    "conditions": "Unramified formula applies to $t_v = p^m u$ ($u$ unit); ramified places can incur negative $d_v$ (e.g., $t^2 = p \\implies d_v = -(\\ln p)/2$).",
+    "conditions": "At unramified places $t_v = p^m u$ ($u$ a unit) has an explicit $d_v$; ramified places can contribute negatively (e.g. $t^2 = p$ gives $d_v = -(\\ln p)/2$). The two formulas on this page are transcribed from the paper, whose introduction is not in the source cache used for this repository's review; they still need a line-by-line check against the PDF.",
     "githubPath": "atglab/spectral_height.py",
     "labPreset": "spectral-height",
     "math": [
       {
-        "label": "Fontaine A_inf First-Order Lift (Unramified)",
+        "label": "Fontaine $A_{\\mathrm{inf}}$ First-Order Lift (Unramified)",
         "formula": "c_v = m \\ln p, \\qquad d_v = \\begin{cases} (m - 1) \\ln p & p \\nmid m \\\\ m \\ln p & p \\mid m \\end{cases}",
-        "explanation": "Defined from ∂t = θ((t̃ - ⟨t⟩)/ξ); when m = 1 we get d_v = 0, filtering out simple primes completely."
+        "explanation": "The difference of the multiplicative lift $⟨t⟩$ and the algebraic lift $\\tilde{t}$, divided by $\\xi = p - ⟨p⟩$ and mapped by $\\theta$, gives $\\partial t$; when $m = 1$ we get $d_v = 0$, so a simple prime factor contributes nothing."
       },
       {
         "label": "Absolute Two-Layer Height Inequality (Theorem 1.1)",
         "formula": "b_T(c, d) = d - \\frac{(\\max(0, \\sqrt{T \\max(0, d)} - \\sqrt{2c - d}))^2}{T - 1}, \\qquad \\sum_v n_v b_2(c_v, d_v) < 2 h_2(x) - 0.8588",
-        "explanation": "Holds for all nonrational algebraic x with no degree-dependent error term; applied to degree 6 & 12 covers (U^6 = 1), it yields M < 2^{57} for 4-full pairs."
+        "explanation": "The paper states the inequality for all nonrational algebraic $x$ with no degree-dependent error term; the Beal paper applies it on covers of degree 6 and 12 (the six vertices $U^6 = 1$) to obtain $M < 2^{57}$. The constant $0.8588$ and the expression for $b_T$ still need to be re-checked against the original."
       }
     ],
     "pseudocode": "function unramified_two_layers(p, m, T=2):\n  c = m * ln(p)\n  if m == 0: d = 0\n  elif m % p != 0: d = (m - 1) * ln(p)\n  else: d = m * ln(p)\n  gap = max(0, sqrt(T * max(0, d)) - sqrt(2*c - d))\n  return (c, d, d - gap^2 / (T - 1))",
     "steps": [
-      {"title": "Compute ordinary p-adic depth c_v", "body": "For an unramified prime power p^m, set c_v = m ln p."},
-      {"title": "Compute first-order lift layer d_v", "body": "Use (m - 1) ln p when p ∤ m and m ln p when p | m; simple primes (m = 1) give d_v = 0."},
-      {"title": "Evaluate b_T(c_v, d_v)", "body": "Plug into T = 2 (general algebraic points) or T = 3 (totally real points) to measure higher-order weight."},
-      {"title": "Connect to Beal's signature split", "body": "Two or more 4-full terms (away from p = 3) force max(|T_i|) < 2^{57}, leaving two cubes resolved over Eisenstein integers."}
+      {"title": "Compute ordinary p-adic depth c_v", "body": "For an unramified prime power $p^m$, set $c_v = m \\ln p$, the usual valuation depth."},
+      {"title": "Compute first-order lift layer d_v", "body": "Check whether $p$ divides the exponent $m$: use $d_v = (m-1) \\ln p$ when it does not and $d_v = m \\ln p$ when it does; in particular $m = 1$ gives $d_v = 0$."},
+      {"title": "Evaluate b_T(c_v, d_v)", "body": "Plug into the formula with $T = 2$ (general algebraic points) or $T = 3$ (totally real points) and watch how multiplicity $m \\ge 2$ raises the contribution."},
+      {"title": "Connect to Beal's signature split", "body": "When at least two terms are 4-full away from the prime 3, the Beal paper obtains $\\max_i |T_i| < 2^{57}$; the remaining two-cube case is handled over the Eisenstein integers."}
     ],
     "example": {
-      "input": "Odd prime $p = 5$ across multiplicities $m = 1, 2, 3, 4, 5$ in units of $\\ln 5$",
+      "input": "Local contributions $b_2 / \\ln 5$ at the prime $p = 5$ for multiplicities $m = 1, 2, 3, 4, 5$",
       "walkthrough": [
-        "Order $m = 1$ (simple zero): $c_v = 1 \\ln 5, d_v = 0 \\implies b_2 / \\ln 5 = 0.0000$ (completely suppressed).",
+        "Order $m = 1$ (simple zero): $c_v = 1 \\cdot \\ln 5, d_v = 0 \\implies b_2 / \\ln 5 = 0.0000$ (a simple prime factor contributes nothing).",
         "Order $m = 2$ (double zero): $c_v = 2 \\ln 5, d_v = 1 \\ln 5 \\implies b_2 / \\ln 5 = 1.0000$.",
         "Order $m = 3$ (triple zero): $c_v = 3 \\ln 5, d_v = 2 \\ln 5 \\implies b_2 / \\ln 5 = 2.0000$, $b_3 / \\ln 5 \\approx 1.8990$.",
-        "Orders $m = 4, 5$: $m = 4$ gives $b_2 / \\ln 5 \\approx 2.9545$; $m = 5$ triggers $5 \\mid 5 \\implies d_v = 5 \\ln 5$, giving $b_2 / \\ln 5 \\approx 4.1421$."
+        "Orders $m = 4, 5$: $m = 4$ gives $b_2 / \\ln 5 \\approx 2.9545$; at $m = 5$, $5 \\mid 5$ makes $d_v = 5 \\ln 5$, giving $b_2 / \\ln 5 \\approx 4.1421$."
       ],
-      "result": "Simple zero vanishes ($0$); $b_2 / \\ln 5$ climbs to $1.0000, 2.0000, 2.9545, 4.1421$ for $m = 2, 3, 4, 5$",
-      "verification": "Checked in `atglab/spectral_height.py` and `tests/test_atglab.py`, alongside Browkin–Brzeziński's 3-full example $919^3 - 271^3 = 2^3 \\cdot 3^5 \\cdot 73^3$."
+      "result": "A simple zero contributes $0$; for $m = 2,3,4,5$ the values of $b_2 / \\ln 5$ are $1.0000, 2.0000, 2.9545, 4.1421$",
+      "verification": "The numbers are generated by `atglab/spectral_height.py` into `tests/fixtures/atg_vectors.json` and replayed by both the Python and the browser implementation; `tests/test_atglab.py` also checks the 3-full example quoted in the paper, $919^3 - 271^3 = 2^3 \\cdot 3^5 \\cdot 73^3$."
     },
     "pitfalls": [
-      "`lean/docs/385.md` explicitly states that OpenAI's 176k-line Lean proof of Beal differs from the proof in the first PDF preprint; the famous 6-line Lean file only deduces FLT from Beal.",
-      "At ramified places (e.g., t^2 = p), the algebraic lift acquires a denominator giving negative d_v = -(ln p)/2, which Theorem 1.1 retains explicitly."
+      "Per `lean/docs/385.md` in `openai/math`, the Lean proof of Beal's conjecture (925 modules and 176,218 lines in the MIT audit's count) differs from the proof in the first paper, and the formalization does not cover the main results of the other three papers; the 6 lines of Lean only deduce Fermat's Last Theorem from Beal.",
+      "At ramified places (e.g. $t^2 = p$) the first-order lift acquires a denominator and $d_v = -(\\ln p)/2$ is negative; the inequality keeps this negative contribution.",
+      "$M < 2^{57}$ only concerns primitive sums with at least two 4-full terms (away from the prime 3); when all three terms are merely 3-full the paper gives bounds involving powers of $P(T)$, for example $M < 2^{65} P(T_i T_j)^{37500/5027}$."
+    ],
+    "sources": [
+      "Absolute spectral height inequalities on the projective line (2026-12-14), Theorem 1.1 and Section 1.1",
+      "Beal's conjecture and primes of order three (2026-12-14), Section 1.1"
     ]
   }
 ]

@@ -1,8 +1,8 @@
 {
   "kicker": "OmniCAS Research Lab · New Mathematical Structure",
   "title": "Arithmetic Tensor Geometry: Genealogy, Axioms, Mechanisms & Audits",
-  "statement": "A reproducible research lab dedicated to **Euclidean / CAT(0) tensor spectral geometry** and **Arithmetic Tensor Geometry (ATG)** (Nov–Dec 2026): unpacking placed tensors, convex-hull mean width, simultaneous adelic comparison, and Fontaine two-layer probes into readable theory, Python checks, interactive experiments, and third-party Lean 4 audit ledgers.\n\n$$H(T; x) = W(S) \\log_2 F_S(T), \\qquad \\sum_{p} E_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)$$",
-  "about": "Strict four-dimensional evidence separation: mathematical status, primary citations, external multi-kernel Lean 4 audits, and local Python finite models are tracked independently.",
+  "statement": "A reproducible research lab dedicated to **Euclidean / CAT(0) tensor spectral geometry** and **Arithmetic Tensor Geometry (ATG)** (Nov–Dec 2026): unpacking placed tensors, convex-hull mean width, simultaneous adelic comparison, and Fontaine two-layer probes into readable theory, Python checks, interactive experiments, and third-party Lean 4 audit ledgers.\n\n$$H(T; x) = W(S) \\log_2 F_S(T), \\qquad \\sum_{p} \\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)$$",
+  "about": "Strict four-dimensional evidence separation: mathematical status, primary citations, external Lean 4 audits, and local Python finite models are tracked independently. The theorems discussed here come from preprints that have not been refereed.",
   "actions": [
     {"label": "Browse Knowledge Map →", "href": "#/contents", "primary": true},
     {"label": "Core Mechanisms", "href": "#/algorithms"},
@@ -10,13 +10,13 @@
   ],
   "standingTitle": "Key Thresholds & Verification Scale",
   "standing": [
-    {"figure": "ω = 9/4", "text": "Euclidean spectral flats give only the trivial lower bound 2 for matrix multiplication; pinning 9/4 requires a non-Euclidean CAT(0) unit-arm tripod: 6 / (8/3) = 9/4."},
-    {"figure": "176k – 2.6M LOC", "text": "Andrew Sutherland (MIT) independently replayed OpenAI's Beal (176k), ERH (200k), abc (248k), and Vojta (375k) Lean proofs across four kernels on 3 standard axioms only."}
+    {"figure": "ω = 9/4", "text": "Euclidean spectral flats give only the trivial lower bound 2 for matrix multiplication; the bound 9/4 needs a non-Euclidean unit-arm tripod: tip perimeter 6, critical shared-label rate 8/3, ratio 6 / (8/3) = 9/4."},
+    {"figure": "176k – 2.6M LOC", "text": "Andrew Sutherland (MIT) independently replayed OpenAI's Lean proofs for Beal (176k lines), ERH (200k), abc (248k), Vojta (375k) and larger families up to 2.61M lines in sandboxes without network access; per-check results and rows not yet reconciled are in the audit ledger."}
   ],
   "doorsTitle": "Where to Start",
   "doors": [
     {"label": "Genealogy", "title": "Human Foundations vs. AI Inventions", "text": "Bibliography-grounded audit separating five human lineages from five genuine structural inventions.", "href": "#/read/genealogy"},
-    {"label": "Mechanism", "title": "Placed Tensors, Mean Width & CAT(0) Tripod", "text": "Concrete SVG comparison of planar half-perimeter vs. wires and the 9/4 tripod ratio.", "href": "#/algorithm/mean-width-pricing"},
+    {"label": "Mechanism", "title": "Placed Tensors, Mean Width & CAT(0) Tripod", "text": "Planar half-perimeter vs. three wires, the critical tripod behind 9/4, and a step-through check.", "href": "#/algorithm/mean-width-pricing"},
     {"label": "Mechanism", "title": "Adelic Comparison & Smith Rank-Drop", "text": "Matrix prototype of the higher-order tensor product formula with worked prime-by-prime losses.", "href": "#/algorithm/adelic-smith-comparison"},
     {"label": "Hands-On Lab", "title": "Interactive Browser Lab", "text": "Compute planar convex-hull mean widths, Smith adelic bounds, Fontaine b_T probes, and abc ratios.", "href": "#/lab"}
   ]

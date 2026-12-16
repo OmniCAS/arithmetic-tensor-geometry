@@ -22,47 +22,103 @@ export function searchMatch(item, q) {
   return q.trim().toLowerCase().split(/\s+/).every(word => hay.includes(word));
 }
 
-const wrap = part =>
-  /^[\p{L}\p{N}.|]+$/u.test(part) || /^√(?:\([^()]*\)|[\p{L}\p{N}]+)$/u.test(part) ? part : `(${part})`;
+// Roman-text guards: \mathrm{..}, \operatorname{..} and \text{..} are wrapped in private-use markers so that
+// the per-letter italicizer below leaves short names (tow, rad, val, soft, diag, conv) upright.
+const RM_OPEN = '\uE000', RM_CLOSE = '\uE001';
 
+const wrap = part =>
+  /^[\p{L}\p{N}.|\uE000\uE001]+$/u.test(part) || /^√(?:\([^()]*\)|[\p{L}\p{N}]+)$/u.test(part) ? part : `(${part})`;
+
+// Symbol-level macros (no arguments, or arguments that never nest).
 const MACROS = [
   [/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (_, body) => '{ ' + body.replace(/\\\\/g, '; ').replace(/&/g, ' ').trim() + ' }'],
-  [/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, top, bottom) => `${wrap(top)}/${wrap(bottom)}`],
   [/\\(?:quad|qquad)\b/g, '  '],
   [/\\(?:left|right|big|Big|bigg|Bigg)(?![A-Za-z])/g, ''],
   [/\\bmod(?![A-Za-z])/g, ' mod '],
   [/\\lfloor/g, '⌊'], [/\\rfloor/g, '⌋'],
   [/\\lceil/g, '⌈'], [/\\rceil/g, '⌉'],
+  [/\\langle(?![A-Za-z])\s*/g, '⟨'], [/\s*\\rangle(?![A-Za-z])/g, '⟩'],
+  [/\\(?:\||lVert(?![A-Za-z])|rVert(?![A-Za-z]))/g, '‖'],
+  [/\\bigoplus(?![A-Za-z])/g, '⨁'], [/\\bigotimes(?![A-Za-z])/g, '⨂'],
   [/\\oplus/g, '⊕'], [/\\otimes/g, '⊗'],
-  [/\\implies/g, '⇒'], [/\\Rightarrow/g, '⇒'], [/\\leftarrow/g, '←'], [/\\to(?![A-Za-z])/g, '→'],
+  [/\\implies/g, '⇒'], [/\\Rightarrow/g, '⇒'], [/\\leftarrow/g, '←'], [/\\mapsto(?![A-Za-z])/g, '↦'],
+  [/\\hookrightarrow(?![A-Za-z])/g, '↪'], [/\\to(?![A-Za-z])/g, '→'],
   [/\\forall(?![A-Za-z])/g, '∀'], [/\\exists(?![A-Za-z])/g, '∃'],
   [/\\land(?![A-Za-z])/g, '∧'], [/\\lor(?![A-Za-z])/g, '∨'],
   [/\\alpha(?![A-Za-z])/g, 'α'], [/\\beta(?![A-Za-z])/g, 'β'], [/\\gamma(?![A-Za-z])/g, 'γ'],
-  [/\\delta(?![A-Za-z])/g, 'δ'], [/\\epsilon(?![A-Za-z])/g, 'ε'], [/\\lambda(?![A-Za-z])/g, 'λ'],
-  [/\\mu(?![A-Za-z])/g, 'μ'], [/\\pi(?![A-Za-z])/g, 'π'], [/\\rho(?![A-Za-z])/g, 'ρ'],
-  [/\\sigma(?![A-Za-z])/g, 'σ'], [/\\phi(?![A-Za-z])/g, 'φ'], [/\\omega(?![A-Za-z])/g, 'ω'],
-  [/\\operatorname\s*\{([^{}]*)\}/g, '$1'],
-  [/\\(?:mathrm|text)\s*\{([^{}]*)\}/g, '$1'],
+  [/\\delta(?![A-Za-z])/g, 'δ'], [/\\(?:var)?epsilon(?![A-Za-z])/g, 'ε'], [/\\lambda(?![A-Za-z])/g, 'λ'],
+  [/\\mu(?![A-Za-z])/g, 'μ'], [/\\nu(?![A-Za-z])/g, 'ν'], [/\\pi(?![A-Za-z])/g, 'π'], [/\\rho(?![A-Za-z])/g, 'ρ'],
+  [/\\sigma(?![A-Za-z])/g, 'σ'], [/\\(?:var)?phi(?![A-Za-z])/g, 'φ'], [/\\omega(?![A-Za-z])/g, 'ω'],
+  [/\\(?:var)?theta(?![A-Za-z])/g, 'θ'], [/\\eta(?![A-Za-z])/g, 'η'], [/\\zeta(?![A-Za-z])/g, 'ζ'],
+  [/\\xi(?![A-Za-z])/g, 'ξ'], [/\\tau(?![A-Za-z])/g, 'τ'], [/\\chi(?![A-Za-z])/g, 'χ'], [/\\psi(?![A-Za-z])/g, 'ψ'],
+  [/\\kappa(?![A-Za-z])/g, 'κ'], [/\\ell(?![A-Za-z])/g, 'ℓ'],
+  [/\\Delta(?![A-Za-z])/g, 'Δ'], [/\\Gamma(?![A-Za-z])/g, 'Γ'], [/\\Lambda(?![A-Za-z])/g, 'Λ'],
+  [/\\Pi(?![A-Za-z])/g, 'Π'], [/\\Sigma(?![A-Za-z])/g, 'Σ'], [/\\Omega(?![A-Za-z])/g, 'Ω'],
+  [/\\partial(?![A-Za-z])\s*/g, '∂'], [/\\varnothing(?![A-Za-z])/g, '∅'], [/\\setminus(?![A-Za-z])/g, '∖'],
+  [/\\cup(?![A-Za-z])/g, '∪'], [/\\cap(?![A-Za-z])/g, '∩'], [/\\pm(?![A-Za-z])/g, '±'],
+  [/\\(?:operatorname|mathrm|text)\s*\{([^{}]*)\}/g, `${RM_OPEN}$1${RM_CLOSE}`],
   [/\\mathbb\s*\{?Z\}?/g, 'ℤ'], [/\\mathbb\s*\{?Q\}?/g, 'ℚ'], [/\\mathbb\s*\{?R\}?/g, 'ℝ'],
   [/\\mathbb\s*\{?C\}?/g, 'ℂ'], [/\\mathbb\s*\{?F\}?/g, '𝔽'], [/\\mathbb\s*\{?N\}?/g, 'ℕ'],
+  [/\\mathbb\s*\{?E\}?/g, '𝔼'], [/\\mathbb\s*\{?P\}?/g, 'ℙ'],
+  [/\\mathcal\s*\{?P\}?/g, '𝒫'], [/\\mathcal\s*\{?O\}?/g, '𝒪'],
+  [/\\(?:tilde|widetilde)\s*\{([^{}])\}/g, '$1\u0303'], [/\\(?:tilde|widetilde)\s+([A-Za-z])/g, '$1\u0303'],
+  [/\\(?:bar|overline)\s*\{([^{}])\}/g, '$1\u0304'],
   [/\s*\\pmod\s*\{([^{}]*)\}/g, ' (mod $1)'],
   [/\s*\\pmod\s+(\S+)/g, ' (mod $1)'],
-  [/\\sqrt\s*\{([^{}]{2,})\}/g, '√($1)'],
-  [/\\sqrt\s*\{([^{}])\}/g, '√$1'],
-  [/\\sqrt\s*(\S)/g, '√$1'],
   [/\\sum/g, '∑'], [/\\prod/g, '∏'],
-  [/\\(gcd|lcm|ln|log|exp|deg|ord|mod|min|max)(?![A-Za-z])/g, '$1'],
-  [/\\sim(?![A-Za-z])/g, '∼'], [/\\mid(?![A-Za-z])/g, '∣'], [/\\nmid(?![A-Za-z])/g, '∤'],
+  [/\\(gcd|lcm|ln|log|exp|deg|ord|mod|min|max|liminf|limsup|lim|sup|inf|det|dim)(?![A-Za-z])/g, '$1'],
+  [/\\simeq(?![A-Za-z])/g, '≃'], [/\\cong(?![A-Za-z])/g, '≅'], [/\\sim(?![A-Za-z])/g, '∼'], [/\\mid(?![A-Za-z])/g, '∣'], [/\\nmid(?![A-Za-z])/g, '∤'],
   [/\\le(?:q)?(?![A-Za-z])/g, '≤'], [/\\ge(?:q)?(?![A-Za-z])/g, '≥'], [/\\ne(?:q)?(?![A-Za-z])/g, '≠'],
   [/\\cdot(?![A-Za-z])/g, '·'], [/\\times(?![A-Za-z])/g, '×'], [/\\in(?![A-Za-z])/g, '∈'], [/\\infty/g, '∞'],
-  [/\\dots(?![A-Za-z])/g, '…'], [/\\ldots(?![A-Za-z])/g, '…'], [/\\subset(?![A-Za-z])/g, '⊂'], [/\\subseteq(?![A-Za-z])/g, '⊆'],
+  [/\\dots(?![A-Za-z])/g, '…'], [/\\ldots(?![A-Za-z])/g, '…'], [/\\cdots(?![A-Za-z])/g, '⋯'],
+  [/\\subset(?![A-Za-z])/g, '⊂'], [/\\subseteq(?![A-Za-z])/g, '⊆'],
   [/\\equiv(?![A-Za-z])/g, '≡'], [/\\approx(?![A-Za-z])/g, '≈'], [/\\ll(?![A-Za-z])/g, '≪'], [/\\gg(?![A-Za-z])/g, '≫'],
-  [/\\[,;! ]/g, ' '], [/\\\{/g, '{'], [/\\\}/g, '}'],
+  [/\\[,;! ]/g, ' '],
 ];
+
+// Read one balanced {...} group starting at (or after spaces from) index i. Escaped braces \{ \} do not count.
+function readGroup(s, i) {
+  while (s[i] === ' ') i++;
+  if (s[i] !== '{') return null;
+  let depth = 0;
+  for (let j = i; j < s.length; j++) {
+    if (s[j] === '\\') { j++; continue; }
+    if (s[j] === '{') depth++;
+    else if (s[j] === '}' && --depth === 0) return [s.slice(i + 1, j), j + 1];
+  }
+  return null;
+}
+
+// Expand \name{..}{..} with balanced (possibly nested) arguments; arguments are expanded recursively first.
+function expandCommand(s, name, arity, render) {
+  const re = new RegExp(`\\\\${name}(?![A-Za-z])`, 'g');
+  let out = '', last = 0, m;
+  while ((m = re.exec(s))) {
+    const args = [];
+    let i = m.index + m[0].length;
+    for (let k = 0; k < arity; k++) {
+      const group = readGroup(s, i);
+      if (!group) break;
+      args.push(expandStructured(group[0]));
+      i = group[1];
+    }
+    if (args.length !== arity) continue;
+    out += s.slice(last, m.index) + render(...args);
+    last = i;
+    re.lastIndex = i;
+  }
+  return out + s.slice(last);
+}
+
+function expandStructured(s) {
+  s = expandCommand(s, 'd?frac', 2, (top, bottom) => `${wrap(top.trim())}/${wrap(bottom.trim())}`);
+  s = expandCommand(s, 'sqrt', 1, body => (body.trim().length >= 2 ? `√(${body.trim()})` : `√${body.trim()}`));
+  return s.replace(/\\sqrt\s*([^\s{\\])/g, '√$1');
+}
 
 const MATH_NAMES = new Set([
   'ln', 'log', 'exp', 'mod', 'gcd', 'lcm', 'deg', 'ord', 'sin', 'cos', 'tan',
-  'det', 'max', 'min', 'lim', 'sup', 'inf', 'poly', 'rank', 'pmod', 'and', 'or',
+  'det', 'dim', 'max', 'min', 'lim', 'sup', 'inf', 'poly', 'rank', 'pmod', 'and', 'or',
   'if', 'for', 'even', 'odd', 'steps', 'res', 'base', 'fastPow', 'bit', 'bits',
 ]);
 
@@ -72,6 +128,7 @@ export function mathHTML(source) {
     prev = s;
     for (const [pat, rep] of MACROS) s = s.replace(pat, rep);
   }
+  s = expandStructured(s).replace(/\\\{/g, '{').replace(/\\\}/g, '}');
   s = escapeHTML(s);
   for (let prev; prev !== s; ) {
     prev = s;
@@ -83,18 +140,24 @@ export function mathHTML(source) {
     .map(part =>
       part.startsWith('<')
         ? part
-        : part.replace(/(?<![A-Za-z&#])[A-Za-z]+(?![A-Za-z;])/g, run =>
-            run.length === 1 || (/^[a-z]{2,4}$/.test(run) && !MATH_NAMES.has(run))
-              ? [...run].map(c => `<i>${c}</i>`).join('')
-              : run
+        : part.replace(/\uE000[^\uE000\uE001]*\uE001|(?<![A-Za-z&#])[A-Za-z]+(?![A-Za-z;])/g, run =>
+            run.startsWith(RM_OPEN)
+              ? run
+              : run.length === 1 || (/^[a-z]{2,4}$/.test(run) && !MATH_NAMES.has(run))
+                ? [...run].map(c => `<i>${c}</i>`).join('')
+                : run
           )
     )
-    .join('');
+    .join('')
+    .replace(/[\uE000\uE001]/g, '');
 }
+
+// Inline tokens: $$display$$, $math$, `code`, [text](href), **strong**, *emphasis* (in this order of precedence).
+export const INLINE_TOKEN = /(\$\$[^$]+\$\$|\$[^$]+\$|`[^`]+`|\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*\s](?:[^*]*[^*\s])?\*)/;
 
 export function inlineHTML(source) {
   return String(source ?? '')
-    .split(/(\$\$[^$]+\$\$|\$[^$]+\$|`[^`]+`|\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/)
+    .split(INLINE_TOKEN)
     .map(part => {
       if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4)
         return `<span class="math-display">${mathHTML(part.slice(2, -2))}</span>`;
@@ -109,6 +172,8 @@ export function inlineHTML(source) {
       }
       if (part.startsWith('**') && part.endsWith('**') && part.length > 4)
         return `<strong>${inlineHTML(part.slice(2, -2))}</strong>`;
+      if (/^\*[^*\s](?:[^*]*[^*\s])?\*$/.test(part))
+        return `<em>${inlineHTML(part.slice(1, -1))}</em>`;
       return escapeHTML(part);
     })
     .join('');

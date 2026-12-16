@@ -10,15 +10,24 @@ arithmetic tensor geometry' (December 14, 2026):
 
 from __future__ import annotations
 
+from itertools import combinations
 import math
 from typing import Dict, List, Sequence
 
 
+def _as_int(value, what: str) -> int:
+    """Accept exact integers only (bool and non-integral floats are rejected, never truncated)."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{what} must be an integer, got {value!r}.")
+    return value
+
+
 def prime_factorization(n: int) -> Dict[int, int]:
     """Return prime factorization {p: v_p(|n|)} for nonzero integer n."""
+    n = _as_int(n, "n")
     if n == 0:
         raise ValueError("Zero has no finite prime factorization.")
-    m = abs(int(n))
+    m = abs(n)
     factors: Dict[int, int] = {}
     d = 2
     while d * d <= m:
@@ -31,16 +40,32 @@ def prime_factorization(n: int) -> Dict[int, int]:
     return factors
 
 
-def padic_abs(n: int, p: int) -> float:
-    """Standard p-adic absolute value |n|_p = p^{-v_p(n)}."""
+def is_prime(n: int) -> bool:
+    """Deterministic primality by trial division (teaching sizes only)."""
+    if isinstance(n, bool) or not isinstance(n, int) or n < 2:
+        return False
+    return prime_factorization(n) == {n: 1}
+
+
+def padic_valuation(n: int, p: int) -> int:
+    """v_p(n) for a nonzero integer n and a prime p."""
+    n = _as_int(n, "n")
     if n == 0:
-        return 0.0
-    m = abs(int(n))
-    v = 0
+        raise ValueError("v_p(0) is +infinity.")
+    if not is_prime(p):
+        raise ValueError("p must be prime.")
+    m, v = abs(n), 0
     while m % p == 0:
         m //= p
         v += 1
-    return float(p) ** (-v)
+    return v
+
+
+def padic_abs(n: int, p: int) -> float:
+    """Standard p-adic absolute value |n|_p = p^{-v_p(n)} (and |0|_p = 0)."""
+    if _as_int(n, "n") == 0:
+        return 0.0
+    return float(p) ** (-padic_valuation(n, p))
 
 
 def smith_adelic_comparison(
@@ -50,15 +75,27 @@ def smith_adelic_comparison(
 ) -> dict:
     """Evaluate the adelic Smith rank-drop inequality for nonzero Smith factors.
 
-    If frobenius_norm is omitted, uses the Frobenius norm of diag(d_1,...,d_q),
-    i.e., sqrt(sum_j d_j^2), which is the minimal Frobenius norm achievable for
-    a diagonal realization of the Smith factors.
+    If frobenius_norm is omitted, uses the Frobenius norm of the diagonal matrix
+    diag(d_1,...,d_q), i.e. sqrt(sum_j d_j^2). Other integer matrices with the same
+    Smith factors can have a smaller norm (diag(2, 3) has Smith factors (1, 6));
+    use matrix_adelic_comparison to test the inequality on an actual matrix.
+
+    The local losses only depend on the multiset of valuations v_p(d_j), so the
+    divisibility chain d_1 | d_2 | ... is not required of the input.
+
+    Besides the paper's bound lambda * log ||T||_F the result reports two
+    elementary intermediate bounds (derived in this repository, see
+    docs/REVIEW-AND-ROADMAP.md, Appendix A):
+      jensen_bound            = (lambda / q) * log(d_1 ... d_q)      (Jensen, per prime)
+      sharp_archimedean_bound = lambda * log(||T||_F / sqrt(q))      (Cauchy-Binet + AM-GM)
+    with total_loss <= jensen_bound <= sharp_archimedean_bound <= archimedean_bound
+    whenever frobenius_norm is the norm of an integer matrix with these Smith factors.
     """
     if not smith_factors:
         raise ValueError("Provide at least one nonzero Smith factor.")
-    if lam <= 0.0:
-        raise ValueError("Scale lambda must be strictly positive.")
-    factors = [abs(int(d)) for d in smith_factors]
+    if not (lam > 0.0) or math.isinf(lam):
+        raise ValueError("Scale lambda must be strictly positive and finite.")
+    factors = [abs(_as_int(d, "Smith factor")) for d in smith_factors]
     if any(d == 0 for d in factors):
         raise ValueError("All Smith factors must be nonzero.")
 
@@ -88,7 +125,10 @@ def smith_adelic_comparison(
         if frobenius_norm is not None
         else math.sqrt(sum(d * d for d in factors))
     )
+    if not (frob > 0.0):
+        raise ValueError("Frobenius norm must be positive.")
     arch_bound = lam * math.log(frob)
+    jensen_bound = (lam / q) * sum(math.log(d) for d in factors)
     return {
         "rank": q,
         "smith_factors": factors,
@@ -97,9 +137,71 @@ def smith_adelic_comparison(
         "per_prime": per_prime,
         "total_loss": total_loss,
         "archimedean_bound": arch_bound,
+        "jensen_bound": jensen_bound,
+        "sharp_archimedean_bound": lam * math.log(frob / math.sqrt(q)),
         "margin": arch_bound - total_loss,
         "holds": total_loss <= arch_bound + 1e-12,
     }
+
+
+def _det(rows: Sequence[Sequence[int]]) -> int:
+    """Exact integer determinant by Laplace expansion (small matrices only)."""
+    n = len(rows)
+    if n == 0:
+        return 1
+    if n == 1:
+        return rows[0][0]
+    total = 0
+    for j, entry in enumerate(rows[0]):
+        if entry:
+            minor = [row[:j] + row[j + 1:] for row in rows[1:]]
+            total += (-1) ** j * entry * _det(minor)
+    return total
+
+
+def smith_invariant_factors(matrix: Sequence[Sequence[int]]) -> List[int]:
+    """Nonzero Smith invariant factors s_1 | s_2 | ... | s_r of an integer matrix.
+
+    Uses determinantal divisors: D_k = gcd of all k-by-k minors and s_k = D_k / D_{k-1}.
+    Exponential in the size, which keeps the code obviously correct; limited to
+    matrices with at most 6 rows and 6 columns.
+    """
+    rows = [list(row) for row in matrix]
+    if not rows or not rows[0] or any(len(row) != len(rows[0]) for row in rows):
+        raise ValueError("Matrix must be rectangular and nonempty.")
+    for row in rows:
+        for entry in row:
+            _as_int(entry, "Matrix entry")
+    n_rows, n_cols = len(rows), len(rows[0])
+    if n_rows > 6 or n_cols > 6:
+        raise ValueError("smith_invariant_factors is limited to 6x6 matrices.")
+    divisors = [1]
+    for k in range(1, min(n_rows, n_cols) + 1):
+        g = 0
+        for rsel in combinations(range(n_rows), k):
+            for csel in combinations(range(n_cols), k):
+                g = math.gcd(g, _det([[rows[i][j] for j in csel] for i in rsel]))
+        if g == 0:
+            break
+        divisors.append(g)
+    return [divisors[k] // divisors[k - 1] for k in range(1, len(divisors))]
+
+
+def frobenius_norm(matrix: Sequence[Sequence[int]]) -> float:
+    """Euclidean norm of the array of entries."""
+    return math.sqrt(sum(entry * entry for row in matrix for entry in row))
+
+
+def matrix_adelic_comparison(matrix: Sequence[Sequence[int]], lam: float = 1.0) -> dict:
+    """Smith rank-drop comparison for an actual nonzero integer matrix.
+
+    Computes the Smith factors of the matrix and evaluates the inequality with
+    the matrix's own Frobenius norm, which is what the theorem states.
+    """
+    factors = smith_invariant_factors(matrix)
+    if not factors:
+        raise ValueError("The zero matrix has rank 0; the comparison needs rank q > 0.")
+    return smith_adelic_comparison(factors, lam=lam, frobenius_norm=frobenius_norm(matrix))
 
 
 def scalar_product_formula_check(c: int, lam: float = 1.0) -> dict:

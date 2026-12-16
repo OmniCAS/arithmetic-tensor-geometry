@@ -13,19 +13,27 @@ from .mean_width import (
     monte_carlo_mean_width_2d,
     pairwise_wire_sum,
     soft_w,
+    min_shared_label_rate,
     tripod_matrix_exponent,
 )
 from .adelic import (
+    frobenius_norm,
+    is_prime,
+    matrix_adelic_comparison,
+    padic_valuation,
     prime_factorization,
     smith_adelic_comparison,
+    smith_invariant_factors,
     scalar_product_formula_check,
 )
 from .spectral_height import (
     unramified_two_layers,
     b_T,
     abc_stats,
+    check_primitive_sum_orders,
     is_r_full,
     primes_of_exact_order,
+    radical,
 )
 
 __all__ = [
@@ -35,13 +43,21 @@ __all__ = [
     "monte_carlo_mean_width_2d",
     "pairwise_wire_sum",
     "soft_w",
+    "min_shared_label_rate",
     "tripod_matrix_exponent",
+    "frobenius_norm",
+    "is_prime",
+    "matrix_adelic_comparison",
+    "padic_valuation",
     "prime_factorization",
     "smith_adelic_comparison",
+    "smith_invariant_factors",
     "scalar_product_formula_check",
     "unramified_two_layers",
     "b_T",
     "abc_stats",
+    "check_primitive_sum_orders",
     "is_r_full",
     "primes_of_exact_order",
+    "radical",
 ]

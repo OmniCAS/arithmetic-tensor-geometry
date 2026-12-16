@@ -13,8 +13,8 @@
       "paperRef": "Family 385 · Thm 1.1",
       "titleZh": "Beal 猜想参考陈述（本地 stated；OpenAI 完整证明已获 MIT 多内核重放）",
       "titleEn": "Beal's Conjecture Reference Statement (Local stated; OpenAI proof audited at MIT)",
-      "summaryZh": "本地仅收录等价初等算术陈述以供阅读核对；OpenAI 176,218 行完整 Lean 证明的多内核审计见验证章节与 math.mit.edu/~drew/beal/。",
-      "summaryEn": "Local reference statement only; independent four-kernel audit of OpenAI's 176,218-line Lean proof is indexed in the Verification chapter and math.mit.edu/~drew/beal/.",
+      "summaryZh": "本地仅收录一条逻辑等价的初等算术改写（存在大于 1 的公因数），与上游 Comparator 目标（gcd 形式）并非逐字一致；OpenAI 176,218 行 Lean 证明的外部审计见验证章节与 math.mit.edu/~drew/beal/。",
+      "summaryEn": "Local paraphrase only (a common divisor greater than 1): logically equivalent to, but not character-identical with, the upstream Comparator target (gcd formulation). The external audit of OpenAI's 176,218-line Lean proof is indexed in the Verification chapter and at math.mit.edu/~drew/beal/.",
       "linkedTargets": ["algorithm:spectral-height-beal"],
       "lean": [
         {"name": "ATGLab.bealConjecture", "file": "Challenge/Main.lean", "role": "definition"},
@@ -27,10 +27,10 @@
       "kind": "lemma",
       "status": "stated",
       "paperRef": "Family 379 · §1.3",
-      "titleZh": "CAT(0) 三脚架 9/4 比值参考陈述（本地 stated）",
-      "titleEn": "CAT(0) Tripod 9/4 Ratio Reference Statement (Local stated)",
-      "summaryZh": "对应矩阵乘法下界中周长 6 与三点共享率 8/3 的精确比值 9/4；完整 9/4 形式化范围见 openai/math lean/docs/379.md。",
-      "summaryEn": "Captures the exact 6 / (8/3) = 9/4 ratio of the unit-arm CAT(0) tripod; see openai/math lean/docs/379.md for the full division-free formalization scope.",
+      "titleZh": "三脚架比值的算术占位陈述 6 / (8/3) = 9/4（本地 stated）",
+      "titleEn": "Arithmetic Placeholder for the Tripod Ratio 6 / (8/3) = 9/4 (Local stated)",
+      "summaryZh": "只是交叉相乘后的自然数等式 6·3·4 = 8·9，不编码三脚架几何，也不是矩阵乘法指数的陈述；ω = 9/4 的形式化范围见 openai/math 的 lean/docs/379.md。",
+      "summaryEn": "Only the cross-multiplied identity 6·3·4 = 8·9 over the naturals; it encodes neither the tripod geometry nor any statement about the matrix multiplication exponent. For the formalization scope of ω = 9/4 see lean/docs/379.md in openai/math.",
       "linkedTargets": ["algorithm:mean-width-pricing"],
       "lean": [
         {"name": "ATGLab.tripod_ratio_reference", "file": "Challenge/Main.lean", "role": "challenge"}

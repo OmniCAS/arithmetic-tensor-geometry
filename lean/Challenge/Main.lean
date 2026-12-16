@@ -11,8 +11,11 @@ audit pages indexed in `docs/book/*/verification-audit.md`.
 
 namespace ATGLab
 
-/-- Reference statement of Beal's conjecture matching the exact arithmetic
-predicate used in DeepMind's `FormalConjectures` and OpenAI Family 385. -/
+/-- Local paraphrase of Beal's conjecture in core Lean (no Mathlib): the bases have a
+common divisor greater than 1. It is logically equivalent to, but NOT character-identical
+with, the upstream target: per `lean/docs/385.md` of `openai/math`, the Comparator
+statement (`ComparatorChallenges/Beal.lean`) is the gcd formulation, and the released
+proof first produces a common prime divisor. Do not cite this file for statement fidelity. -/
 def bealConjecture : Prop :=
   ∀ {A B C x y z : Nat},
     A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < x → 2 < y → 2 < z →
@@ -24,8 +27,9 @@ marked `stated` locally). -/
 theorem beal_conjecture_reference : bealConjecture := by
   sorry
 
-/-- Reference specification for the CAT(0) unit-arm tripod matrix-multiplication
-ratio: perimeter 6 divided by shared-label rate 8/3 equals 9/4. -/
+/-- Arithmetic placeholder only: the cross-multiplied form of 6 / (8/3) = 9/4
+(tip perimeter 6 of the unit-arm tripod over the critical shared-label rate 8/3).
+It does not encode the tripod geometry or any statement about matrix multiplication. -/
 theorem tripod_ratio_reference : (6 * 3 : Nat) * 4 = 8 * 9 := by
   sorry
 

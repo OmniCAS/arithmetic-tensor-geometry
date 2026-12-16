@@ -90,45 +90,73 @@ def pairwise_wire_sum(points: Sequence[Point2D]) -> float:
 
 
 def soft_w(values: Iterable[float], w: float) -> float:
-    """Direct-sum aggregation soft_w(a_1,...,a_m) = w * log(sum_j exp(a_j / w)).
+    """Direct-sum aggregation from 'Simultaneous adelic comparison', Section 1.1:
 
-    For w == 0, returns max_j a_j (with -inf for empty or all -inf inputs).
+      soft_w(a_1,...,a_m) = w * log(sum_j exp(a_j / w))   for w > 0,
+      soft_0(a_1,...,a_m) = max_j a_j,
+
+    with exp(-inf) = 0 and log(0) = -inf. Entries equal to -inf (zero tensors)
+    are ignored; an empty or all -inf input returns -inf; +inf dominates.
     """
+    if not (w >= 0.0):
+        raise ValueError("Temperature width w must be nonnegative.")
     vals = [float(v) for v in values]
-    finite = [v for v in vals if not math.isinf(v) or v > 0]
+    if any(math.isnan(v) for v in vals):
+        raise ValueError("soft_w values must be numbers.")
+    finite = [v for v in vals if v != float("-inf")]
     if not finite:
         return float("-inf")
     m = max(finite)
-    if w == 0.0:
+    if w == 0.0 or math.isinf(m):
         return m
-    if w < 0.0:
-        raise ValueError("Temperature width w must be nonnegative.")
     shifted_sum = sum(math.exp((v - m) / w) for v in finite)
     return m + w * math.log(shifted_sum)
 
 
+def min_shared_label_rate(perimeter: Fraction, omega: Fraction) -> Fraction:
+    """Least shared-label rate compatible with an exponent omega.
+
+    For any price, a rank-r decomposition of the matrix multiplication tensor
+    T_n gives  perimeter * log n <= D * log r  ('The matrix multiplication
+    exponent is nine fourths', Section 1.3). Letting n grow along tensor powers
+    turns log r / log n into omega, hence  D >= perimeter / omega.
+    With perimeter 6 and omega = 9/4 this is D >= 8/3.
+    """
+    perimeter, omega = Fraction(perimeter), Fraction(omega)
+    if perimeter <= 0 or omega <= 0:
+        raise ValueError("Perimeter and omega must be positive.")
+    return perimeter / omega
+
+
 def tripod_matrix_exponent(
     arm_length: Fraction = Fraction(1, 1),
-    shared_label_rate: Fraction = Fraction(8, 3),
+    unit_shared_label_rate: Fraction = Fraction(8, 3),
 ) -> dict:
-    """Exact CAT(0) tripod ratio for the square matrix multiplication exponent.
+    """Ratio perimeter / shared-label rate at the three tips of an equal-arm tripod.
 
-    Three tips of a unit-arm tripod have pairwise distances 2*arm_length, so
-    triangle perimeter = 6*arm_length. Monotonicity of a spectral price gives
-      omega >= perimeter / shared_label_rate.
-    At arm_length = 1 and shared_label_rate = 8/3, this equals 6 / (8/3) = 9/4.
-    In contrast, any Euclidean flat forces shared_label_rate = perimeter / 2,
-    yielding only the trivial lower bound 2.
+    Tips are pairwise 2*arm_length apart (geodesics pass through the centre), so
+    the perimeter is 6*arm_length. Prices are homogeneous of degree one under
+    dilation, so the shared-label rate is unit_shared_label_rate * arm_length and
+    the ratio does not depend on arm_length.
+
+    The paper's statement is conditional: *if* the rate on the unit tripod is 8/3,
+    the ratio is 6 / (8/3) = 9/4, and under a strict saving omega < 9/4 such a
+    tripod cannot occur. 8/3 is exactly min_shared_label_rate(6, 9/4). This
+    function only performs that arithmetic; it does not derive the rate.
+    Any Euclidean flat has rate = perimeter / 2 and therefore ratio 2.
     """
+    arm_length = Fraction(arm_length)
+    unit_shared_label_rate = Fraction(unit_shared_label_rate)
+    if arm_length <= 0 or unit_shared_label_rate <= 0:
+        raise ValueError("Arm length and unit rate must be positive.")
     pairwise_dist = 2 * arm_length
     perimeter = 3 * pairwise_dist
-    ratio = perimeter / shared_label_rate
-    euclidean_ratio = Fraction(2, 1)
+    shared_label_rate = unit_shared_label_rate * arm_length
     return {
         "arm_length": arm_length,
         "pairwise_distance": pairwise_dist,
         "perimeter": perimeter,
         "shared_label_rate": shared_label_rate,
-        "tripod_lower_bound": ratio,
-        "euclidean_flat_bound": euclidean_ratio,
+        "tripod_lower_bound": perimeter / shared_label_rate,
+        "euclidean_flat_bound": Fraction(2, 1),
     }

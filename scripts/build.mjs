@@ -53,5 +53,5 @@ export async function buildSite() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const d = await buildSite();
-  console.log(`Built algorithm-deep-dive: ${d.zh.articles.length} articles, ${d.zh.algorithms.length} algorithms -> dist/`);
+  console.log(`Built ${d.config.slug} (${d.config.template} template): ${d.zh.articles.length} articles, ${d.zh.algorithms.length} mechanism pages -> dist/`);
 }

@@ -22,4 +22,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, {'Content-Type': MIME[path.extname(full)] || 'application/octet-stream', 'Cache-Control': 'no-store'});
     res.end(body);
   } catch { if (!res.headersSent) res.writeHead(404).end('Not found'); }
-}).listen(port, host, () => console.log(`Template 2 (algorithm-deep-dive): http://${host}:${port}`));
+}).listen(port, host, () => console.log(`arithmetic-tensor-geometry preview: http://${host}:${port}`));

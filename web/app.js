@@ -1,5 +1,5 @@
-// Template 2 App: Algorithm Deep-Dive
-import {escapeHTML as e, parseRoute, routeURL, searchMatch} from './lib.js';
+// App shell: routing, chrome, search (built on the OmniCAS algorithm-deep-dive template).
+import {escapeHTML as e, inlineHTML, parseRoute, routeURL, searchMatch} from './lib.js';
 import {isEn, tr, applyLang, setLang, localizedData} from './i18n.js';
 import {bookModel, frame, homeHTML, contentsHTML, algorithmsIndexHTML, algorithmPageHTML, articlePageHTML} from './book.js';
 import {labPageHTML, bindLab} from './lab.js';
@@ -35,8 +35,8 @@ function searchHTML(params) {
   const arts = data.articles.filter(a => searchMatch({title: a.title, text: a.text}, q));
   return `<header class="chapter-head"><h1>${e(tr('搜索', 'Search'))}</h1></header>
     <form class="filters" data-filter="/search"><label>${e(tr('关键词', 'Query'))}<input type="search" name="q" value="${e(q)}" autofocus></label><button class="button primary" type="submit">${e(tr('搜索', 'Search'))}</button></form>
-    <h2>${e(tr('算法', 'Algorithms'))} (${algs.length})</h2><div class="card-grid">${algs.map(a => `<a class="card-link" href="#/algorithm/${e(a.id)}"><h3>${e(a.title)}</h3><p>${e(a.intuition)}</p></a>`).join('')}</div>
-    <h2>${e(tr('理论章', 'Chapters'))} (${arts.length})</h2><div class="card-grid">${arts.map(a => `<a class="card-link" href="#/read/${e(a.id)}"><h3>${e(a.title)}</h3><p>${e(a.summary)}</p></a>`).join('')}</div>`;
+    <h2>${e(tr('机制页', 'Mechanisms'))} (${algs.length})</h2><div class="card-grid">${algs.map(a => `<a class="card-link" href="#/algorithm/${e(a.id)}"><h3>${e(a.title)}</h3><p>${inlineHTML(a.intuition)}</p></a>`).join('')}</div>
+    <h2>${e(tr('理论章', 'Chapters'))} (${arts.length})</h2><div class="card-grid">${arts.map(a => `<a class="card-link" href="#/read/${e(a.id)}"><h3>${e(a.title)}</h3><p>${inlineHTML(a.summary)}</p></a>`).join('')}</div>`;
 }
 
 function render() {
@@ -49,8 +49,8 @@ function render() {
   if (path === '/' || path === '') view = {html: homeHTML(book, data), home: true, nav: ''};
   else if (path === '/contents') view = {html: contentsHTML(book, data), current: 'contents', wide: true, nav: 'contents', title: tr('知识地图', 'Knowledge Map')};
   else if (path.startsWith('/part/')) view = {html: contentsHTML(book, data), current: book.part(path.split('/')[2]), wide: true, nav: 'contents', title: tr('知识地图', 'Knowledge Map')};
-  else if (path === '/algorithms') view = {html: algorithmsIndexHTML(book, data), noToc: true, nav: 'algorithms', title: tr('算法与选法', 'Methods')};
-  else if (path.startsWith('/algorithm/')) { const v = algorithmPageHTML(book, data, path.split('/')[2]); if (v) view = {...v, current: v.chapter, nav: 'contents'}; }
+  else if (path === '/algorithms') view = {html: algorithmsIndexHTML(book, data), noToc: true, nav: 'algorithms', title: tr('核心机制', 'Mechanisms')};
+  else if (path.startsWith('/algorithm/')) { const v = algorithmPageHTML(book, data, path.split('/')[2]); if (v) view = {...v, current: v.chapter, nav: 'algorithms'}; }
   else if (path.startsWith('/read/')) { const v = articlePageHTML(book, data, path.split('/')[2]); if (v) view = {...v, current: v.chapter, nav: 'contents'}; }
   else if (path === '/lab') view = {html: labPageHTML(params), noToc: true, nav: 'lab', title: tr('在线实验', 'Lab')};
   else if (path === '/search') view = {html: searchHTML(params), noToc: true, nav: '', title: tr('搜索', 'Search')};
@@ -86,7 +86,8 @@ function render() {
   });
   bindLab(main);
   const sec = params.get('section');
-  if (sec) document.getElementById(sec)?.scrollIntoView?.({behavior: 'smooth'}); else window.scrollTo?.(0, 0);
+  const anchor = sec || (path.startsWith('/part/') ? `part-${path.split('/')[2]}` : '');
+  if (anchor) document.getElementById(anchor)?.scrollIntoView?.({behavior: 'smooth'}); else window.scrollTo?.(0, 0);
 }
 
 if (typeof document !== 'undefined' && main) {
@@ -105,5 +106,8 @@ if (typeof document !== 'undefined' && main) {
   });
   document.addEventListener('site-lang-change', render);
   window.addEventListener('hashchange', render);
-  fetch(new URL('data.json', document.baseURI)).then(r => r.json()).then(d => { rawData = d; render(); });
+  fetch(new URL('data.json', document.baseURI))
+    .then(r => { if (!r.ok) throw new Error(`data.json: HTTP ${r.status}`); return r.json(); })
+    .then(d => { rawData = d; render(); })
+    .catch(err => { main.innerHTML = `<div class="page"><h1>${e(tr('站点数据加载失败', 'Failed to load site data'))}</h1><p class="quiet">${e(err.message)}</p></div>`; });
 }

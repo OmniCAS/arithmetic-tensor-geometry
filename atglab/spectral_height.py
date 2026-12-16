@@ -1,10 +1,15 @@
 """Fontaine A_inf two-layer local spectral probes, b_T(c, d) bounds,
 abc radical/quality statistics, and Beal r-full witness diagnostics.
 
-Formulas directly match:
-  - 'Absolute spectral height inequalities on the projective line' (Dec 14, 2026),
-    Theorem 1.1 and Section 1.1.
-  - 'Beal's conjecture and primes of order three' (Dec 14, 2026), Section 1.1.
+Sources and how far each formula has been checked:
+  - b_T(c, d) and the unramified layers (c_v, d_v): transcribed from 'Absolute
+    spectral height inequalities on the projective line' (Dec 14, 2026),
+    Theorem 1.1 and Section 1.1. The introduction of that paper is not in the
+    local source cache used for this repository's review, so these two formulas
+    are a finite model still to be re-checked line by line against the PDF.
+  - r-full integers, P(T) and the Browkin-Brzezinski example: 'Beal's conjecture
+    and primes of order three' (Dec 14, 2026), Section 1.1 (checked against the
+    LaTeX introduction).
 """
 
 from __future__ import annotations
@@ -12,7 +17,7 @@ from __future__ import annotations
 import math
 from typing import Dict, List
 
-from .adelic import prime_factorization
+from .adelic import is_prime, prime_factorization
 
 
 def unramified_two_layers(p: int, m: int) -> dict:
@@ -24,10 +29,10 @@ def unramified_two_layers(p: int, m: int) -> dict:
           = (m - 1) * log(p)  if m > 0 and p does not divide m
           = m * log(p)        if m > 0 and p divides m
     """
-    if p < 2:
-        raise ValueError("Prime p must be >= 2.")
-    if m < 0:
-        raise ValueError("Order m must be >= 0.")
+    if not is_prime(p):
+        raise ValueError("p must be a prime number.")
+    if isinstance(m, bool) or not isinstance(m, int) or m < 0:
+        raise ValueError("Order m must be a nonnegative integer.")
     logp = math.log(p)
     c_v = m * logp
     if m == 0:
@@ -53,9 +58,9 @@ def b_T(c: float, d: float, T: float = 2.0) -> float:
 
     for T > 1, c >= 0, d <= c.
     """
-    if T <= 1.0:
+    if not (T > 1.0):
         raise ValueError("Parameter T must satisfy T > 1.")
-    if c < 0.0 or d > c + 1e-12:
+    if not (c >= 0.0) or d > c + 1e-12:
         raise ValueError("Require c >= 0 and d <= c.")
     d_pos = max(0.0, d)
     gap = max(0.0, math.sqrt(T * d_pos) - math.sqrt(max(0.0, 2.0 * c - d)))
@@ -71,9 +76,13 @@ def radical(n: int) -> int:
 
 
 def abc_stats(a: int, b: int) -> dict:
-    """Compute rad(abc), c/rad(abc), and abc quality q = log(c)/log(rad(abc))."""
-    if a <= 0 or b <= 0:
-        raise ValueError("a and b must be positive integers.")
+    """Compute rad(abc), c/rad(abc), and abc quality q = log(c)/log(rad(abc)).
+
+    The quality is only meaningful when the triple is coprime (see "coprime").
+    """
+    for value in (a, b):
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+            raise ValueError("a and b must be positive integers.")
     c = a + b
     g = math.gcd(a, math.gcd(b, c))
     rad = radical(a * b * c)

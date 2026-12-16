@@ -1,5 +1,5 @@
 // Zero-dependency Markdown -> HTML renderer shared by OmniCAS templates.
-import {escapeHTML, inlineHTML, mathHTML} from '../web/lib.js';
+import {escapeHTML, inlineHTML, mathHTML, INLINE_TOKEN} from '../web/lib.js';
 
 function slugify(text) {
   return 's-' + String(text)
@@ -7,6 +7,33 @@ function slugify(text) {
     .replace(/[`$*]/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '') || 'section';
+}
+
+// First paragraph of the article as a card summary. Inline tokens ($math$, `code`, **bold**, [links]) are kept
+// whole or dropped, never cut in half, so the summary can be passed through inlineHTML safely.
+export function summarize(source, limit = 150) {
+  const first = source
+    .replace(/\r\n/g, '\n')
+    .replace(/```[\s\S]*?```/g, '')
+    .split(/\n\s*\n/)
+    .map(block => block.trim())
+    .find(block => block && !/^(#{1,6}\s|\$\$|\||>|\s*[-*]\s|\s*\d+\.\s)/.test(block)) || '';
+  const parts = first.replace(/\s+/g, ' ').split(INLINE_TOKEN).filter(part => part !== '');
+  let out = '', used = 0;
+  for (const part of parts) {
+    const isToken = INLINE_TOKEN.test(part) && part.match(INLINE_TOKEN)[0] === part;
+    const visible = isToken ? part.replace(/^\[([^\]]+)\]\([^)]*\)$/, '$1').replace(/^(\*\*?|\$\$?|`)|(\*\*?|\$\$?|`)$/g, '').length : part.length;
+    if (used + visible <= limit) { out += part; used += visible; continue; }
+    if (!isToken) {
+      const room = part.slice(0, Math.max(0, limit - used));
+      const cut = Math.max(room.lastIndexOf(' '), room.lastIndexOf('，'), room.lastIndexOf('、'), room.lastIndexOf('；'));
+      let kept = cut > room.length * 0.5 ? room.slice(0, cut) : room;
+      if (kept === room && /[A-Za-z]/.test(part[room.length] || '')) kept = kept.replace(/[A-Za-z]+$/, '');  // never stop inside a Latin word
+      out += kept.replace(/[\s，、；,;:(（]+$/, '');
+    }
+    return out.trimEnd() + '…';
+  }
+  return out.trim();
 }
 
 export function renderMarkdown(source) {
@@ -108,6 +135,6 @@ export function renderMarkdown(source) {
   }
 
   const title = toc.find(t => t.level === 1)?.title || '';
-  const summary = source.replace(/^#.*$/gm, '').replace(/```[\s\S]*?```/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
+  const summary = summarize(source);
   return {title, summary, toc, html: out.join('\n'), text: source};
 }

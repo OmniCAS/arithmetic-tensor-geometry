@@ -1,8 +1,8 @@
 {
   "kicker": "OmniCAS 研究实验室 · 新数学结构体系",
   "title": "算术张量几何：谱系、公理、几何机制与独立审计",
-  "statement": "围绕 2026 年 11–12 月兴起的**欧氏 / CAT(0) 张量谱几何**与**算术张量几何（ATG）**建立可复核的研究知识库：把“放置张量、凸包平均宽度、同时阿代尔比较与 Fontaine 环两层探测”拆解成清晰的定义、可手算机制、Python 数值检验与多内核 Lean 4 审计台账。\n\n$$H(T; x) = W(S) \\log_2 F_S(T), \\qquad \\sum_{p} E_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)$$",
-  "about": "严格遵循四维证据独立分离口径：区分数学论证、一手出处、外部多内核 Lean 4 审计与本地 Python 小规模数值验证；源码与声明直链 GitHub。",
+  "statement": "围绕 2026 年 11–12 月兴起的**欧氏 / CAT(0) 张量谱几何**与**算术张量几何（ATG）**建立可复核的研究知识库：把“放置张量、凸包平均宽度、同时阿代尔比较与 Fontaine 环两层探测”拆解成清晰的定义、可手算机制、Python 数值检验与多内核 Lean 4 审计台账。\n\n$$H(T; x) = W(S) \\log_2 F_S(T), \\qquad \\sum_{p} \\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)$$",
+  "about": "严格遵循四维证据独立分离口径：区分数学论证、一手出处、外部 Lean 4 审计与本地 Python 小规模数值验证；本站讨论的定理均出自尚未经同行评审的预印本，源码与声明直链 GitHub。",
   "actions": [
     {"label": "浏览知识地图 →", "href": "#/contents", "primary": true},
     {"label": "核心机制精讲", "href": "#/algorithms"},
@@ -10,13 +10,13 @@
   ],
   "standingTitle": "核心尺度与关键边界",
   "standing": [
-    {"figure": "ω = 9/4", "text": "纯欧氏平直谱空间仅给矩阵乘法平凡下界 2；真正钉死 9/4 来自非欧 CAT(0) 空间中的单位臂三脚架配置：6 / (8/3) = 9/4。"},
-    {"figure": "176k – 2.6M 行", "text": "MIT Andrew Sutherland 已对 OpenAI Beal（17.6 万行）、ERH（20 万行）、abc（24.8 万行）与 Vojta（37.5 万行）完成四内核无网沙箱重放，均仅依赖 3 条标准公理。"}
+    {"figure": "ω = 9/4", "text": "纯欧氏平直谱空间只给矩阵乘法平凡下界 2；下界 9/4 要用到非欧的单位臂三脚架：端点周长 6，临界共享率 8/3，比值 6 / (8/3) = 9/4。"},
+    {"figure": "176k – 2.6M 行", "text": "MIT 的 Andrew Sutherland 在无网沙箱中独立重放了 OpenAI 的 Beal（17.6 万行）、ERH（20 万行）、abc（24.8 万行）与 Vojta（37.5 万行）等 Lean 证明，最大的家族达 260.7 万行；逐项检查结果与尚未对齐的条目见审计台账。"}
   ],
   "doorsTitle": "从哪里开始读",
   "doors": [
     {"label": "谱系与原创性", "title": "人类地基 vs. AI 原创的边界", "text": "逐篇核对引文谱系，拆清 5 条人类理论地基与 5 项实质性体系原创。", "href": "#/read/genealogy"},
-    {"label": "核心机制", "title": "放置张量、凸包平均宽度与 CAT(0) 三脚架", "text": "含平面三角形半周长 vs. 三导线与 9/4 三脚架几何对比图及步进验证。", "href": "#/algorithm/mean-width-pricing"},
+    {"label": "核心机制", "title": "放置张量、凸包平均宽度与 CAT(0) 三脚架", "text": "含平面三角形半周长与三导线的对比、临界三脚架 9/4 的几何图及步进验证。", "href": "#/algorithm/mean-width-pricing"},
     {"label": "核心机制", "title": "阿代尔比较与 Smith 降秩不等式", "text": "从矩阵模 p 降秩理解高阶张量版“乘积公式”，附 diag(1, 6, 36) 逐素数核验。", "href": "#/algorithm/adelic-smith-comparison"},
     {"label": "动手实验", "title": "ATG 浏览器交互实验台", "text": "在线计算 2D 凸包平均宽度、Smith 降秩阿代尔界、Fontaine 两层探测与 abc 质量。", "href": "#/lab"}
   ]

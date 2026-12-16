@@ -3,23 +3,23 @@
     "id": "mean-width-pricing",
     "title": "放置张量与凸包平均宽度定价（含 9/4 三脚架）",
     "kind": "张量谱几何",
-    "maturity": "OpenAI Family 379 (2026-11-24)",
-    "intuition": "把张量的每个指标摆到欧氏平面或 CAT(0) 空间的点位上：共享 1 比特给点集 S 的几何价格等于凸包半周长 W(S)，而离开欧氏平直进入 CAT(0) 三脚架后，三角形周长与三点共享率之比从 2 跃升到 9/4。",
+    "maturity": "来源：OpenAI Family 379 (2026-11-24)",
+    "intuition": "把张量的每个指标摆到欧氏平面或 $\\mathrm{CAT}(0)$ 空间的点位上：点集 $S$ 共享 1 比特的几何价格等于凸包半周长 $W(S)$；在欧氏平直里“三角形周长 / 三点共享率”恒为 2，到了单位臂三脚架的临界配置才是 9/4。",
     "input": "平面点集 $S = \\{x_1, \\dots, x_r\\} \\subset \\mathbb{R}^2$ 及共享标签维数 $q \\ge 1$",
-    "output": "凸包周长 $P$、归一化平均宽度 $W(S) = P/2$、共享标签价格 $W(S) \\log_2 q$ 与成对导线总价",
-    "conditions": "欧氏平直定律对任意域与任意有限点集成立；矩阵乘法下界 9/4 需要非欧 CAT(0) 三脚架配置。",
+    "output": "凸包周长 $P$、归一化平均宽度 $W(S) = P/2$、共享标签价格 $W(S) \\log_2 q$ 与成对导线总长",
+    "conditions": "欧氏定价对任意域与任意有限点集成立；9/4 的比值属于非欧的单位臂三脚架，且论文中是条件式陈述（若共享率为 8/3），本页只复算其算术。",
     "githubPath": "atglab/mean_width.py",
     "labPreset": "mean-width",
     "math": [
       {
         "label": "平面归一化平均宽度与共享标签定律",
-        "formula": "W(S) = \\sqrt{2\\pi} \\cdot E[\\max_{s \\in S} ⟨g, s⟩] = \\frac{\\operatorname{perimeter}(\\operatorname{conv}(S))}{2}, \\qquad H(Δ_S(q)) = W(S) \\log_2 q",
-        "explanation": "对平面两点 u, v，半周长恰为欧氏距离 ‖u - v‖；对单位等边三角形，共享 1 比特花 3/2，三条独立导线花 3。"
+        "formula": "W(S) = \\sqrt{2\\pi} \\cdot \\mathbb{E}[\\max_{s \\in S} ⟨g, s⟩] = \\frac{\\operatorname{perimeter}(\\operatorname{conv}(S))}{2}, \\qquad H(Δ_S(q)) = W(S) \\log_2 q",
+        "explanation": "对平面两点 $u, v$，半周长恰为欧氏距离 $‖u - v‖$；对单位等边三角形，共享 1 比特花 3/2，三条独立导线花 3。"
       },
       {
-        "label": "CAT(0) 单位臂三脚架下界",
-        "formula": "\\omega \\ge \\frac{\\text{perimeter}}{D} = \\frac{2 + 2 + 2}{8/3} = \\frac{9}{4}",
-        "explanation": "纯欧氏平直中 D = P/2 恒给出平凡比值 2；在 CAT(0) 三脚架中端点距离均为 2、共享标签率为 8/3，恰好锁定 9/4。"
+        "label": "单调性给出的共享率下界与临界三脚架",
+        "formula": "\\text{perimeter} \\cdot \\log_2 n \\le D \\cdot \\log_2 r \\implies D \\ge \\frac{\\text{perimeter}}{\\omega}, \\qquad \\frac{2 + 2 + 2}{8/3} = \\frac{9}{4}",
+        "explanation": "欧氏平直中 $D = P/2$，比值恒为 2。单位臂三脚架上端点距离均为 2、周长 6；由已知上界 $\\omega \\le 9/4$ 得 $D \\ge 8/3$，取到 $8/3$ 的临界三脚架给出比值 9/4，而假设 $\\omega < 9/4$ 时这种三脚架不可能出现——下界的反证正从这里开始。"
       }
     ],
     "pseudocode": "function mean_width_2d(points):\n  hull = monotone_chain_convex_hull(points)\n  if len(hull) <= 1: return 0\n  if len(hull) == 2: return dist(hull[0], hull[1])\n  P = sum(dist(hull[i], hull[(i+1) % len(hull)]) for i in range(len(hull)))\n  return P / 2\n\nfunction soft_w(values, w):\n  m = max(values)\n  if w == 0: return m\n  return m + w * ln(sum(exp((v - m) / w) for v in values))",
@@ -27,7 +27,7 @@
       {"title": "求二维凸包", "body": "对所有张量腿所在点位执行单调链算法，剔除凸包内部点（内部点不增加共享比特价格）。"},
       {"title": "计算半周长 W(S)", "body": "线段取长度，多边形取凸包周长一半；这是平面上唯一的相容欧氏谱定价。"},
       {"title": "比较共享标签与导线组", "body": "将 W(S) 与两两导线长度之和对比，量化“合并共享指标”的几何差额。"},
-      {"title": "切换至 CAT(0) 三脚架", "body": "对矩阵乘法张量 T_n，计算非欧三脚架的周长 6 与共享率 8/3 之比，得精确下界 9/4。"}
+      {"title": "对照临界三脚架", "body": "三脚架端点周长为 6；用 $D \\ge \\text{周长} / \\omega$ 与 $\\omega \\le 9/4$ 得最小共享率 $8/3$，比值 $6 / (8/3) = 9/4$。这一步只做算术，不推导共享率。"}
     ],
     "example": {
       "input": "考察单位等边三角形 $S = \\{(0,0), (1,0), (1/2, \\sqrt{3}/2)\\}$ 与 CAT(0) 单位臂三脚架",
@@ -35,45 +35,50 @@
         "第 1 步：凸包含 3 个顶点，边长均为 1，凸包周长 $P = 3.0$。",
         "第 2 步：共享 1 比特的归一化平均宽度 $W(S) = P/2 = 1.5$；在三角形重心追加第 4 个副本不改变凸包，增量为 0。",
         "第 3 步：三条独立导线（对应 $T_2$ 架构）总价为 $3.0$，欧氏平直比值为 $3.0 / 1.5 = 2.0$。",
-        "第 4 步：转入 CAT(0) 单位臂三脚架，三端点间距均为 2（周长 6），共享率 $D = 8/3$，比值 $6 / (8/3) = 9/4 = 2.25$。"
+        "第 4 步：转到单位臂三脚架，三端点间距均为 2（周长 6）；上界 $\\omega \\le 9/4$ 迫使 $D \\ge 6 / (9/4) = 8/3$，临界值处比值为 $6 / (8/3) = 9/4 = 2.25$。"
       ],
-      "result": "平面三角形 $W(S) = 1.5$（导线比 2）；CAT(0) 三脚架给出精确比值 $\\omega \\ge 9/4$",
-      "verification": "已由 `atglab/mean_width.py` 确定性公式与 30,000 次高斯蒙特卡洛抽样及 `tests/test_atglab.py` 验证通过。"
+      "result": "平面三角形 $W(S) = 1.5$（周长与共享率之比为 2）；临界三脚架（$D = 8/3$）处比值为 $9/4$",
+      "verification": "由 `atglab/mean_width.py` 的确定性公式与 30,000 次高斯蒙特卡洛抽样复算；`tests/test_atglab.py` 另验证了三脚架比值与臂长无关、以及 $D \\ge 6/(9/4) = 8/3$。"
     },
     "pitfalls": [
-      "切忌误以为“欧氏几何直接推出 ω = 9/4”：欧氏平直只能给出 ω ≥ 2，必须借助 CAT(0) 非欧三脚架与球面张量网络压缩反证才能达到 9/4。",
-      "凸包平均宽度 W(S) = P/2 仅在二维平面精确等于半周长；更高维欧氏空间必须按高斯投影期望 √(2π) E[max ⟨g, s⟩] 计算。"
+      "不要读成“欧氏几何直接推出 $\\omega = 9/4$”：欧氏平直只给 $\\omega \\ge 2$；9/4 的下界靠的是排除临界三脚架之后的球面张量价格同步与网络压缩反证。",
+      "$W(S) = P/2$ 只在二维平面成立；更高维欧氏空间要按高斯投影期望 $\\sqrt{2\\pi} \\, \\mathbb{E}[\\max ⟨g, s⟩]$ 计算。",
+      "“$D = 8/3$”在论文引言里是假设句（若共享率为 8/3）；确定该共享率的命题（矩形乘法解码加多项式乘法的刚性）本仓库尚未拆解。"
+    ],
+    "sources": [
+      "Euclidean geometry in the asymptotic spectrum of tensors (2026-11-24), Theorem 1.1",
+      "The matrix multiplication exponent is nine fourths (2026-11-24), Section 1.3"
     ]
   },
   {
     "id": "adelic-smith-comparison",
     "title": "阿代尔比较与 Smith 降秩不等式",
     "kind": "阿代尔张量比较",
-    "maturity": "OpenAI Family 382 & 385 (2026-12)",
-    "intuition": "整矩阵模素数 p 约化会掉秩，把所有素数上的加权谱损失加起来，总和被无穷远处的对数 Frobenius 范数牢牢封顶——这是高阶张量同时阿代尔比较定理在 2 阶矩阵上的显式原型。",
+    "maturity": "来源：OpenAI Family 385 (2026-12-14)；前身见 Family 382",
+    "intuition": "整矩阵模素数 $p$ 约化会掉秩。把所有素数上按尺度 $\\lambda$ 加权的损失加起来，总和不超过无穷远处的 $\\lambda \\ln ‖T‖_F$：这是高阶张量同时阿代尔比较定理在 2 阶矩阵上的显式原型。",
     "input": "整矩阵的非零 Smith 因子 $(d_1, \\dots, d_q)$、尺度 $\\lambda > 0$ 与 Frobenius 范数 $‖T‖_F$",
     "output": "各素数 $p$ 的局部损失 $\\ln(q / \\sum_j |d_j|_p^{\\lambda})$、阿代尔总损失与阿基米德上界 $\\lambda \\ln ‖T‖_F$",
-    "conditions": "对任意非零整矩阵与任意尺度 $\\lambda > 0$ 严格成立；$q = 1$ 时精确退化为经典数论乘积公式。",
+    "conditions": "对任意秩 $q > 0$ 的整矩阵与任意尺度 $\\lambda > 0$ 成立；$q = 1$ 时两端相等，就是经典乘积公式。输入 Smith 因子时，本页以 $\\operatorname{diag}(d_1, \\dots, d_q)$ 的 Frobenius 范数作右端。",
     "githubPath": "atglab/adelic.py",
     "labPreset": "adelic",
     "math": [
       {
         "label": "矩阵 Smith 降秩阿代尔不等式",
         "formula": "\\sum_{p} \\ln \\frac{q}{\\sum_{j=1}^{q} |d_j|_p^{\\lambda}} \\le \\lambda \\ln ‖T‖_F",
-        "explanation": "当 λ → ∞ 时分母趋于模 p 秩 rank_p(T)；在有限尺度 λ 下同时刻画素因子重数深度，而标量 q = 1 时左右恒等。"
+        "explanation": "$\\lambda \\to \\infty$ 时分母趋于模 $p$ 的秩；有限尺度下同时记录素因子的重数深度；标量（$q = 1$）时左右相等。把两个指标放在相距 1 的两点上，几何值是 $H(T) = \\ln q$，$p$ 处局部值是 $P_\\lambda(T) = \\ln \\sum_j |d_j|_p^{\\lambda}$。"
       },
       {
         "label": "高阶放置张量的同时阿代尔比较",
-        "formula": "P_\\lambda(T) \\le H(T), \\qquad \\sum_{p} E_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)",
-        "explanation": "3 阶以上张量无 Smith 标准型，ATG 用单一几何泛函 H 与各素数概率律 (v, P_λ) 实现所有张量与所有尺度的统一比较。"
+        "formula": "P_\\lambda(T) \\le H(T), \\qquad \\sum_{p} \\mathbb{E}_{\\lambda, p}[H(T) - P_\\lambda(T)] \\le \\lambda h_{\\infty}(T)",
+        "explanation": "3 阶以上张量没有 Smith 标准型。定理给出一个几何泛函 $H$，并在每个素数处给出一个概率律，取值为 $(v, P_1)$，各尺度由 $P_\\lambda(T; x) = \\lambda P_1(T; x/\\lambda)$ 得到，对所有张量与所有尺度同时成立。"
       }
     ],
     "pseudocode": "function smith_adelic_comparison(smith_factors, lam):\n  q = len(smith_factors)\n  primes = union(prime_divisors(d) for d in smith_factors)\n  total_loss = 0\n  for p in primes:\n    denom = sum(p ** (-lam * v_p(d)) for d in smith_factors)\n    total_loss += ln(q / denom)\n  arch_bound = lam * ln(sqrt(sum(d^2 for d in smith_factors)))\n  return (total_loss, arch_bound, total_loss <= arch_bound)",
     "steps": [
-      {"title": "提取素数集合", "body": "收集整除任意 Smith 因子 d_j 的全部素数 p（其余素数处 |d_j|_p = 1，局部损失为 0）。"},
-      {"title": "计算单素数加权分母", "body": "在每个素数 p 处求和 ∑_j |d_j|_p^λ = ∑_j p^{-λ v_p(d_j)}，再取局部损失 ln(q / 分母)。"},
+      {"title": "提取素数集合", "body": "收集整除任一 Smith 因子 $d_j$ 的全部素数 $p$（其余素数处 $|d_j|_p = 1$，局部损失为 0）。"},
+      {"title": "计算单素数加权分母", "body": "在每个素数 $p$ 处求和 $\\sum_j |d_j|_p^{\\lambda} = \\sum_j p^{-\\lambda v_p(d_j)}$，再取局部损失 $\\ln(q / \\text{分母})$。"},
       {"title": "累加全局谱损失", "body": "把所有活跃素数的局部损失相加，得到不等式左侧的阿代尔总损失。"},
-      {"title": "与阿基米德高度对撞", "body": "计算右侧 λ ln ‖T‖_F 并校验总损失是否严格小于等于上界（q = 1 时余量为 0）。"}
+      {"title": "与阿基米德高度对撞", "body": "计算右端 $\\lambda \\ln ‖T‖_F$，检查总损失不超过它（$q = 1$ 时余量为 0）。"}
     ],
     "example": {
       "input": "取秩 3 整矩阵 $T = \\operatorname{diag}(1, 6, 36)$，尺度 $\\lambda = 1$",
@@ -84,57 +89,66 @@
         "第 4 步：总损失 $0.5390 + 0.7309 = 1.2699$，阿基米德上界 $\\ln(\\sqrt{1333}) \\approx 3.5976$，余量 $+2.3277 > 0$。"
       ],
       "result": "总损失 $1.2699 \\le 3.5976$（不等式成立，余量 $2.3277$）",
-      "verification": "由 `atglab/adelic.py` 复算并在 `tests/test_atglab.py` 中与精确对数式 $\\ln(12/7) + \\ln(27/13)$ 核对至 $10^{-12}$。"
+      "verification": "由 `atglab/adelic.py` 复算，并在 `tests/test_atglab.py` 中与精确对数式 $\\ln(12/7) + \\ln(27/13)$ 核对至 $10^{-12}$；同一测试文件还在 800 多组随机整矩阵（先求 Smith 因子，再用矩阵自身的 Frobenius 范数）上检验了不等式。"
     },
     "pitfalls": [
-      "在论文的《Simultaneous adelic comparison》中全程采用自然对数 ln，而 11 月的《Euclidean geometry》多采用二进制对数 log_2，混读两篇论文时需注意底数换算。",
-      "矩阵原型只演示 Smith 因子情形；高阶张量不存在对角化，实际证明依赖概率律上的期望 E_{λ,p} 与局部整线性映射单调性。"
+      "《Simultaneous adelic comparison》通篇用自然对数 $\\ln$，11 月的《Euclidean geometry》与《Arithmetic tensor geometry》用二进制对数 $\\log_2$；混读时要换算底数。",
+      "矩阵原型只演示 Smith 因子情形；高阶张量不存在对角化，定理靠的是概率律下的期望 $\\mathbb{E}_{\\lambda, p}$ 与局部整线性映射的单调性。",
+      "同一组 Smith 因子可以对应范数不同的矩阵（$\\operatorname{diag}(2, 3)$ 的 Smith 因子是 $(1, 6)$）；实验台用对角矩阵的范数，检验的不是最紧的情形，`atglab.matrix_adelic_comparison` 可对具体矩阵检验。"
+    ],
+    "sources": [
+      "Simultaneous adelic comparison and arithmetic tensor geometry (2026-12-14), Section 1 and Theorem 1.3"
     ]
   },
   {
     "id": "spectral-height-beal",
     "title": "Fontaine 两层局部探测与 Beal 谱高度界",
     "kind": "绝对谱高度与丢番图",
-    "maturity": "OpenAI Family 385 (2026-12-14)",
-    "intuition": "在 Fontaine p-adic 周期环 A_inf 里对代数数做一阶算术提升 ∂t，造出两层局部量 (c_v, d_v)：普通一次零点（m = 1）的贡献恰好归零，而高次幂（m ≥ 2）才贡献正值，从而把 Beal 猜想反例压进小常数范围 M < 2^{57}。",
+    "maturity": "来源：OpenAI Family 385 (2026-12-14)",
+    "intuition": "在 Fontaine 的 $p$-adic 周期环 $A_{\\mathrm{inf}}$ 里对代数数做一阶算术提升 $\\partial t$，得到两层局部量 $(c_v, d_v)$：普通一次零点（$m = 1$）的贡献为零，高次幂（$m \\ge 2$）才贡献正值。Beal 论文据此对至少两项为 4-full 的本原和得到 $M < 2^{57}$。",
     "input": "非分歧素数 $p$、零点/极点重数 $m \\ge 0$ 与参数 $T > 1$（或互素正整数和 $a + b = c$）",
     "output": "两层局部量 $(c_v, d_v)$、Theorem 1.1 局部贡献 $b_T(c_v, d_v)$ 以及 $abc$ 根基比值与质量",
-    "conditions": "非分歧处对 $t_v = p^m u$（$u$ 为单位）给出显式 $d_v$；分歧处允许出现负贡献（如 $t^2 = p$ 给 $d_v = -(\\ln p)/2$）。",
+    "conditions": "非分歧处对 $t_v = p^m u$（$u$ 为单位）给出显式 $d_v$；分歧处可以出现负贡献（如 $t^2 = p$ 给 $d_v = -(\\ln p)/2$）。本页两条公式转录自论文，其引言不在本仓库复核所用的源码缓存内，尚待逐行对照 PDF。",
     "githubPath": "atglab/spectral_height.py",
     "labPreset": "spectral-height",
     "math": [
       {
-        "label": "Fontaine A_inf 一阶算术提升（非分歧处）",
+        "label": "Fontaine $A_{\\mathrm{inf}}$ 一阶算术提升（非分歧处）",
         "formula": "c_v = m \\ln p, \\qquad d_v = \\begin{cases} (m - 1) \\ln p & p \\nmid m \\\\ m \\ln p & p \\mid m \\end{cases}",
-        "explanation": "由乘法提升 ⟨t⟩ 与代数提升 t̃ 的差除以 ξ = p - ⟨p⟩ 再经 θ 映射得到 ∂t；当 m = 1 时 d_v = 0，完全滤除简单素因子。"
+        "explanation": "由乘法提升 $⟨t⟩$ 与代数提升 $\\tilde{t}$ 之差除以 $\\xi = p - ⟨p⟩$ 再经 $\\theta$ 映射得到 $\\partial t$；$m = 1$ 时 $d_v = 0$，单素因子不贡献。"
       },
       {
         "label": "射影直线两层谱高度不等式（Theorem 1.1）",
         "formula": "b_T(c, d) = d - \\frac{(\\max(0, \\sqrt{T \\max(0, d)} - \\sqrt{2c - d}))^2}{T - 1}, \\qquad \\sum_v n_v b_2(c_v, d_v) < 2 h_2(x) - 0.8588",
-        "explanation": "对所有非有理代数数 x 成立且不含次数误差项；将 Beal 反例映射至 6 次与 12 次覆叠（U^6 = 1）后直接压出显式上界 M < 2^{57}。"
+        "explanation": "论文称不等式对所有非有理代数数 $x$ 成立且不含次数误差项；Beal 论文把本原和映到 6 次与 12 次覆叠（$U^6 = 1$ 的六个顶点）上使用它，得到 $M < 2^{57}$。常数 $0.8588$ 与 $b_T$ 的表达式尚待对照原文复核。"
       }
     ],
     "pseudocode": "function unramified_two_layers(p, m, T=2):\n  c = m * ln(p)\n  if m == 0: d = 0\n  elif m % p != 0: d = (m - 1) * ln(p)\n  else: d = m * ln(p)\n  gap = max(0, sqrt(T * max(0, d)) - sqrt(2*c - d))\n  return (c, d, d - gap^2 / (T - 1))",
     "steps": [
-      {"title": "计算普通 p-adic 深度 c_v", "body": "对非分歧素数幂 p^m 取 c_v = m ln p，刻画标准赋值深度。"},
-      {"title": "计算一阶提升截断层 d_v", "body": "检查 p 是否整除指数 m：不整除时 d_v = (m-1) ln p，整除时 d_v = m ln p；特别地 m = 1 时 d_v = 0。"},
-      {"title": "评估局部谱贡献 b_T(c_v, d_v)", "body": "代入 T = 2（一般代数点）或 T = 3（全实点）公式，观察重数 m ≥ 2 如何迅速放大贡献。"},
-      {"title": "对接 Beal 3-full/4-full 归约", "body": "当至少两项是 4-full 整数时（对 p ≠ 3），高重数贡献总和迫使 max(|T_i|) < 2^{57}，余下两立方情形在爱森斯坦整数环内收口。"}
+      {"title": "计算普通 p-adic 深度 c_v", "body": "对非分歧素数幂 $p^m$ 取 $c_v = m \\ln p$，刻画标准赋值深度。"},
+      {"title": "计算一阶提升截断层 d_v", "body": "检查 $p$ 是否整除指数 $m$：不整除时 $d_v = (m-1) \\ln p$，整除时 $d_v = m \\ln p$；特别地 $m = 1$ 时 $d_v = 0$。"},
+      {"title": "评估局部谱贡献 b_T(c_v, d_v)", "body": "代入 $T = 2$（一般代数点）或 $T = 3$（全实点）的公式，观察重数 $m \\ge 2$ 如何放大贡献。"},
+      {"title": "对接 Beal 3-full/4-full 归约", "body": "当至少两项除素数 3 外都是 4-full 时，Beal 论文得到 $\\max_i |T_i| < 2^{57}$；余下的两立方情形在爱森斯坦整数环内处理。"}
     ],
     "example": {
-      "input": "考察奇素数 $p = 5$ 上重数 $m = 1, 2, 3, 4, 5$ 的局部贡献 $b_2 / \\ln 5$",
+      "input": "考察素数 $p = 5$ 上重数 $m = 1, 2, 3, 4, 5$ 的局部贡献 $b_2 / \\ln 5$",
       "walkthrough": [
-        "重数 $m = 1$（单零点）：$c_v = 1 \\cdot \\ln 5, d_v = 0 \\implies b_2 / \\ln 5 = 0.0000$（单素因子被彻底归零）。",
-        "重数 $m = 2$（二重零点）：$c_v = 2 \\ln 5, d_v = 1 \\ln 5 \\implies b_2 / \\ln 5 = 1.0000$（开始贡献完整权重）。",
+        "重数 $m = 1$（单零点）：$c_v = 1 \\cdot \\ln 5, d_v = 0 \\implies b_2 / \\ln 5 = 0.0000$（单素因子不贡献）。",
+        "重数 $m = 2$（二重零点）：$c_v = 2 \\ln 5, d_v = 1 \\ln 5 \\implies b_2 / \\ln 5 = 1.0000$。",
         "重数 $m = 3$（三重零点）：$c_v = 3 \\ln 5, d_v = 2 \\ln 5 \\implies b_2 / \\ln 5 = 2.0000$，$b_3 / \\ln 5 \\approx 1.8990$。",
         "重数 $m = 4, 5$：$m = 4$ 给 $b_2 / \\ln 5 \\approx 2.9545$；$m = 5$ 因 $5 \\mid 5$ 使 $d_v = 5 \\ln 5$，给 $b_2 / \\ln 5 \\approx 4.1421$。"
       ],
-      "result": "单零点归零（$0$），$m = 2,3,4,5$ 的 $b_2 / \\ln 5$ 依次跃升为 $1.0000, 2.0000, 2.9545, 4.1421$",
-      "verification": "与 `atglab/spectral_height.py` 及 `tests/test_atglab.py` 一致；同时验证了论文引用的 3-full 经典例 $919^3 - 271^3 = 2^3 \\cdot 3^5 \\cdot 73^3$。"
+      "result": "单零点贡献为 $0$；$m = 2,3,4,5$ 的 $b_2 / \\ln 5$ 依次为 $1.0000, 2.0000, 2.9545, 4.1421$",
+      "verification": "数值由 `atglab/spectral_height.py` 生成并写入 `tests/fixtures/atg_vectors.json`，Python 与浏览器两套实现都对它回放；`tests/test_atglab.py` 另验证了论文引用的 3-full 例子 $919^3 - 271^3 = 2^3 \\cdot 3^5 \\cdot 73^3$。"
     },
     "pitfalls": [
-      "Beal 猜想的 Lean 证明（924 模块、176,178 行）由 `lean/docs/385.md` 明确说明采用与第一篇 PDF 论文不同的证明路径；而费马大定理的 6 行 Lean 代码仅是由 Beal 推 FLT 的平凡推论。",
-      "分歧素数处（例如 t^2 = p）一阶提升可能产生分母并导致负的 d_v = -(ln p)/2，绝对高度不等式必须保留这部分负贡献。"
+      "据 `openai/math` 的 `lean/docs/385.md`，Beal 猜想的 Lean 证明（MIT 审计口径：925 个模块、176,218 行）与第一篇论文的证明不同，且形式化不覆盖另外三篇论文的主要结果；那 6 行 Lean 代码只是由 Beal 推出费马大定理的推论。",
+      "分歧素数处（例如 $t^2 = p$）一阶提升会带分母，$d_v = -(\\ln p)/2$ 为负；不等式保留这部分负贡献。",
+      "$M < 2^{57}$ 只针对“至少两项为 4-full（素数 3 除外）”的本原和；三项都只是 3-full 时，论文给出的是带 $P(T)$ 幂次的界，例如 $M < 2^{65} P(T_i T_j)^{37500/5027}$。"
+    ],
+    "sources": [
+      "Absolute spectral height inequalities on the projective line (2026-12-14), Theorem 1.1 and Section 1.1",
+      "Beal's conjecture and primes of order three (2026-12-14), Section 1.1"
     ]
   }
 ]

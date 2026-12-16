@@ -86,7 +86,7 @@ def git_head(repo_root, default_branch="main"):
     return default_branch
 
 
-def build_export(lean_root: Path):
+def build_export(lean_root: Path, pin_head: bool = False):
     repo_root = lean_root.parent
     manifest_path = lean_root / "docs" / "formalization.manifest.json"
     config_path = repo_root / "site.config.json"
@@ -181,7 +181,10 @@ def build_export(lean_root: Path):
         "schemaVersion": 1,
         "repository": repo,
         "leanDir": "lean",
-        "ref": git_head(repo_root, default_branch),
+        # A committed file cannot contain the hash of its own commit: pinning HEAD at export time always
+        # points one commit behind (wrong line anchors) and dirties the tree after every commit.
+        # Default to the branch name; pass --pin-head for a release build made from a clean checkout.
+        "ref": git_head(repo_root, default_branch) if pin_head else default_branch,
         "toolchain": toolchain,
         "summary": counts,
         "groups": manifest.get("groups", []),
@@ -193,11 +196,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify without writing")
     parser.add_argument("--lean-root", default="", help="Path to lean/ directory")
+    parser.add_argument("--pin-head", action="store_true", help="Write the current git HEAD as ref instead of the default branch")
     args = parser.parse_args()
 
     lean_root = Path(args.lean_root).resolve() if args.lean_root else Path(__file__).resolve().parent.parent
     output = lean_root / "docs" / "formalization.json"
-    payload = build_export(lean_root)
+    payload = build_export(lean_root, pin_head=args.pin_head)
     rendered = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
     if args.check:
