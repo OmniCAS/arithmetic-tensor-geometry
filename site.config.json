@@ -6,12 +6,12 @@
   "brand": {
     "zh": {
       "name": "算术张量几何",
-      "subtitle": "谱系与公理 · 张量几何机制 · 数值实验与审计",
+      "subtitle": "一本自下而上的教材",
       "footer": "OmniCAS · 算术张量几何研究库"
     },
     "en": {
       "name": "Arithmetic Tensor Geometry",
-      "subtitle": "Genealogy & Axioms · Tensor Mechanisms · Lab & Audits",
+      "subtitle": "A bottom-up textbook",
       "footer": "OmniCAS · Arithmetic Tensor Geometry Lab"
     }
   },

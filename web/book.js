@@ -220,15 +220,48 @@ function evidenceStripHTML(data) {
   </section>`;
 }
 
+function homeFigure() {
+  const pts = [[60, 196], [250, 214], [138, 44]];
+  const f = [142, 158];
+  const names = ['x₁', 'x₂', 'x₃'];
+  const off = [[-22, 16], [10, 16], [-8, -12]];
+  return `<figure class="home-figure">
+    <svg viewBox="0 0 310 250" role="img" aria-label="${e(tr('三个指标放在平面上的三个点', 'Three indices placed at three points of the plane'))}">
+      <polygon points="${pts.map(q => q.join(',')).join(' ')}" class="hf-tri"/>
+      ${pts.map(q => `<line x1="${q[0]}" y1="${q[1]}" x2="${f[0]}" y2="${f[1]}" class="hf-leg"/>`).join('')}
+      <circle cx="${f[0]}" cy="${f[1]}" r="4" class="hf-centre"/>
+      ${pts.map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="6" class="hf-pt"/><text x="${q[0] + off[i][0]}" y="${q[1] + off[i][1]}" class="hf-label">${names[i]}</text>`).join('')}
+    </svg>
+    <figcaption>${e(tr('把张量的三个指标放到度量空间的三个点上，由放置的形状给张量定价。第 8 章从这里开始。', 'Place the three indices of a tensor at three points of a metric space and price the tensor by the shape of the placement. Chapter 8 starts here.'))}</figcaption>
+  </figure>`;
+}
+
 export function homeHTML(model, data) {
   const h = data.home;
+  const spine = ['prelim', 'euclid', 'arith', 'main', 'frontier'].map(id => model.parts.find(p => p.id === id)).filter(Boolean);
+  const main = model.parts.find(p => p.id === 'main');
+  const range = p => { const a = p.chapters[0].number, b = p.chapters[p.chapters.length - 1].number; return tr(`第 ${a}–${b} 章`, `Chapters ${a}–${b}`); };
   return `<div class="page home">
-    <section class="home-hero">
-      <p class="home-kicker">${e(h.kicker)}</p>
-      <h1>${e(h.title)}</h1>
-      <p class="home-about">${inlineHTML(h.about)}</p>
-      <div class="actions">${h.actions.map(a => `<a class="button${a.primary ? ' primary' : ''}" href="${e(a.href)}">${e(a.label)}</a>`).join('')}</div>
+    <section class="home-hero home-cover">
+      <div class="home-cover-text">
+        <p class="home-kicker">${e(h.kicker)}</p>
+        <h1>${e(h.title)}</h1>
+        <p class="home-about">${inlineHTML(h.about)}</p>
+        <div class="actions">${h.actions.map(a => `<a class="button${a.primary ? ' primary' : ''}" href="${e(a.href)}">${e(a.label)}</a>`).join('')}</div>
+      </div>
+      ${homeFigure()}
     </section>
+    <section class="home-spine-sec">
+      <h2 class="home-title">${e(tr('全书脉络', 'How the book is built'))}</h2>
+      <ol class="home-spine">${spine.map(p => `<li><a href="${e(p.chapters[0].href)}">
+        <span class="hs-range">${e(range(p))}</span>
+        <strong>${e(p.title)}</strong>
+        <span class="hs-intro">${e(p.intro)}</span></a></li>`).join('')}</ol>
+    </section>
+    ${main ? `<section class="home-main-sec">
+      <h2 class="home-title">${e(main.title)}<span class="home-title-note">${e(tr('2026 年预印本，未经同行评审', '2026 preprints, not peer reviewed'))}</span></h2>
+      <div class="home-theorems">${main.chapters.map(ch => `<a class="home-theorem" href="${e(ch.href)}"><span class="ht-num">${e(tr(`第 ${ch.number} 章`, `Chapter ${ch.number}`))}</span><strong>${e(ch.title)}</strong></a>`).join('')}</div>
+    </section>` : ''}
     <section class="home-toc">
       <h2 class="home-title">${e(tr('目录', 'Contents'))}</h2>
       ${model.parts.map(p => `<div class="home-part"><h3>${e(`${p.label} ${p.title}`.trim())}</h3>
