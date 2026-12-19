@@ -8,27 +8,27 @@
     "later": "Assume graduate algebra, linear algebra and real and complex analysis. Read the four steps, then choose one problem. Hodge theory, analytic number theory and period rings enter only where needed.",
     "steps": [
       {
-        "article": "tensor-basics",
+        "article": "tensors",
         "section": 1,
         "task": "Express bilinear rank as restriction and construct a spectral point.",
+        "until": 5
+      },
+      {
+        "article": "placements-prices",
+        "section": 1,
+        "task": "Read the definitions of placement, price and sharing rate, and compute both prices on the triangle.",
         "until": 4
       },
       {
-        "article": "euclidean-cat0",
-        "section": 2,
-        "task": "Use the prices of common and pairwise labels to constrain conversions.",
-        "until": 2
-      },
-      {
-        "article": "local-basics",
+        "article": "valuations",
         "section": 1,
         "task": "Prove the matrix bound and identify what flattening loses.",
         "until": 5
       },
       {
-        "article": "adelic-comparison",
+        "article": "adelic-comparison-theorem",
         "section": 1,
-        "task": "Separate the roles of two-error stability, local functionals and simultaneous comparison.",
+        "task": "Prove the matrix case, see why higher-order tensors need a new theorem, then read the hypotheses of the general comparison theorem.",
         "until": 3
       }
     ],
@@ -48,28 +48,28 @@
     "later": "Use spectrum duality as given. To study the lower bound, return to rectangular multiplication, polynomial multiplication rigidity and trivalent network compression. Skip all arithmetic chapters.",
     "steps": [
       {
-        "article": "tensor-basics",
-        "section": 2,
+        "article": "asymptotic-spectrum",
+        "section": 4,
         "task": "Identify what seven products can establish.",
-        "until": 3
+        "until": 4
       },
       {
-        "article": "tensor-basics",
-        "section": 4,
+        "article": "spectral-flatness",
+        "section": 3,
         "task": "Extend three leaves by a center and compare the two spaces.",
         "until": 4
       },
       {
-        "article": "euclidean-cat0",
-        "section": 3,
+        "article": "omega-nine-fourths",
+        "section": 1,
         "task": "Find the direction in which the contradiction uses the critical price.",
-        "until": 3
+        "until": 4
       },
       {
-        "article": "euclidean-cat0",
-        "section": 4,
+        "article": "exponents-circuits",
+        "section": 1,
         "task": "See what square exponents leave undecided.",
-        "until": 4
+        "until": 1
       }
     ],
     "papers": [
@@ -91,19 +91,19 @@
     "later": "First identify the filtered line in dimension two. For proofs, study mixed Hodge structures, algebraic groups and ℓ-adic representations. The p-adic analogue has a separate proof.",
     "steps": [
       {
-        "article": "period-basics",
+        "article": "period-prelims",
         "section": 1,
         "task": "Compute with log 2 and 2πi and distinguish the two monodromies.",
         "until": 5
       },
       {
-        "article": "adelic-comparison",
+        "article": "adelic-comparison-theorem",
         "section": 4,
         "task": "See why tests must share a pair of embeddings.",
         "until": 4
       },
       {
-        "article": "periods",
+        "article": "period-orbit-theorem",
         "section": 3,
         "task": "Trace vanishing bounds to specialization and the orbit argument.",
         "until": 4
@@ -128,25 +128,25 @@
     "later": "Over the rationals, distinguish oscillation from persistent positive excess. For number fields add prime ideal decomposition, Frobenius and characters. Skip period orbits and Beal.",
     "steps": [
       {
-        "article": "prime-basics",
+        "article": "zeta-l",
         "section": 1,
         "task": "Recover the explicit formula and locate its truncation error.",
         "until": 4
       },
       {
-        "article": "prime-basics",
-        "section": 5,
-        "task": "See what turns an oscillating term into usable excess.",
-        "until": 5
+        "article": "dedekind-erh",
+        "section": 1,
+        "task": "Read the statement and separate the zeta functions it covers from the L-functions it does not.",
+        "until": 1
       },
       {
-        "article": "zeta-and-heights",
+        "article": "dedekind-erh",
         "section": 2,
         "task": "Study multiplicity in a determinant and the role of upper digits.",
         "until": 3
       },
       {
-        "article": "zeta-and-heights",
+        "article": "dedekind-erh",
         "section": 4,
         "task": "Write both bounds and verify they control the same quantity.",
         "until": 4
@@ -166,22 +166,22 @@
     "later": "The projective line suffices for the abc consequence. For Vojta add divisor heights, log canonical bundles and exceptional closed sets. Distinguish existence of a constant, computability and feasibility.",
     "steps": [
       {
-        "article": "local-basics",
-        "section": 1,
+        "article": "valuations",
+        "section": 2,
         "task": "Check the normalization at each place.",
-        "until": 1
+        "until": 2
       },
       {
-        "article": "height-basics",
+        "article": "heights",
         "section": 1,
         "task": "Compute height and truncated count for 1/9.",
-        "until": 3
+        "until": 4
       },
       {
-        "article": "zeta-and-heights",
-        "section": 5,
+        "article": "vojta-abc",
+        "section": 1,
         "task": "Distinguish the inputs to the two arguments.",
-        "until": 5
+        "until": 3
       }
     ],
     "papers": [
@@ -198,10 +198,10 @@
     "later": "Use the spectral height bound as input first. Its proof needs Witt vectors, Fontaine rings and frequency intervals. The 57-bit bound has specific fullness hypotheses.",
     "steps": [
       {
-        "article": "height-basics",
-        "section": 4,
+        "article": "heights",
+        "section": 5,
         "task": "Choose ε from the sum of reciprocal exponents.",
-        "until": 4
+        "until": 5
       },
       {
         "article": "number-theory-bridges",
@@ -210,16 +210,16 @@
         "until": 3
       },
       {
-        "article": "spectral-height",
-        "section": 2,
+        "article": "spectral-height-def",
+        "section": 1,
         "task": "Track repeated factors through the second layer.",
         "until": 4
       },
       {
-        "article": "spectral-height",
-        "section": 5,
+        "article": "beal-theorem",
+        "section": 1,
         "task": "Check the covering hypotheses and separate pairs of cubes.",
-        "until": 6
+        "until": 3
       }
     ],
     "papers": [
@@ -238,22 +238,22 @@
     "later": "First compute defects. Then study modular curves, isogenies and special loci before mixed Shimura varieties. Distinguish a recursive degree bound from enumeration with extra input.",
     "steps": [
       {
-        "article": "period-basics",
-        "section": 3,
-        "task": "Separate loops, orbits and algebraic closure.",
-        "until": 3
-      },
-      {
-        "article": "period-basics",
+        "article": "period-prelims",
         "section": 4,
-        "task": "Locate the filtration and period conditions.",
+        "task": "Separate loops, orbits and algebraic closure.",
         "until": 4
       },
       {
-        "article": "zeta-and-heights",
-        "section": 6,
+        "article": "period-prelims",
+        "section": 5,
+        "task": "Locate the filtration and period conditions.",
+        "until": 5
+      },
+      {
+        "article": "vojta-abc",
+        "section": 5,
         "task": "Recompute the defect in a product of three modular curves.",
-        "until": 6
+        "until": 5
       }
     ],
     "papers": [

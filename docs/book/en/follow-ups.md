@@ -2,7 +2,7 @@
 
 A lookup table can pass every coordinate rank test and still perform almost as poorly as returning zero. To see why, place four indices at the corners of a rectangle.
 
-> Sources checked on 2026-12-16. This chapter distinguishes proposed bounds in external preprints, Lean checks reported by their authors and small calculations repeated here. Each application retains its upstream assumptions. The [introduction](#/read/first-steps) covers the geometric notation.
+> Sources checked on 2026-12-16. This chapter distinguishes proposed bounds in external preprints, Lean checks reported by their authors and small calculations repeated here. Each application retains its upstream assumptions. The [introduction](#/read/introduction) covers the geometric notation.
 
 ## Why a pentagon can beat the maximum cut
 
@@ -75,6 +75,6 @@ Dropping the last two terms leaves $-S_0Y_0^6$, of $S$-weight 1. The carry cance
 
 [Sean Litsey, December 14, Theorem 1.1 and Corollary 1.2](https://hexagonmath.org/2612.01831v1) proposes $\mu(\Gamma(x))\le 2q$ for any rational noninteger $x$ of reduced denominator $q$. The irrationality exponent $\mu$ is the supremum of $w$ such that $0<|\xi-a/b|<b^{-w}$ has infinitely many integer solutions with $b>0$. For example, the manuscript gives the upper bound $\mu(\Gamma(1/3))\le6$. Equality remains a separate question.
 
-Take $\xi=\Gamma(1/3)$. The paper places $\xi^3$ in the [curve-period field](#/read/periods) and invokes the upstream claim that irrational real elements of this field have irrationality exponent 2. For a good approximation $a/b$ to $\xi$, cubing both sides changes the absolute error by at most a bounded factor, while the denominator becomes $b^3$. The original exponent $w$ becomes $w/3$, explaining the bound of 6.
+Take $\xi=\Gamma(1/3)$. The paper places $\xi^3$ in the [curve-period field](#/read/period-orbit-theorem) and invokes the upstream claim that irrational real elements of this field have irrationality exponent 2. For a good approximation $a/b$ to $\xi$, cubing both sides changes the absolute error by at most a bounded factor, while the denominator becomes $b^3$. The original exponent $w$ becomes $w/3$, explaining the bound of 6.
 
 The general argument also invokes upstream [internal Lean results on Gamma values and periods](https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Proofs/PeriodComparison.lean#L314-L324). These need separate scrutiny from the external Comparator targets. The Hexagon record discloses that no part had been checked and understood by a human. We did not independently verify the full proof.

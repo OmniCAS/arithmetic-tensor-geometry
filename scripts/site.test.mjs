@@ -14,8 +14,9 @@ import {renderMarkdown, summarize} from './markdown.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const raw = JSON.parse(await fs.readFile(path.join(root, 'dist/data.json'), 'utf8'));
 const vectors = JSON.parse(await fs.readFile(path.join(root, 'tests/fixtures/atg_vectors.json'), 'utf8'));
-const SEMINAR = ['tensor-basics','local-basics','period-basics','prime-basics','height-basics'];
-const ARTICLES = ['first-steps', 'genealogy', 'euclidean-cat0', 'adelic-comparison', 'number-theory-bridges', 'periods', 'zeta-and-heights', 'spectral-height', 'follow-ups', 'verification-audit'];
+const SEMINAR = ['tensors', 'valuations', 'period-prelims', 'zeta-l', 'heights'];
+const ARTICLES = ['preface', 'introduction', 'asymptotic-spectrum', 'metric-geometry', 'placements-prices', 'euclidean-price-theorem', 'spectral-flatness', 'omega-nine-fourths', 'exponents-circuits', 'tensor-functionals', 'adelic-comparison-theorem', 'two-error-bound', 'spectral-height-def', 'absolute-height-inequality', 'period-orbit-theorem', 'vojta-abc', 'dedekind-erh', 'beal-theorem', 'price-geometry', 'spectrum-applications', 'follow-ups', 'period-applications', 'transcendence-applications', 'l-functions', 'vojta-applications', 'alternative-routes', 'power-equations', 'multiplicities', 'other-fields', 'notation', 'number-theory-bridges', 'genealogy', 'verification-audit', 'claude-line', 'bibliography'];
+const ORDER = ['preface', 'introduction', 'tensors', 'asymptotic-spectrum', 'metric-geometry', 'valuations', 'heights', 'zeta-l', 'period-prelims', 'placements-prices', 'euclidean-price-theorem', 'spectral-flatness', 'omega-nine-fourths', 'exponents-circuits', 'tensor-functionals', 'adelic-comparison-theorem', 'two-error-bound', 'spectral-height-def', 'absolute-height-inequality', 'period-orbit-theorem', 'vojta-abc', 'dedekind-erh', 'beal-theorem', 'price-geometry', 'spectrum-applications', 'follow-ups', 'period-applications', 'transcendence-applications', 'l-functions', 'vojta-applications', 'alternative-routes', 'power-equations', 'multiplicities', 'other-fields', 'mean-width-pricing', 'adelic-smith-comparison', 'spectral-height-beal', 'notation', 'number-theory-bridges', 'genealogy', 'verification-audit', 'claude-line', 'bibliography'];
 const MECHANISMS = ['mean-width-pricing', 'adelic-smith-comparison', 'spectral-height-beal'];
 const text = html => html.replace(/<pre>[\s\S]*?<\/pre>/g, ' ').replace(/<code>[\s\S]*?<\/code>/g, ' ').replace(/<[^>]+>/g, '');
 
@@ -33,14 +34,14 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
         const page = algorithmPageHTML(model, d, id);
         assert.ok(page, `missing ${lang} mechanism ${id}`);
         for (const section of ['diagram', 'math', 'pseudocode', 'steps', 'example', 'io', 'pitfalls', 'sources']) assert.ok(page.html.includes(`id="${section}"`), `${lang}/${id}: no ${section} section`);
-        if (['genealogy','euclidean-cat0','adelic-comparison','number-theory-bridges','verification-audit'].includes(id)) assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: no figure`);
+        if (['genealogy','euclidean-price-theorem','two-error-bound','number-theory-bridges','verification-audit'].includes(id)) assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: no figure`);
         pages[id] = frame(model, page.chapter, page.html, page);
       }
       for (const goal of Object.keys(d.learn)) pages['learn-'+goal] = learnHTML(d,goal).html;
       for (const id of [...SEMINAR,...ARTICLES]) {
         const page = articlePageHTML(model, d, id);
         assert.ok(page && page.chapter, `missing ${lang} article ${id}`);
-        if (['genealogy','euclidean-cat0','adelic-comparison','number-theory-bridges','verification-audit'].includes(id)) assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: chapter has hydrated visual SVG`);
+        if (['genealogy','euclidean-price-theorem','two-error-bound','number-theory-bridges','verification-audit'].includes(id)) assert.ok(page.html.includes('<svg viewBox='), `${lang}/${id}: chapter has hydrated visual SVG`);
         assert.ok(!page.html.includes('data-figure="'), `${lang}/${id}: all figure placeholders hydrated`);
         pages[id] = frame(model, page.chapter, page.html, page);
       }
@@ -48,7 +49,7 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
       assert.equal(articlePageHTML(model, d, 'no-such-page'), null);
 
       assert.ok(pages.home.includes('9/4') && pages.home.includes('hero-map-fig') && pages.home.includes('evidence-strip'));
-      assert.ok(pages.contents.includes('data-map-dag') && pages.index.includes('mini-svg'));
+      assert.ok(pages.contents.includes('map-part-sec') && pages.index.includes('mini-svg'));
       assert.ok(pages['verification-audit'].includes('data-audit-dashboard') && pages['verification-audit'].includes('data-audit-status="partial"') && !pages['verification-audit'].includes('audit-flagged'));
       assert.ok(pages['mean-width-pricing'].includes('9/4 = 2.25'), 'tripod figure states the ratio');
       assert.ok(pages['adelic-smith-comparison'].includes('1.8212'), 'Smith figure shows the total loss');
@@ -79,7 +80,7 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
         }
       }
       // Previous/next navigation covers the whole book in order.
-      assert.deepEqual(model.chapters.map(c => c.ref), [...SEMINAR, ...ARTICLES.slice(0, 4), ...MECHANISMS, ...ARTICLES.slice(4)]);
+      assert.deepEqual(model.chapters.map(c => c.ref), ORDER);
     });
   }
 });

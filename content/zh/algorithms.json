@@ -4,7 +4,7 @@
     "title": "放置张量与凸包平均宽度定价（含 9/4 三脚架）",
     "kind": "张量谱几何",
     "maturity": "来源：OpenAI Family 379 (2026-11-24)",
-    "intuition": "把张量的每个指标摆到欧氏平面或 $\\mathrm{CAT}(0)$ 空间的点位上：点集 $S$ 共享 1 比特的几何价格等于凸包半周长 $W(S)$；在欧氏平直里“三角形周长 / 三点共享率”恒为 2，到了单位臂三脚架的临界配置才是 9/4。",
+    "intuition": "把张量的每个指标摆到欧氏平面的点位上：点集 $S$ 共享 1 比特的几何价格等于凸包半周长 $W(S)$；在欧氏平直里“三角形周长 / 三点共享率”恒为 2，到了 $\\mathrm{CAT}(0)$ 空间中单位臂三脚架的临界配置才是 9/4。",
     "input": "平面点集 $S = \\{x_1, \\dots, x_r\\} \\subset \\mathbb{R}^2$ 及共享标签维数 $q \\ge 1$",
     "output": "凸包周长 $P$、归一化平均宽度 $W(S) = P/2$、共享标签价格 $W(S) \\log_2 q$ 与成对导线总长",
     "conditions": "欧氏定价对任意域与任意有限点集成立；9/4 的比值属于非欧的单位臂三脚架，且论文中是条件式陈述（若共享率为 8/3），本页只复算其算术。",
@@ -30,7 +30,7 @@
       },
       {
         "title": "计算半周长 W(S)",
-        "body": "线段取长度，多边形取凸包周长一半；这是平面上唯一的相容欧氏谱定价。"
+        "body": "线段取长度，多边形取凸包周长一半；任何相容的平面欧氏谱定价都给共享标签这个值。"
       },
       {
         "title": "比较共享标签与导线组",
@@ -134,7 +134,7 @@
     "title": "Fontaine 两层局部探测与 Beal 谱高度界",
     "kind": "绝对谱高度与丢番图",
     "maturity": "来源：OpenAI Family 385 (2026-12-14)",
-    "intuition": "在 Fontaine 的 $p$-adic 周期环 $A_{\\mathrm{inf}}$ 里对代数数做一阶算术提升 $\\partial t$，得到两层局部量 $(c_v, d_v)$：普通一次零点（$m = 1$）的贡献为零，高次幂（$m \\ge 2$）才贡献正值。Beal 论文据此对至少两项为 4-full 的本原 3-full 和得到 $M < 2^{57}$。",
+    "intuition": "在 Fontaine 的 $p$-adic 周期环 $A_{\\mathrm{inf}}$ 里对代数数做一阶算术提升 $\\partial t$，得到两层局部量 $(c_v, d_v)$：普通一次零点（$m = 1$）的贡献为零，高次幂（$m \\ge 2$）才贡献正值。Beal 论文据此对至少两项在素数 3 之外为 4-full 的本原 3-full 和得到 $M < 2^{57}$。",
     "input": "非分歧素数 $p$、零点/极点重数 $m \\ge 0$ 与参数 $T > 1$（或互素正整数和 $a + b = c$）",
     "output": "两层局部量 $(c_v, d_v)$、Theorem 1.1 局部贡献 $b_T(c_v, d_v)$ 以及 $abc$ 根基比值与质量",
     "conditions": "非分歧处写 $t_v=p^m u$，$u$ 为单位。分歧处允许负贡献，例如奇素数 $p$ 和 $t^2=p$ 给出 $d_v=-(\\ln p)/2$。",
@@ -149,7 +149,7 @@
       {
         "label": "射影直线两层谱高度不等式（Theorem 1.1）",
         "formula": "b_T(c, d) = d - \\frac{(\\max(0, \\sqrt{T \\max(0, d)} - \\sqrt{2c - d}))^2}{T - 1}, \\qquad \\sum_v n_v b_2(c_v, d_v) < 2 h_2(x) - 0.8588",
-        "explanation": "已对照原文定理 1.1。这里 $x$ 是非有理代数数，$n_v$ 是归一化局部次数。Beal 第 3、4 节使用的是更一般的定理 3.3 和 EMW 定理 6.6 的区间乘积公式，见[推导路线](#/read/spectral-height)。"
+        "explanation": "已对照原文定理 1.1。这里 $x$ 是非有理代数数，$n_v$ 是归一化局部次数。Beal 第 3、4 节使用的是更一般的定理 3.3，EMW 定理 6.6 的区间乘积公式经由它进入证明，见[推导路线](#/read/beal-theorem)。"
       }
     ],
     "pseudocode": "function unramified_two_layers(p, m, T=2):\n  c = m * ln(p)\n  if m == 0: d = 0\n  elif m % p != 0: d = (m - 1) * ln(p)\n  else: d = m * ln(p)\n  gap = max(0, sqrt(T * max(0, d)) - sqrt(2*c - d))\n  return (c, d, d - gap^2 / (T - 1))",
@@ -183,7 +183,7 @@
       "verification": "数值由 `atglab/spectral_height.py` 生成并写入 `tests/fixtures/atg_vectors.json`，Python 与浏览器两套实现都对它回放；`tests/test_atglab.py` 另验证了论文引用的 3-full 例子 $919^3 - 271^3 = 2^3 \\cdot 3^5 \\cdot 73^3$。"
     },
     "pitfalls": [
-      "据 `openai/math` 的 `lean/docs/385.md`，Beal 猜想的 Lean 证明（MIT 审计口径：925 个模块、176,218 行）与第一篇论文的证明不同，且形式化不覆盖另外三篇论文的主要结果；那 6 行 Lean 代码只是由 Beal 推出费马大定理的推论。",
+      "据 `openai/math` 的 `lean/docs/385.md`，Beal 猜想的 Lean 证明（MIT 审计口径：Beal 模块连同依赖 924 个模块、176,178 行，加上费马大定理共 925 个模块、176,218 行）与第一篇论文的证明不同，且形式化不覆盖另外三篇论文的主要结果；其中 `FermatLastTheorem.lean` 的几行代码只是由 Beal 推出费马大定理的推论。",
       "分歧素数处（例如奇素数 $p$ 和 $t^2 = p$）一阶提升会带分母，$d_v = -(\\ln p)/2$ 为负；不等式保留这部分负贡献。",
       "$M < 2^{57}$ 只针对“至少两项为 4-full（素数 3 除外）”的本原 3-full 和；三项都只是 3-full 时，论文给出的是带 $P(T)$ 幂次的界，例如 $M < 2^{65} P(T_i T_j)^{37500/5027}$。"
     ],

@@ -55,7 +55,7 @@ export function papersHTML(data, id, params) {
       <p class="home-kicker">OpenAI / math · ${checkedAt} · ${out(base+'/history.md',tr('发布记录','Release history'))}</p>
       <h1>${tr('算术张量几何的论文脉络','The papers behind arithmetic tensor geometry')}</h1>
       <p>${tr('12 月 12 日发布的 12 篇分为三组。可先读 382 的前两篇，再看周期、丢番图和素数三种应用。12 月 14 日的 385 把比较推广到所有尺度，11 月的 379 解释几何从何而来。','The 12 December release has three groups. Start with the first two papers in 382, then follow periods, heights or primes. The 14 December papers extend comparison to all scales. The November papers explain the geometry.')}</p>
-      <p class="quiet">${tr('以下为预印本主张。日期按发布记录，编号的后缀按各组原始目录排列。','Claims from preprints. Dates follow the release history. Suffixes follow the source lists.')} <a href="#/read/first-steps">${tr('从例子读起','Start with an example')}</a> · <a href="#/read/follow-ups">${tr('后续研究','Follow-up research')}</a> · <a href="#/read/verification-audit">${tr('核验范围','Audit scope')}</a></p>
+      <p class="quiet">${tr('以下为预印本主张。日期按发布记录，编号的后缀按各组原始目录排列。','Claims from preprints. Dates follow the release history. Suffixes follow the source lists.')} <a href="#/read/introduction">${tr('从例子读起','Start with an example')}</a> · <a href="#/read/follow-ups">${tr('后续研究','Follow-up research')}</a> · <a href="#/read/verification-audit">${tr('核验范围','Audit scope')}</a></p>
     </header>${nav}
     <form class="paper-search" data-filter="/papers">
       <input name="q" type="search" value="${e(q)}" placeholder="${tr('查问题、定理或编号','Find by question, theorem or number')}" aria-label="${tr('检索论文','Find papers')}">

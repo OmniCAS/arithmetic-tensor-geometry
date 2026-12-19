@@ -121,18 +121,20 @@ function notationCardHTML(entries) {
 export function bookModel(data) {
   const en = isEn();
   const parts = [], chapters = [];
-  let num = 0;
-  data.book.parts.forEach((src, idx) => {
+  let num = 0, pnum = 0, anum = 0, lnum = 0;
+  data.book.parts.forEach(src => {
+    const front = src.id === 'front', app = src.id === 'appendix', lab = src.id === 'lab';
+    const idx = front || app || lab ? -1 : pnum++;
     const part = {
       id: src.id, title: src.title, intro: src.intro, href: `#/part/${src.id}`,
-      label: en ? `Part ${ROMANS[idx] ?? idx + 1}` : `第${ORDINALS[idx] ?? idx + 1}部分`,
+      label: front || app || lab ? '' : en ? `Part ${ROMANS[idx] ?? idx + 1}` : `第${ORDINALS[idx] ?? idx + 1}部分`,
       chapters: [],
     };
     for (const item of src.chapters) {
-      const n = String(++num);
+      const n = front ? '' : app ? String.fromCharCode(65 + anum++) : lab ? String(++lnum) : String(++num);
       const ch = {
         kind: item.kind, ref: item.ref, title: item.title, part, number: n,
-        label: en ? `Chapter ${n}` : `第 ${n} 章`,
+        label: front ? '' : app ? (en ? `Appendix ${n}` : `附录 ${n}`) : lab ? (en ? `Experiment ${n}` : `实验 ${n}`) : en ? `Chapter ${n}` : `第 ${n} 章`,
         href: item.kind === 'algorithm' ? `#/algorithm/${item.ref}` : `#/read/${item.ref}`,
       };
       part.chapters.push(ch);
@@ -158,9 +160,9 @@ const numbered = ch => `<span class="book-num">${e(ch.number)}</span><span>${e(c
 
 export function frame(model, current, body, {aside = '', wide = false, noToc = false} = {}) {
   if (noToc) return `<div class="page book-layout wide no-toc"><div class="book-main"><div class="book-body">${body}</div></div></div>`;
-  const toc = `<nav class="book-toc" aria-label="${e(tr('知识地图', 'Knowledge Map'))}">
+  const toc = `<nav class="book-toc" aria-label="${e(tr('目录', 'Contents'))}">
     <a class="book-toc-intro" href="#/learn">${tr('学习路线','Study paths')} →</a>
-    <a class="book-toc-intro${current === 'contents' ? ' current' : ''}" href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a>
+    <a class="book-toc-intro${current === 'contents' ? ' current' : ''}" href="#/contents">${e(tr('目录', 'Contents'))}</a>
     ${model.parts.map(p => `<details class="book-part" open>
       <summary><a href="${e(p.href)}">${e(`${p.label} ${p.title}`)}</a></summary>
       <ol>${p.chapters.map(ch => `<li><a href="${e(ch.href)}"${ch === current ? ' class="current" aria-current="page"' : ''}>${numbered(ch)}</a></li>`).join('')}</ol>
@@ -168,7 +170,7 @@ export function frame(model, current, body, {aside = '', wide = false, noToc = f
   </nav>`;
   return `<div class="page book-layout${wide || !aside ? ' wide' : ''}">
     <aside class="book-left">${toc}</aside>
-    <div class="book-main"><button type="button" class="book-toc-button" data-book-toc aria-expanded="false">☰ ${e(tr('知识地图', 'Knowledge Map'))}</button><div class="book-body">${body}</div></div>
+    <div class="book-main"><button type="button" class="book-toc-button" data-book-toc aria-expanded="false">☰ ${e(tr('目录', 'Contents'))}</button><div class="book-body">${body}</div></div>
     ${aside && !wide ? `<aside class="book-right">${aside}</aside>` : ''}
   </div>`;
 }
@@ -206,9 +208,11 @@ function evidenceStripHTML(data) {
   const auditItems = data.audits?.items || [];
   const passAudits = auditItems.filter(i => i.status === 'pass').length;
   const partial = auditItems.filter(i => i.status === 'partial').length;
+  const own = auditItems.filter(i => i.id.startsWith('mit-') && i.id !== 'mit-alpoge-claude');
+  const ownPass = own.filter(i => i.status === 'pass').length;
   const cells = [
     {k: tr('1. 数学状态', '1. Math Status'), v: tr('2026.11–12 预印本（未同行评审）', 'Nov–Dec 2026 preprints (unrefereed)'), tone: 'neutral', href: '#/read/genealogy'},
-    {k: tr('2. MIT 外部审计', '2. MIT Audits'), v: tr(`${passAudits} 页总评通过 · ${partial} 项部分完成`, `${passAudits} pass · ${partial} partial`), tone: 'warn', href: '#/read/verification-audit'},
+    {k: tr('2. MIT 外部审计', '2. MIT Audits'), v: tr(`OpenAI ${own.length} 份：${ownPass} 通过 · ${partial} 部分完成；对照 ${passAudits - ownPass} 份通过`, `OpenAI ${own.length}: ${ownPass} pass · ${partial} partial; comparison ${passAudits - ownPass} pass`), tone: 'warn', href: '#/read/verification-audit'},
     {k: tr('3. 本地 Lean 4', '3. Local Lean 4'), v: tr(`${localStated} 条 stated（0 本地证明）`, `${localStated} stated (0 proved locally)`), tone: 'neutral', href: '#/algorithm/spectral-height-beal'},
     {k: tr('4. 数值核验', '4. Numerics'), v: tr('atglab ↔ 浏览器 62 组向量对齐', 'atglab ↔ Browser 62 shared vectors'), tone: 'ok', href: '#/lab'},
   ];
@@ -229,7 +233,6 @@ export function homeHTML(model, data) {
       <div class="actions">${h.actions.map(a => `<a class="button${a.primary ? ' primary' : ''}" href="${e(a.href)}">${e(a.label)}</a>`).join('')}</div>
       ${evidenceStripHTML(data)}
     </section>
-    ${recentResearchHTML(data, true)}
     <section>
       <h2 class="home-title">${e(h.doorsTitle)}</h2>
       <div class="home-doors">${h.doors.map(d => `<a class="home-door" href="${e(d.href)}"><span class="home-door-label">${e(d.label)}</span><strong>${e(d.title)}</strong><span class="home-door-text">${e(d.text)}</span><span class="door-arrow">${e(tr('进入板块 →', 'Open section →'))}</span></a>`).join('')}</div>
@@ -249,11 +252,9 @@ export function homeHTML(model, data) {
 export function contentsHTML(model, data) {
   const figCountOf = art => ((art?.html || '').match(/data-figure="/g) || []).length;
   return `<header class="chapter-head">
-      <h1>${e(tr('知识地图', 'Knowledge Map'))}</h1>
-      <p class="chapter-lead">${e(tr('专题讲义按需选读。想了解全貌，先看谱系。想读具体的猜想，从学习路线进入，按问题补足先修知识。', 'Use the background lectures as needed. Read the genealogy for an overview or choose a study path for the prerequisites of a particular conjecture.'))}</p>
+      <h1>${e(tr('目录', 'Contents'))}</h1>
+      <p class="chapter-lead">${e(tr('全书按依赖顺序排列：预备知识、欧氏张量几何、算术张量几何、四个主定理、前沿文献、附录。每章下面列出它的各节。', 'The book is ordered by dependency: preliminaries, Euclidean tensor geometry, arithmetic tensor geometry, the four main theorems, the frontier, appendices. The sections of each chapter are listed under it.'))}</p>
     </header>
-    <div class="actions"><a href="#/learn" class="button primary">${tr("按问题选路线","Choose a study path")}</a><a href="#/read/first-steps" class="button">${tr('从一个例子开始','Start with an example')}</a><a href="#/papers" class="button">${tr('逐篇导读','Paper guides')}</a><a href="#/read/follow-ups" class="button">${tr('后续研究','Follow-ups')}</a></div>
-    ${knowledgeMapDAGHTML(model)}
     ${model.parts.map(p => `<section id="part-${e(p.id)}" class="map-part-sec">
       <div class="map-part-head">
         <h2>${e(`${p.label} ${p.title}`)}</h2>
@@ -266,7 +267,7 @@ export function contentsHTML(model, data) {
         const art = !isAlg ? data.articles.find(a => a.id === ch.ref) : null;
         const desc = isAlg ? (alg?.intuition || '') : (art?.summary || '');
         const figs = isAlg ? 1 : figCountOf(art);
-        const typeLbl = isAlg ? tr('核心机制', 'Mechanism') : ch.ref === 'verification-audit' ? tr('审计与证据', 'Audit') : tr('理论章', 'Chapter');
+        const typeLbl = isAlg ? tr('核心机制', 'Mechanism') : ch.ref === 'verification-audit' ? tr('审计与证据', 'Audit') : tr('章', 'Chapter');
         return `<a class="card-link map-card" href="${e(ch.href)}">
           <div class="card-top-row">
             <span class="quiet">${e(ch.label)}</span>
@@ -277,7 +278,7 @@ export function contentsHTML(model, data) {
             </div>
           </div>
           <h3>${e(ch.title)}</h3>
-          <p>${inlineHTML(desc)}</p>
+          <p>${isAlg ? inlineHTML(desc) : inlineHTML((art?.toc || []).filter(t => t.level === 2).map(t => t.title).join(' · '))}</p>
         </a>`;
       }).join('')}</div>
     </section>`).join('')}`;
@@ -353,7 +354,7 @@ export function algorithmPageHTML(model, data, id) {
   const stepLen = alg.example?.walkthrough?.length || 0;
 
   const html = `<header class="chapter-head">
-      <div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch.part.title)}</div>
+      <div class="crumbs"><a href="#/contents">${e(tr('目录', 'Contents'))}</a> › ${e(ch.part.title)}</div>
       <h1><span class="book-num">${e(ch.number)}</span>${e(alg.title)}</h1>
       <div class="badges"><span class="badge">${e(alg.kind)}</span><span class="badge" title="${e(tr('一手来源（不是验证状态）', 'Primary source (not a verification status)'))}">${e(alg.maturity)}</span></div>
       <p class="chapter-lead">${inlineHTML(alg.intuition)}</p>
@@ -415,7 +416,7 @@ export function articlePageHTML(model, data, id, params = new URLSearchParams())
     + relatedAside;
 
   return {
-    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('知识地图', 'Knowledge Map'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header>${pathInfo.bar}<details class="mobile-sections"><summary>${tr("本章目录","On this page")}</summary>${sectionNav}</details>${id === 'follow-ups' ? recentResearchHTML(data) : ''}<article class="prose">${body}</article>${pathInfo.before ? "" : pathInfo.footer}${readingList(data, id)}${ch ? pagerHTML(model, ch) : ''}`,
+    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('目录', 'Contents'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header>${pathInfo.bar}<details class="mobile-sections"><summary>${tr("本章目录","On this page")}</summary>${sectionNav}</details><article class="prose">${body}</article>${pathInfo.before ? "" : pathInfo.footer}${readingList(data, id)}${ch ? pagerHTML(model, ch) : ''}`,
     aside, chapter: ch, title: ch ? `${ch.label} ${ch.title}` : art.title,
   };
 }

@@ -2,68 +2,221 @@
   "title": "Arithmetic Tensor Geometry Map",
   "parts": [
     {
-      "id": "seminar",
-      "title": "Background lectures",
-      "intro": "Read the first two for shared methods. Choose among periods, primes and heights for the remaining lectures.",
+      "id": "front",
+      "title": "Front matter",
+      "intro": "What the book covers and how to read it; what arithmetic tensor geometry is.",
       "chapters": [
         {
           "kind": "article",
-          "ref": "tensor-basics",
-          "title": "From bilinear algorithms to the asymptotic spectrum"
+          "ref": "preface",
+          "title": "Preface"
         },
         {
           "kind": "article",
-          "ref": "local-basics",
-          "title": "From the product formula to local loss"
-        },
-        {
-          "kind": "article",
-          "ref": "period-basics",
-          "title": "Periods and monodromy through two logarithms"
-        },
-        {
-          "kind": "article",
-          "ref": "prime-basics",
-          "title": "From the logarithmic derivative of ζ to a prime excess"
-        },
-        {
-          "kind": "article",
-          "ref": "height-basics",
-          "title": "Heights for abc and Beal, starting with one fraction"
+          "ref": "introduction",
+          "title": "Introduction: what is arithmetic tensor geometry"
         }
       ]
     },
     {
-      "id": "foundations",
-      "title": "Genealogy & Core Axioms",
-      "intro": "Begin with an example, then trace spectral points, geometric prices and global comparison.",
+      "id": "prelim",
+      "title": "Preliminaries",
+      "intro": "The classical definitions and theorems used later; no 2026 results.",
       "chapters": [
         {
           "kind": "article",
-          "ref": "first-steps",
-          "title": "From one shared bit to all primes"
+          "ref": "tensors",
+          "title": "Tensors: rank, restriction, direct sum and Kronecker product"
         },
         {
           "kind": "article",
-          "ref": "genealogy",
-          "title": "Genealogy & Originality: From Strassen's Spectrum to ATG"
+          "ref": "asymptotic-spectrum",
+          "title": "The asymptotic spectrum"
         },
         {
           "kind": "article",
-          "ref": "euclidean-cat0",
-          "title": "Euclidean Tensor Geometry & CAT(0) Spaces"
+          "ref": "metric-geometry",
+          "title": "Metrics and convex geometry"
         },
         {
           "kind": "article",
-          "ref": "adelic-comparison",
-          "title": "Two-Error Stability, Adelic Comparison & Hodge Filtrations"
+          "ref": "valuations",
+          "title": "Valuations and adeles"
+        },
+        {
+          "kind": "article",
+          "ref": "heights",
+          "title": "Heights"
+        },
+        {
+          "kind": "article",
+          "ref": "zeta-l",
+          "title": "Zeta functions and L-functions"
+        },
+        {
+          "kind": "article",
+          "ref": "period-prelims",
+          "title": "Periods"
         }
       ]
     },
     {
-      "id": "mechanisms",
-      "title": "Core Mechanisms & Calculators",
-      "intro": "Each mechanism includes a concrete geometric/numerical SVG diagram, formulas, pseudocode, worked example verified by atglab/, and interactive lab preset.",
+      "id": "euclid",
+      "title": "Euclidean tensor geometry",
+      "intro": "Pricing tensors by placing their indices in a metric space, leading to the matrix multiplication exponent.",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "placements-prices",
+          "title": "Placements and prices"
+        },
+        {
+          "kind": "article",
+          "ref": "euclidean-price-theorem",
+          "title": "The Euclidean price theorem"
+        },
+        {
+          "kind": "article",
+          "ref": "spectral-flatness",
+          "title": "Spectral flatness and the tripod"
+        },
+        {
+          "kind": "article",
+          "ref": "omega-nine-fourths",
+          "title": "The matrix multiplication exponent equals 9/4"
+        },
+        {
+          "kind": "article",
+          "ref": "exponents-circuits",
+          "title": "Other exponents and circuit lower bounds"
+        }
+      ]
+    },
+    {
+      "id": "arith",
+      "title": "Arithmetic tensor geometry",
+      "intro": "Measuring the loss of a tensor at each prime and combining the losses into one inequality.",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "tensor-functionals",
+          "title": "Tensor functionals and local loss"
+        },
+        {
+          "kind": "article",
+          "ref": "adelic-comparison-theorem",
+          "title": "The simultaneous adelic comparison theorem"
+        },
+        {
+          "kind": "article",
+          "ref": "two-error-bound",
+          "title": "The two-error bound"
+        },
+        {
+          "kind": "article",
+          "ref": "spectral-height-def",
+          "title": "Two-layer local quantities and spectral height"
+        },
+        {
+          "kind": "article",
+          "ref": "absolute-height-inequality",
+          "title": "The absolute spectral height inequality"
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "title": "The four main theorems",
+      "intro": "The four number-theoretic theorems derived from the comparison theorems.",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "period-orbit-theorem",
+          "title": "The period orbit theorem and Schanuel-type results"
+        },
+        {
+          "kind": "article",
+          "ref": "vojta-abc",
+          "title": "The effective truncated Vojta inequality and abc"
+        },
+        {
+          "kind": "article",
+          "ref": "dedekind-erh",
+          "title": "The extended Riemann hypothesis for Dedekind zeta functions"
+        },
+        {
+          "kind": "article",
+          "ref": "beal-theorem",
+          "title": "The Beal theorem and powerful numbers"
+        }
+      ]
+    },
+    {
+      "id": "frontier",
+      "title": "Frontier",
+      "intro": "Later works that take the main theorems as premises, one section per work.",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "price-geometry",
+          "title": "The geometry of prices: realizable metrics and sharing rates"
+        },
+        {
+          "kind": "article",
+          "ref": "spectrum-applications",
+          "title": "Applications of the asymptotic spectrum: algorithms, quantum states and graphs"
+        },
+        {
+          "kind": "article",
+          "ref": "follow-ups",
+          "title": "Topics: graph tensors, retrieval width and two hand computations"
+        },
+        {
+          "kind": "article",
+          "ref": "period-applications",
+          "title": "Applications of period orbits"
+        },
+        {
+          "kind": "article",
+          "ref": "transcendence-applications",
+          "title": "Transcendence and irrationality measures"
+        },
+        {
+          "kind": "article",
+          "ref": "l-functions",
+          "title": "Hecke and Artin L-functions"
+        },
+        {
+          "kind": "article",
+          "ref": "vojta-applications",
+          "title": "Applications of the truncated Vojta inequality"
+        },
+        {
+          "kind": "article",
+          "ref": "alternative-routes",
+          "title": "Alternative proofs and conditional routes"
+        },
+        {
+          "kind": "article",
+          "ref": "power-equations",
+          "title": "Equations in perfect powers"
+        },
+        {
+          "kind": "article",
+          "ref": "multiplicities",
+          "title": "Multiplicities of prime factors and powerful numbers"
+        },
+        {
+          "kind": "article",
+          "ref": "other-fields",
+          "title": "Tensor prices in other fields"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "title": "Experiments",
+      "intro": "Outside the main text: pages for hands-on computation, each tied to a chapter.",
       "chapters": [
         {
           "kind": "algorithm",
@@ -83,39 +236,39 @@
       ]
     },
     {
-      "id": "applications",
-      "title": "Number theory, follow-ups and checks",
-      "intro": "Follow periods, primes and powers from shared tools to distinct results, extensions and formal checks.",
+      "id": "appendix",
+      "title": "Appendices",
+      "intro": "Mechanism pages, dependencies, verification status, a parallel line of work and the bibliography.",
       "chapters": [
         {
           "kind": "article",
+          "ref": "notation",
+          "title": "Notation and terminology"
+        },
+        {
+          "kind": "article",
           "ref": "number-theory-bridges",
-          "title": "Four Number-Theory Families & Concurrent Routes"
+          "title": "How the groups of theorems depend on one another"
         },
         {
           "kind": "article",
-          "ref": "periods",
-          "title": "From period matrices to Schanuel and odd zeta values"
-        },
-        {
-          "kind": "article",
-          "ref": "zeta-and-heights",
-          "title": "Prime multiplicities, zeta zeros and height bounds"
-        },
-        {
-          "kind": "article",
-          "ref": "spectral-height",
-          "title": "From spectral heights to Beal and gaps between powerful numbers"
-        },
-        {
-          "kind": "article",
-          "ref": "follow-ups",
-          "title": "Follow-up research and independent readings"
+          "ref": "genealogy",
+          "title": "Genealogy & Originality: From Strassen's Spectrum to ATG"
         },
         {
           "kind": "article",
           "ref": "verification-audit",
           "title": "Four-Dimensional Evidence & MIT Multi-Kernel Lean 4 Audits"
+        },
+        {
+          "kind": "article",
+          "ref": "claude-line",
+          "title": "Another line: Lean statements and metric pricing"
+        },
+        {
+          "kind": "article",
+          "ref": "bibliography",
+          "title": "Bibliography"
         }
       ]
     }

@@ -238,12 +238,12 @@ export function homeArchitectureHTML() {
       </a>
 
       <!-- Center nodes (ATG Engine) -->
-      <a href="#/read/euclidean-cat0" class="svg-node">
+      <a href="#/read/euclidean-price-theorem" class="svg-node">
         <rect x="268" y="46" width="232" height="52" rx="7" class="tile-1"/>
         <text x="384" y="68" text-anchor="middle" class="tile-lbl">${e(tr('欧氏 / CAT(0) 张量谱几何', 'Euclidean / CAT(0) Geometry'))}</text>
         <text x="384" y="86" text-anchor="middle" class="dim-txt">${e(tr('379 · 平均宽度 W(S) · 三脚架 9/4', '379 · Mean Width W(S) · Tripod 9/4'))}</text>
       </a>
-      <a href="#/read/adelic-comparison" class="svg-node">
+      <a href="#/read/adelic-comparison-theorem" class="svg-node">
         <rect x="268" y="108" width="232" height="52" rx="7" class="tile-1"/>
         <text x="384" y="130" text-anchor="middle" class="tile-lbl">${e(tr('双误差稳定性与同时阿代尔比较', 'Two-Error & Simultaneous Adelic'))}</text>
         <text x="384" y="148" text-anchor="middle" class="dim-txt">Y<tspan baseline-shift="super" font-size="9">⊗n</tspan> = Z + G + L · soft_w · ${e(tr('Smith 原型', 'Smith'))}</text>
@@ -255,19 +255,19 @@ export function homeArchitectureHTML() {
       </a>
 
       <!-- Right nodes (4 Families) -->
-      <a href="#/read/periods" class="svg-node">
+      <a href="#/read/period-orbit-theorem" class="svg-node">
         <rect x="548" y="46" width="210" height="38" rx="7" class="tile-2"/>
         <text x="653" y="69" text-anchor="middle" class="tile-sub">${e(tr('382 · Schanuel / 周期 / Leopoldt', '382 · Schanuel / Periods / Leopoldt'))}</text>
       </a>
-      <a href="#/read/zeta-and-heights" class="svg-node">
+      <a href="#/read/dedekind-erh" class="svg-node">
         <rect x="548" y="92" width="210" height="38" rx="7" class="tile-2"/>
         <text x="653" y="115" text-anchor="middle" class="tile-sub">${e(tr('383 · abc / Vojta / Zilber–Pink', '383 · abc / Vojta / Zilber–Pink'))}</text>
       </a>
-      <a href="#/read/zeta-and-heights" class="svg-node">
+      <a href="#/read/dedekind-erh" class="svg-node">
         <rect x="548" y="138" width="210" height="38" rx="7" class="tile-2"/>
         <text x="653" y="161" text-anchor="middle" class="tile-sub">${e(tr('384 · ERH / RH / GRH', '384 · ERH / RH / GRH'))}</text>
       </a>
-      <a href="#/read/spectral-height" class="svg-node">
+      <a href="#/read/beal-theorem" class="svg-node">
         <rect x="548" y="184" width="210" height="38" rx="7" class="tile-3"/>
         <text x="653" y="207" text-anchor="middle" class="tile-sub">${e(tr('385 · Beal / FLT / EMW', '385 · Beal / FLT / EMW'))}</text>
       </a>
@@ -291,8 +291,8 @@ export function homeArchitectureHTML() {
 export function knowledgeMapDAGHTML() {
   const nodes = [
     {id: 'genealogy', col: 0, y: 58, domain: 'foundation', cls: 'cell-mid', href: '#/read/genealogy', label: tr('谱系与原创性', 'Genealogy & Originality'), sub: tr('经典工具与新构造', 'Classical and new tools')},
-    {id: 'euclidean', col: 1, y: 40, domain: 'geometry', cls: 'tile-1', href: '#/read/euclidean-cat0', label: tr('欧氏与 CAT(0) 几何', 'Euclidean & CAT(0)'), sub: tr('W(S) · ω = 9/4 · 矩形指数', 'W(S) · ω = 9/4 · Rect exp')},
-    {id: 'adelic', col: 1, y: 124, domain: 'arithmetic', cls: 'tile-1', href: '#/read/adelic-comparison', label: tr('双误差与阿代尔比较', 'Two-Error & Adelic'), sub: tr('双误差分解 · soft_w · Hodge', 'Two-error · soft_w · Hodge')},
+    {id: 'euclidean', col: 1, y: 40, domain: 'geometry', cls: 'tile-1', href: '#/read/euclidean-price-theorem', label: tr('欧氏与 CAT(0) 几何', 'Euclidean & CAT(0)'), sub: tr('W(S) · ω = 9/4 · 矩形指数', 'W(S) · ω = 9/4 · Rect exp')},
+    {id: 'adelic', col: 1, y: 124, domain: 'arithmetic', cls: 'tile-1', href: '#/read/adelic-comparison-theorem', label: tr('双误差与阿代尔比较', 'Two-Error & Adelic'), sub: tr('双误差分解 · soft_w · Hodge', 'Two-error · soft_w · Hodge')},
     {id: 'm-mean', col: 2, y: 28, domain: 'geometry', cls: 'tile-2', href: '#/algorithm/mean-width-pricing', label: tr('机制：平均宽度定价', 'Mech: Mean-Width'), sub: tr('半周长 · 临界三脚架 8/3', 'Half-perimeter · Tripod 8/3')},
     {id: 'm-smith', col: 2, y: 98, domain: 'arithmetic', cls: 'tile-2', href: '#/algorithm/adelic-smith-comparison', label: tr('机制：Smith 降秩比较', 'Mech: Smith Adelic'), sub: tr('四级初等证明链 · 逐素数', '4-step chain · Prime-by-prime')},
     {id: 'm-beal', col: 2, y: 168, domain: 'arithmetic', cls: 'tile-3', href: '#/algorithm/spectral-height-beal', label: tr('机制：两层探测与 Beal', 'Mech: Two-Layer & Beal'), sub: tr('(c_v, d_v) · b_T · 3-full', '(c_v, d_v) · b_T · 3-full')},
@@ -556,12 +556,12 @@ function figFourFamilies() {
           <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--edge)"/>
         </marker>
       </defs>
-      <a href="#/read/euclidean-cat0" class="svg-node">
+      <a href="#/read/euclidean-price-theorem" class="svg-node">
         <rect x="14" y="42" width="146" height="62" rx="8" class="tile-1"/>
         <text x="87" y="68" text-anchor="middle" class="tile-lbl">Family 379</text>
         <text x="87" y="88" text-anchor="middle" class="dim-txt">${e(tr('欧氏 / CAT(0)', 'Euclidean / CAT(0)'))}</text>
       </a>
-      <a href="#/read/adelic-comparison" class="svg-node">
+      <a href="#/read/adelic-comparison-theorem" class="svg-node">
         <rect x="14" y="130" width="146" height="66" rx="8" class="tile-1"/>
         <text x="87" y="158" text-anchor="middle" class="tile-lbl">${e(tr('ATG 核心引擎', 'ATG Core Engine'))}</text>
         <text x="87" y="178" text-anchor="middle" class="dim-txt">${e(tr('双误差 · 阿代尔比较', 'Two-Error · Adelic'))}</text>
@@ -569,10 +569,10 @@ function figFourFamilies() {
       <line x1="87" y1="104" x2="87" y2="128" stroke="var(--edge)" stroke-width="1.6" marker-end="url(#fam-arr)"/>
 
       ${[
-        {y: 16, f: '382', name: tr('周期与超越（8 篇）', 'Periods & Transcendence (8)'), desc: tr('Hodge 传输 · Schanuel · 奇数 ζ · Leopoldt', 'Hodge transport · Schanuel · odd ζ'), cls: 'tile-2', href: '#/read/periods'},
-        {y: 70, f: '383', name: tr('丢番图高度（3 篇）', 'Diophantine Heights (3)'), desc: tr('有效 abc · Vojta · Bombieri–Lang · Zilber–Pink', 'Effective abc · Vojta · Zilber–Pink'), cls: 'tile-2', href: '#/read/zeta-and-heights'},
-        {y: 124, f: '384', name: tr('扩展黎曼猜想（1 篇）', 'Extended RH (1)'), desc: tr('张量版 Stepanov–Bombieri · Dedekind ζ', 'Tensor Stepanov–Bombieri · Dedekind ζ'), cls: 'tile-2', href: '#/read/zeta-and-heights'},
-        {y: 178, f: '385', name: tr('Beal 与强幂数（4 篇）', 'Beal & Powerful Gaps (4)'), desc: tr('Fontaine A_inf 两层探测 · Beal · FLT · EMW', 'Fontaine A_inf two-layer · Beal · FLT'), cls: 'tile-3', href: '#/read/spectral-height'},
+        {y: 16, f: '382', name: tr('周期与超越（8 篇）', 'Periods & Transcendence (8)'), desc: tr('Hodge 传输 · Schanuel · 奇数 ζ · Leopoldt', 'Hodge transport · Schanuel · odd ζ'), cls: 'tile-2', href: '#/read/period-orbit-theorem'},
+        {y: 70, f: '383', name: tr('丢番图高度（3 篇）', 'Diophantine Heights (3)'), desc: tr('有效 abc · Vojta · Bombieri–Lang · Zilber–Pink', 'Effective abc · Vojta · Zilber–Pink'), cls: 'tile-2', href: '#/read/dedekind-erh'},
+        {y: 124, f: '384', name: tr('扩展黎曼猜想（1 篇）', 'Extended RH (1)'), desc: tr('张量版 Stepanov–Bombieri · Dedekind ζ', 'Tensor Stepanov–Bombieri · Dedekind ζ'), cls: 'tile-2', href: '#/read/dedekind-erh'},
+        {y: 178, f: '385', name: tr('Beal 与强幂数（4 篇）', 'Beal & Powerful Gaps (4)'), desc: tr('Fontaine A_inf 两层探测 · Beal · FLT · EMW', 'Fontaine A_inf two-layer · Beal · FLT'), cls: 'tile-3', href: '#/read/beal-theorem'},
       ].map(row => `
         <path d="M 160 163 C 195 163, 195 ${row.y + 22}, 224 ${row.y + 22}" fill="none" stroke="var(--edge)" stroke-width="1.5" marker-end="url(#fam-arr)"/>
         <a href="${row.href}" class="svg-node">
@@ -826,7 +826,7 @@ export function sharedBitHTML() {
       <text x="87" y="191" font-size="21" font-weight="650" fill="${color}">${cost}</text>
     </g>`;
   }
-  return `<a class="hero-bits" href="#/read/first-steps" aria-label="${tr('比较两种标签的价格','Compare the two prices')}">
+  return `<a class="hero-bits" href="#/read/introduction" aria-label="${tr('比较两种标签的价格','Compare the two prices')}">
     <svg role="img" viewBox="0 0 357 202" aria-label="${tr('左侧共享一个 s，右侧每条边共享不同的 i、j、k','One common s on the left, separate i, j and k on the right')}">${triangle(true)}${triangle(false)}</svg>
   </a>`;
 }

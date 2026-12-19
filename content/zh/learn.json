@@ -8,27 +8,27 @@
     "later": "默认掌握抽象代数、线性代数、实复分析。先读下面四步，再任选一个问题。专门的 Hodge 理论、解析数论和周期环只在对应路线出现。",
     "steps": [
       {
-        "article": "tensor-basics",
+        "article": "tensors",
         "section": 1,
         "task": "把双线性秩改写成一个限制问题，自己构造一个谱点。",
+        "until": 5
+      },
+      {
+        "article": "placements-prices",
+        "section": 1,
+        "task": "读放置、价格和共享率的定义，算出三角形上两种共享的价格。",
         "until": 4
       },
       {
-        "article": "euclidean-cat0",
-        "section": 2,
-        "task": "从三人共享和两两共享的价差，读出可行转换的限制。",
-        "until": 2
-      },
-      {
-        "article": "local-basics",
+        "article": "valuations",
         "section": 1,
         "task": "从乘积公式亲手推到矩阵界，解释展平时丢掉了什么。",
         "until": 5
       },
       {
-        "article": "adelic-comparison",
+        "article": "adelic-comparison-theorem",
         "section": 1,
-        "task": "分开看双误差稳定性、局部泛函和同时比较各自解决了哪一步。",
+        "task": "先证矩阵情形，再看高阶张量为什么需要新定理，最后读一般比较定理的前提。",
         "until": 3
       }
     ],
@@ -48,28 +48,28 @@
     "later": "先引用渐近谱的对偶定理。要追下界证明，再补矩形乘法、多项式乘法刚性和三价网络压缩。可跳过全部数论章节。",
     "steps": [
       {
-        "article": "tensor-basics",
-        "section": 2,
+        "article": "asymptotic-spectrum",
+        "section": 4,
         "task": "解释单次七乘法能推出什么。",
-        "until": 3
+        "until": 4
       },
       {
-        "article": "tensor-basics",
-        "section": 4,
+        "article": "spectral-flatness",
+        "section": 3,
         "task": "比较三角形和三脚架加入中心之后的差别。",
         "until": 4
       },
       {
-        "article": "euclidean-cat0",
-        "section": 3,
+        "article": "omega-nine-fourths",
+        "section": 1,
         "task": "在反证法中找出使用临界价格的方向。",
-        "until": 3
+        "until": 4
       },
       {
-        "article": "euclidean-cat0",
-        "section": 4,
+        "article": "exponents-circuits",
+        "section": 1,
         "task": "检查方阵结论为何不能替代矩形结论。",
-        "until": 4
+        "until": 1
       }
     ],
     "papers": [
@@ -91,19 +91,19 @@
     "later": "首读只需能读出一个滤过在二维例子中是哪条线。追证明再补混合 Hodge 结构、代数群和 ℓ 进表示。p 进 Schanuel 有单独的证明。",
     "steps": [
       {
-        "article": "period-basics",
+        "article": "period-prelims",
         "section": 1,
         "task": "先算 log 2 与 2πi，再分清两种单值作用。",
         "until": 5
       },
       {
-        "article": "adelic-comparison",
+        "article": "adelic-comparison-theorem",
         "section": 4,
         "task": "理解多个检验共用同一对嵌入的必要性。",
         "until": 4
       },
       {
-        "article": "periods",
+        "article": "period-orbit-theorem",
         "section": 3,
         "task": "从消没阶上界追到特殊化及轨道论证。",
         "until": 4
@@ -128,25 +128,25 @@
     "later": "先在有理数域看清振荡与超额的区别。推广到数域再补素理想分解、Frobenius 和特征标。可跳过周期轨道和 Beal。",
     "steps": [
       {
-        "article": "prime-basics",
+        "article": "zeta-l",
         "section": 1,
         "task": "重建显式公式的轮廓，找出截断误差。",
         "until": 4
       },
       {
-        "article": "prime-basics",
-        "section": 5,
-        "task": "检查一项振荡距离可用的正超额还有多远。",
-        "until": 5
+        "article": "dedekind-erh",
+        "section": 1,
+        "task": "读定理的陈述，分清它覆盖哪些 ζ 函数、不覆盖哪些 L 函数。",
+        "until": 1
       },
       {
-        "article": "zeta-and-heights",
+        "article": "dedekind-erh",
         "section": 2,
         "task": "用行列式读懂重数，观察高位拆分的作用。",
         "until": 3
       },
       {
-        "article": "zeta-and-heights",
+        "article": "dedekind-erh",
         "section": 4,
         "task": "写下互相矛盾的两条界，核对它们约束的是同一个量。",
         "until": 4
@@ -166,22 +166,22 @@
     "later": "看懂 abc 的推论只需射影直线。再向上读 Vojta 时，补除子高度、对数典范丛与例外闭集。先分清三件事，常数存在、能算和实际算得动。",
     "steps": [
       {
-        "article": "local-basics",
-        "section": 1,
+        "article": "valuations",
+        "section": 2,
         "task": "检查局部绝对值的归一化。",
-        "until": 1
+        "until": 2
       },
       {
-        "article": "height-basics",
+        "article": "heights",
         "section": 1,
         "task": "用 1/9 同时计算高度和截断计数。",
-        "until": 3
+        "until": 4
       },
       {
-        "article": "zeta-and-heights",
-        "section": 5,
+        "article": "vojta-abc",
+        "section": 1,
         "task": "分辨三标点推论和直接证明各自需要的输入。",
-        "until": 5
+        "until": 3
       }
     ],
     "papers": [
@@ -198,10 +198,10 @@
     "later": "首读可把谱高度不等式作为输入。追证明才需要 Witt 向量、Fontaine 环和频率区间。57 比特只覆盖论文指定的强幂数情形。",
     "steps": [
       {
-        "article": "height-basics",
-        "section": 4,
+        "article": "heights",
+        "section": 5,
         "task": "由指数倒数和选出适用的 ε。",
-        "until": 4
+        "until": 5
       },
       {
         "article": "number-theory-bridges",
@@ -210,16 +210,16 @@
         "until": 3
       },
       {
-        "article": "spectral-height",
-        "section": 2,
+        "article": "spectral-height-def",
+        "section": 1,
         "task": "追踪第二层怎样识别重复因子。",
         "until": 4
       },
       {
-        "article": "spectral-height",
-        "section": 5,
+        "article": "beal-theorem",
+        "section": 1,
         "task": "检查两张覆叠的前提，分出两个立方的情况。",
-        "until": 6
+        "until": 3
       }
     ],
     "papers": [
@@ -238,22 +238,22 @@
     "later": "首读只追缺陷如何计算。再补模曲线、同源和特殊子簇，最后到混合 Shimura 簇。要区分次数和的递归界与给定额外数据后的枚举算法。",
     "steps": [
       {
-        "article": "period-basics",
-        "section": 3,
-        "task": "先区分绕圈、轨道和代数闭包。",
-        "until": 3
-      },
-      {
-        "article": "period-basics",
+        "article": "period-prelims",
         "section": 4,
-        "task": "认出滤过与周期条件各自的位置。",
+        "task": "先区分绕圈、轨道和代数闭包。",
         "until": 4
       },
       {
-        "article": "zeta-and-heights",
-        "section": 6,
+        "article": "period-prelims",
+        "section": 5,
+        "task": "认出滤过与周期条件各自的位置。",
+        "until": 5
+      },
+      {
+        "article": "vojta-abc",
+        "section": 5,
         "task": "在三个模曲线的乘积中重算一次缺陷。",
-        "until": 6
+        "until": 5
       }
     ],
     "papers": [

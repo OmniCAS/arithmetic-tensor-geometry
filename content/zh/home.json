@@ -1,28 +1,28 @@
 {
-  "kicker": "OmniCAS 数学研究 · 2026 年 12 月 16 日",
+  "kicker": "OmniCAS 数学研究 · 教材",
   "title": "算术张量几何",
   "statement": "三人共享一个比特，和每两人各有一个秘密，哪种代价更高？在边长为 1 的等边三角形上，两种张量的价格分别是 **3/2 和 3**。\n\n再从不同素数的角度看同一个张量，整除会让部分信息消失。总损失能有多大？这个问题把矩阵乘法、数的逼近和 ζ 函数联系起来。",
-  "about": "按问题串读 OpenAI 三组 12 篇预印本、此前的 7 篇几何与复杂度论文、后续的 4 篇高次幂论文和独立研究。",
+  "about": "一本自下而上的教材。预备知识给出要用的经典概念；欧氏张量几何讲怎样把张量的指标放进度量空间来定价；算术张量几何讲怎样在每个素数处测量损失并合成一条不等式；随后是由此推出的四个主定理，以及以它们为前提的后续工作，每个工作一节。每章按定义、例、引理、定理、推论、习题展开，术语首次出现时注明英文。实验是正文之外的独立部分。书中 2026 年的结论都是未经同行评审的预印本，照原文陈述。",
   "actions": [
     {
-      "label": "学习路线 →",
-      "primary": true,
-      "href": "#/learn"
+      "label": "从前言读起 →",
+      "href": "#/read/preface",
+      "primary": true
     },
     {
-      "label": "共享比特入门",
-      "href": "#/read/first-steps"
+      "label": "导论：什么是算术张量几何",
+      "href": "#/read/introduction"
     },
     {
-      "label": "23 篇论文导读",
-      "href": "#/papers"
+      "label": "目录",
+      "href": "#/contents"
     },
     {
-      "label": "后续研究",
-      "href": "#/read/follow-ups"
+      "label": "文献",
+      "href": "#/read/bibliography"
     },
     {
-      "label": "动手试算",
+      "label": "实验",
       "href": "#/lab"
     }
   ],
@@ -43,25 +43,25 @@
       "label": "382 · 周期与超越数",
       "title": "为什么把 1 和 iπ 放在一起？",
       "text": "两个指数值是 e 和 −1。顺着这个例子，读懂代数无关、周期轨道和奇 ζ 值。",
-      "href": "#/read/periods"
+      "href": "#/read/period-orbit-theorem"
     },
     {
       "label": "383 · 384 · 素数与高度",
       "title": "一个素数出现十次，该算几次？",
       "text": "在 abc 中只计一次，在零点问题中却要放大重数。比较两种论证的上界和下界。",
-      "href": "#/read/zeta-and-heights"
+      "href": "#/read/dedekind-erh"
     },
     {
       "label": "385 · 高次幂",
       "title": "有了 abc，为什么还要另证 Beal？",
       "text": "从 8 和 9 这对强幂数出发，区分一般高度界、两层局部测量和最后的有限搜索。",
-      "href": "#/read/spectral-height"
+      "href": "#/read/beal-theorem"
     },
     {
       "label": "379 · 复杂度",
       "title": "三角形怎样约束矩阵乘法？",
       "text": "把一个求和编号变成三条独立导线。看平面下界停在哪里，以及三脚架为何出现。",
-      "href": "#/read/euclidean-cat0"
+      "href": "#/read/euclidean-price-theorem"
     }
   ]
 }

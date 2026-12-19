@@ -1,69 +1,222 @@
 {
-  "title": "算术张量几何研究地图",
+  "title": "算术张量几何",
   "parts": [
     {
-      "id": "seminar",
-      "title": "专题预备讲义",
-      "intro": "前两讲给出共同方法。后三讲分别面向周期、素数和高度，按方向选一讲即可。",
+      "id": "front",
+      "title": "前言与导论",
+      "intro": "这本书讲什么，怎么读；什么是算术张量几何。",
       "chapters": [
         {
           "kind": "article",
-          "ref": "tensor-basics",
-          "title": "从双线性算法到渐近谱"
+          "ref": "preface",
+          "title": "前言"
         },
         {
           "kind": "article",
-          "ref": "local-basics",
-          "title": "从乘积公式到局部损失"
-        },
-        {
-          "kind": "article",
-          "ref": "period-basics",
-          "title": "从两个对数读懂周期与单值群"
-        },
-        {
-          "kind": "article",
-          "ref": "prime-basics",
-          "title": "从 ζ 的对数导数到素数超额"
-        },
-        {
-          "kind": "article",
-          "ref": "height-basics",
-          "title": "从一个分数读懂 abc 与 Beal 的高度问题"
+          "ref": "introduction",
+          "title": "导论：什么是算术张量几何"
         }
       ]
     },
     {
-      "id": "foundations",
-      "title": "理论谱系与核心公理",
-      "intro": "先算一个例子，再追溯谱点、几何定价和全局比较的来源。",
+      "id": "prelim",
+      "title": "预备知识",
+      "intro": "后面各部分要用的经典定义和定理，不含 2026 年的新结果。",
       "chapters": [
         {
           "kind": "article",
-          "ref": "first-steps",
-          "title": "从一个共享比特到所有素数"
+          "ref": "tensors",
+          "title": "张量：秩、限制、直和与 Kronecker 积"
         },
         {
           "kind": "article",
-          "ref": "genealogy",
-          "title": "谱系与原创性：从 Strassen 渐近谱到算术张量几何"
+          "ref": "asymptotic-spectrum",
+          "title": "渐近谱"
         },
         {
           "kind": "article",
-          "ref": "euclidean-cat0",
-          "title": "欧氏张量谱几何与 CAT(0) 空间"
+          "ref": "metric-geometry",
+          "title": "度量与凸几何"
         },
         {
           "kind": "article",
-          "ref": "adelic-comparison",
-          "title": "双误差稳定性、阿代尔比较定理与 Hodge 滤过"
+          "ref": "valuations",
+          "title": "赋值与阿代尔"
+        },
+        {
+          "kind": "article",
+          "ref": "heights",
+          "title": "高度"
+        },
+        {
+          "kind": "article",
+          "ref": "zeta-l",
+          "title": "ζ 函数与 L 函数"
+        },
+        {
+          "kind": "article",
+          "ref": "period-prelims",
+          "title": "周期"
         }
       ]
     },
     {
-      "id": "mechanisms",
-      "title": "核心工具与机制逐一拆解",
-      "intro": "每个核心机制配具体几何或数值示意 SVG、精确数学公式、伪代码、由 atglab/ 复算验证的步进小例与在线实验入口。",
+      "id": "euclid",
+      "title": "欧氏张量几何",
+      "intro": "把张量的指标放到度量空间里定价，由此得到矩阵乘法指数。",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "placements-prices",
+          "title": "放置与价格"
+        },
+        {
+          "kind": "article",
+          "ref": "euclidean-price-theorem",
+          "title": "欧氏价格定理"
+        },
+        {
+          "kind": "article",
+          "ref": "spectral-flatness",
+          "title": "谱平直与三脚架"
+        },
+        {
+          "kind": "article",
+          "ref": "omega-nine-fourths",
+          "title": "矩阵乘法指数等于 9/4"
+        },
+        {
+          "kind": "article",
+          "ref": "exponents-circuits",
+          "title": "其他指数与电路下界"
+        }
+      ]
+    },
+    {
+      "id": "arith",
+      "title": "算术张量几何",
+      "intro": "在每个素数处测量张量的损失，并把各处的损失合成一条不等式。",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "tensor-functionals",
+          "title": "张量泛函与局部损失"
+        },
+        {
+          "kind": "article",
+          "ref": "adelic-comparison-theorem",
+          "title": "同时阿代尔比较定理"
+        },
+        {
+          "kind": "article",
+          "ref": "two-error-bound",
+          "title": "双误差界"
+        },
+        {
+          "kind": "article",
+          "ref": "spectral-height-def",
+          "title": "两层局部量与谱高度"
+        },
+        {
+          "kind": "article",
+          "ref": "absolute-height-inequality",
+          "title": "绝对谱高度不等式"
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "title": "四个主定理",
+      "intro": "由前两部分的比较定理推出的四个数论定理。",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "period-orbit-theorem",
+          "title": "周期轨道定理与 Schanuel 型结论"
+        },
+        {
+          "kind": "article",
+          "ref": "vojta-abc",
+          "title": "有效截断 Vojta 不等式与 abc"
+        },
+        {
+          "kind": "article",
+          "ref": "dedekind-erh",
+          "title": "Dedekind ζ 函数的扩展 Riemann 猜想"
+        },
+        {
+          "kind": "article",
+          "ref": "beal-theorem",
+          "title": "Beal 定理与强幂数"
+        }
+      ]
+    },
+    {
+      "id": "frontier",
+      "title": "前沿文献",
+      "intro": "以主定理为前提的后续工作，每个工作一节。",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "price-geometry",
+          "title": "价格的几何：可实现的度量与共享率"
+        },
+        {
+          "kind": "article",
+          "ref": "spectrum-applications",
+          "title": "渐近谱的应用：算法、量子态与图"
+        },
+        {
+          "kind": "article",
+          "ref": "follow-ups",
+          "title": "专题：图张量、检索宽度与两个手算例子"
+        },
+        {
+          "kind": "article",
+          "ref": "period-applications",
+          "title": "周期轨道的应用"
+        },
+        {
+          "kind": "article",
+          "ref": "transcendence-applications",
+          "title": "超越性与无理性度量"
+        },
+        {
+          "kind": "article",
+          "ref": "l-functions",
+          "title": "Hecke 与 Artin L 函数"
+        },
+        {
+          "kind": "article",
+          "ref": "vojta-applications",
+          "title": "截断 Vojta 不等式的应用"
+        },
+        {
+          "kind": "article",
+          "ref": "alternative-routes",
+          "title": "另证与条件路线"
+        },
+        {
+          "kind": "article",
+          "ref": "power-equations",
+          "title": "幂方程"
+        },
+        {
+          "kind": "article",
+          "ref": "multiplicities",
+          "title": "素因子的重数与强幂数"
+        },
+        {
+          "kind": "article",
+          "ref": "other-fields",
+          "title": "其他领域中的张量价格"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "title": "实验",
+      "intro": "正文之外的部分：可以动手算的演示页和试算页，各页注明对应的章。",
       "chapters": [
         {
           "kind": "algorithm",
@@ -83,39 +236,39 @@
       ]
     },
     {
-      "id": "applications",
-      "title": "数论应用、后续研究与核验",
-      "intro": "从同一套比较工具出发，沿周期、素数和高次幂三条路读原文，再比较后续研究与形式化范围。",
+      "id": "appendix",
+      "title": "附录",
+      "intro": "算法演示、依赖关系、核验状态、平行路线与文献。",
       "chapters": [
         {
           "kind": "article",
+          "ref": "notation",
+          "title": "记号与术语对照"
+        },
+        {
+          "kind": "article",
           "ref": "number-theory-bridges",
-          "title": "四大数论家族与同期对照路线"
+          "title": "各组定理之间的依赖关系"
         },
         {
           "kind": "article",
-          "ref": "periods",
-          "title": "从周期矩阵到 Schanuel 与奇 ζ 值"
-        },
-        {
-          "kind": "article",
-          "ref": "zeta-and-heights",
-          "title": "从素数重数到零点，从三标点到高度界"
-        },
-        {
-          "kind": "article",
-          "ref": "spectral-height",
-          "title": "从谱高度到 Beal 与强幂数间隔"
-        },
-        {
-          "kind": "article",
-          "ref": "follow-ups",
-          "title": "后续研究与独立解读"
+          "ref": "genealogy",
+          "title": "谱系与原创性：从 Strassen 渐近谱到算术张量几何"
         },
         {
           "kind": "article",
           "ref": "verification-audit",
           "title": "四维证据口径与 MIT 多内核 Lean 4 审计追踪"
+        },
+        {
+          "kind": "article",
+          "ref": "claude-line",
+          "title": "另一条路线：Lean 陈述与度量定价"
+        },
+        {
+          "kind": "article",
+          "ref": "bibliography",
+          "title": "文献"
         }
       ]
     }
