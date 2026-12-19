@@ -19,19 +19,19 @@ const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 // Per-chapter metadata: related mechanisms, lab preset, and notation glossary for the right sidebar.
 const ARTICLE_META = {
-  'first-steps': {
+  introduction: {
     mechanisms: ['mean-width-pricing', 'adelic-smith-comparison'], lab: 'adelic',
     notation: [['v_p(m)', '素数 p 在 m 中的次数', 'Exponent of p in m'], ['W(S)', '平面凸包的半周长', 'Planar hull half-perimeter']],
   },
-  periods: {
+  'period-orbit-theorem': {
     mechanisms: ['adelic-smith-comparison'], lab: 'adelic',
     notation: [['r(z)', '输入的有理秩', 'Rational rank'], ['M=c^{-1}', '周期矩阵', 'Period matrix'], ['d_w', '权 w 的多重 ζ 值空间维数', 'Dimension in weight w']],
   },
-  'zeta-and-heights': {
+  'dedekind-erh': {
     mechanisms: ['adelic-smith-comparison'], lab: 'adelic',
     notation: [['e(T)', '平均每个输出的额外增量', 'Excess per output'], ['N_S^{(1)}', '截断计数', 'Truncated count'], ['δ(Z)', '特殊缺陷', 'Special defect']],
   },
-  'spectral-height': {
+  'spectral-height-def': {
     mechanisms: ['spectral-height-beal'], lab: 'spectral-height',
     notation: [['(c_v,d_v)', '普通深度与一阶提升深度', 'Ordinary and lifted depths'], ['P(T)', '恰三次整除 T 的素数 p ≥ 5 的积', 'Product of primes ≥ 5 of order exactly three']],
   },
@@ -161,7 +161,6 @@ const numbered = ch => `<span class="book-num">${e(ch.number)}</span><span>${e(c
 export function frame(model, current, body, {aside = '', wide = false, noToc = false} = {}) {
   if (noToc) return `<div class="page book-layout wide no-toc"><div class="book-main"><div class="book-body">${body}</div></div></div>`;
   const toc = `<nav class="book-toc" aria-label="${e(tr('目录', 'Contents'))}">
-    <a class="book-toc-intro" href="#/learn">${tr('学习路线','Study paths')} →</a>
     <a class="book-toc-intro${current === 'contents' ? ' current' : ''}" href="#/contents">${e(tr('目录', 'Contents'))}</a>
     ${model.parts.map(p => `<details class="book-part" open>
       <summary><a href="${e(p.href)}">${e(`${p.label} ${p.title}`)}</a></summary>
@@ -223,29 +222,18 @@ function evidenceStripHTML(data) {
 
 export function homeHTML(model, data) {
   const h = data.home;
-  const block = txt => String(txt || '').split(/\n\n+/).map(p => (p.startsWith('$$') ? inlineHTML(p) : `<p>${inlineHTML(p)}</p>`)).join('');
   return `<div class="page home">
     <section class="home-hero">
       <p class="home-kicker">${e(h.kicker)}</p>
       <h1>${e(h.title)}</h1>
-      <div class="home-statement"><div>${block(h.statement)}</div>${sharedBitHTML()}</div>
       <p class="home-about">${inlineHTML(h.about)}</p>
       <div class="actions">${h.actions.map(a => `<a class="button${a.primary ? ' primary' : ''}" href="${e(a.href)}">${e(a.label)}</a>`).join('')}</div>
-      ${evidenceStripHTML(data)}
     </section>
-    <section>
-      <h2 class="home-title">${e(h.doorsTitle)}</h2>
-      <div class="home-doors">${h.doors.map(d => `<a class="home-door" href="${e(d.href)}"><span class="home-door-label">${e(d.label)}</span><strong>${e(d.title)}</strong><span class="home-door-text">${e(d.text)}</span><span class="door-arrow">${e(tr('进入板块 →', 'Open section →'))}</span></a>`).join('')}</div>
+    <section class="home-toc">
+      <h2 class="home-title">${e(tr('目录', 'Contents'))}</h2>
+      ${model.parts.map(p => `<div class="home-part"><h3>${e(`${p.label} ${p.title}`.trim())}</h3>
+        <ol>${p.chapters.map(ch => `<li><a href="${e(ch.href)}"><span class="book-num">${e(ch.number)}</span><span>${e(ch.title)}</span></a></li>`).join('')}</ol></div>`).join('')}
     </section>
-    <section>
-      <h2 class="home-title">${e(tr('体系总览与依赖结构', 'System Architecture & Dependency Flow'))}</h2>
-      ${homeArchitectureHTML()}
-    </section>
-    <section class="home-standing">
-      <h2>${e(h.standingTitle)}</h2>
-      <dl class="home-facts">${h.standing.map(f => `<div class="standing-card"><dt>${inlineHTML(f.figure)}</dt><dd>${inlineHTML(f.text)}</dd></div>`).join('')}</dl>
-    </section>
-
   </div>`;
 }
 
@@ -465,7 +453,7 @@ function pathContext(data,id,params) {
   const back = (k,label) => `<a href="#/learn?goal=${e(k)}">${e(label)}</a>`;
   const associated = Object.entries(data.learn).filter(([,p])=>p.steps.some(s=>s.article===id));
   const links = associated.length ? associated.map(([k,p])=>back(k,p.label)).join('') : back('core',tr('共同主线','Shared ideas'));
-  if (!active) return {bar:`<div class="study-links"><strong>${tr('学习路线','Study paths')}</strong>${links}</div>`,side:'',footer:''};
+  if (!active) return {bar:'',side:'',footer:''};
   const next = idx+1 < g.steps.length ? studyStep(data,key,idx+1) : null;
   const end = key==='core' ? back(key,tr('选一个问题继续 →','Choose a problem →')) : `<a href="#/papers/${e(g.papers[0])}">${tr('读目标论文','Read target paper')} →</a>`;
   const endAt = g.steps[idx].until;

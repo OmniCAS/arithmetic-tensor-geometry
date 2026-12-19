@@ -91,19 +91,13 @@ This section sketches the proof of Theorem 1.1. Assuming a zero off the critical
 
 ### The prime excess
 
-**Definition 4.1 (class weight).** Let $K/\mathbb{Q}$ be a Galois extension of degree $d$ with Galois group $G$. For a conjugacy class $C$ of $G$, let $F_C$ take the value $1/|C|$ on $C$ and zero on the other elements of $G$. Its average over $G$ is $1/d$.
+**Remark 4.1 (weight of a conjugacy class).** Let $K/\mathbb{Q}$ be a Galois extension of degree $d$ with Galois group $G$. For a conjugacy class $C$ of $G$ this section uses the weight of a conjugacy class $F_C$ of Definition 2.11 of [Chapter 6](#/read/zeta-l): it takes the value $1/|C|$ on $C$ and zero on the other elements, and its average over $G$ is $1/d$.
 
-**Definition 4.2 (smoothing on the log scale).** Take a smooth compactly supported function $W:\mathbb{R}\to\mathbb{R}$ and put $M_W(z)=∫_{\mathbb{R}} W(v)e^{zv}\,dv$. It is entire and decays rapidly along vertical lines.
+**Remark 4.2 (smoothing on the logarithmic axis).** The smooth compactly supported function $W$ and its transform $M_W$ are as in Definition 3.8 of Chapter 6; $M_W$ is entire and decays rapidly along vertical lines.
 
-**Proposition 4.3 (smoothed explicit formula).** Let $X$ be the central scale. Over the rationals,
+**Remark 4.3 (smoothed explicit formula).** Proposition 3.9 of Chapter 6 gives the smoothed explicit formula over the rationals: the sum weighted by $\frac{\Lambda(n)}{n}W(\log(n/X))$ equals the main term $M_W(0)$ minus the sum of the zero terms $M_W(\rho-1)X^{\rho-1}$ (with multiplicity, absolutely convergent), up to an error $O_W(X^{-1})$. Theorem 4.4 below generalizes it by conjugacy class.
 
-$$\sum_{n\ge 1}\frac{\Lambda(n)}{n}W(\log(n/X))=M_W(0)-\sum_\rho M_W(\rho-1)X^{\rho-1}+O_W(X^{-1}).$$
-
-The sum over zeros counts multiplicity and converges absolutely.
-
-*Sketch of proof.* Write $F=-\zeta'/\zeta$. Inverting $F(1+z)M_W(z)X^z$ on $\mathrm{Re}(z)=1$ gives the left side. Shift the line to $\mathrm{Re}(z)=-3/2$; the rapid vertical decay of $M_W$ makes the horizontal sides vanish. The residue at $z=0$ gives $M_W(0)$; the residue of $F$ at a zero $\rho$ of multiplicity $r$ is $-r$ (see the explicit formula in Chapter 6), which gives the zero terms; the new vertical line contributes $O_W(X^{-1})$. ∎
-
-**Theorem 4.4 (explicit formula by conjugacy class, preprint theorem).** Let $K/\mathbb{Q}$ be Galois of degree $d$ and $C$ a conjugacy class. On the left of Proposition 4.3 multiply the coefficients of unramified prime powers by $F_C(\mathrm{Frob}_p^k)$ and keep local corrections at ramified primes. Then the main term becomes $M_W(0)/d$, and the minus sign of the zero terms is replaced by the residue $r_C(\rho)$ at $\rho$ of the corresponding logarithmic derivative. The residue $r_C(\rho)$ includes multiplicity, so each distinct zero occurs once.
+**Theorem 4.4 (explicit formula by conjugacy class, preprint theorem).** Let $K/\mathbb{Q}$ be Galois of degree $d$ and $C$ a conjugacy class. On the left of Proposition 3.9 of Chapter 6 multiply the coefficients of unramified prime powers by $F_C(\mathrm{Frob}_p^k)$ and keep local corrections at ramified primes. Then the main term becomes $M_W(0)/d$, and the minus sign of the zero terms is replaced by the residue $r_C(\rho)$ at $\rho$ of the corresponding logarithmic derivative. The residue $r_C(\rho)$ includes multiplicity, so each distinct zero occurs once.
 
 **Lemma 4.5 (a positive sign at a real zero).** Let $\rho$ be a real zero of $\zeta_K$ in the open strip. Then the residue $r_C(\rho)$ of the identity class is negative and $\sum_C|C|r_C(\rho)=0$. Hence some class $C$ has $r_C(\rho)>0$.
 
@@ -160,7 +154,7 @@ $$e(T)=\frac{J(T^+)-H(T)-B_{\mathrm{low}}}{n}.$$
 | ERH preprint | Hypotheses and quantifiers | Conclusion |
 |---|---|---|
 | Arithmetic upper bound | Given the persistent excess of Lemma 4.9, **every** admissible family passing the size, placement and multiplicity tests | $e(T)\le o(1)$ |
-| Geometric lower bound | Using the covering and gap conditions alone, for sufficiently large fixed $q$, extra independent digits give **one** admissible family | $e(T)\ge c_0 A-o(A)$ for fixed $c_0>0$ |
+| Geometric lower bound | Using the covering and gap conditions alone, for sufficiently large fixed $q$, extra independent digits give **one** admissible family | $e(T)\ge c_0 A-o(A)$, where $A=\lfloor\sqrt{\log m}\rfloor$, $c_0=\frac{\Delta\log q}{100}$ and $\Delta=\frac{1}{2}∫_2^3(1+t^2)^{-3/2}\,dt>0$ |
 
 *Sketch of proof of Theorem 1.1.* Suppose Theorem 1.1 fails. The functional equation gives a strip zero with real part greater than $1/2$. Theorems 4.4 to 4.7 turn the contribution of zeros into a positive deviation of prime-power counts and remove the higher prime powers, giving the prime excess of Lemma 4.9. In the arithmetic upper bound of the first row, after multiplication by the multiplicity $m$, the main term of the excess cancels the leading height cost of encoding $m$ digits (Lemma 4.11), and the surplus of at least $m^\xi$ dominates the cost of order $\sqrt{\log m}$ for extra digits; in both rows the geometric functional $H$ is taken from the adelic comparison input of the source, of which Proposition 3.2 is the form for integral tensors. Fix the same pair $H,J$ and apply the upper bound of the first row to the family of the second row. This gives $c_0A-o(A)\le o(1)$, contradicting $A\to \infty$. The essential difficulty is that one construction must pass the multiplicity tests in every direction and still retain growth after paying for the residues. Proposition 2.3 and Example 3.6 only illustrate their respective mechanisms. ∎
 

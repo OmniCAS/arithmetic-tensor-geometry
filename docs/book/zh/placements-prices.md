@@ -89,9 +89,9 @@ $$H\Big(\sum_{i=1}^{m}T_i\Big)\le\delta(S)\log_2\sum_{i=1}^{m}2^{H(T_i)/\delta(S
 
 $$(a+b+c)\log_2n\le D\log_2r,$$
 
-从而 $\omega\ge(a+b+c)/D$。
+并且（取 $n\ge2$）$\omega\ge(a+b+c)/D$。
 
-*证明。* 由例 1.3 和命题 2.2 第 2 条、引理 3.1，$H(M_n)=(a+b+c)\log_2n$。$r$ 项秩分解说明 $M_n≼ D_{ABC}(r)$（[张量](#/read/tensors)一章命题 3.3）：先取三点共享的 $r$ 值标签，即“第几项”，再在各点位施加线性映射。由命题 2.2 第 1、4 条得第一个不等式。对 $M_n^{\otimes j}\simeq M_{n^j}$ 应用它，取 $r=R(M_{n^j})$，得 $j(a+b+c)\log_2n\le D\log_2R(M_{n^j})$。除以 $j$ 并令 $j\to\infty$；由[渐近谱](#/read/asymptotic-spectrum)定理 4.5，$R(M_{n^j})^{1/j}\to\widetilde R(M_n)=n^\omega$，所以 $(a+b+c)\log_2n\le D\omega\log_2n$。∎
+*证明。* 由例 1.3 和命题 2.2 第 2 条、引理 3.1，$H(M_n)=(a+b+c)\log_2n$。$r$ 项秩分解说明 $M_n≼ D_{ABC}(r)$（[张量](#/read/tensors)一章命题 3.3）：先取三点共享的 $r$ 值标签，即“第几项”，再在各点位施加线性映射。由命题 2.2 第 1、4 条得第一个不等式。对 $M_n^{\otimes j}\simeq M_{n^j}$ 应用它，取 $r=R(M_{n^j})$，得 $j(a+b+c)\log_2n\le D\log_2R(M_{n^j})$。除以 $j$ 并令 $j\to\infty$；由[渐近谱](#/read/asymptotic-spectrum)定理 4.5，$R(M_{n^j})^{1/j}\to\widetilde R(M_n)=n^\omega$，所以 $(a+b+c)\log_2n\le D\omega\log_2n$；$n\ge2$ 时两边除以 $\log_2n>0$ 即得第二个结论。∎
 
 **推论 4.3。** 每个价格都满足 $D\ge(a+b+c)/\omega$。
 

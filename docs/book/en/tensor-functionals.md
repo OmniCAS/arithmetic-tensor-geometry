@@ -1,6 +1,6 @@
 # Tensor functionals and local loss
 
-This chapter defines the basic objects of arithmetic tensor geometry: the soft sum $\operatorname{soft}_w$ with temperature $w$, tensor functionals, geometric and local tensor functionals, and local losses. It proves only direct consequences of the definitions: bounds for the soft sum, the value of shared labels and the entrywise bounds, the change of scale, and the geometric and local values of an integer matrix. The comparison theorem is the subject of [The simultaneous adelic comparison theorem](#/read/adelic-comparison-theorem). The chapter uses restrictions and direct sums from [Tensors: rank, restriction, direct sum and Kronecker product](#/read/tensors), the fact that the mean width of a planar convex body is half its perimeter from [Metric and convex geometry](#/read/metric-geometry), places, the normalization of absolute values and the Smith normal form from [Valuations and adeles](#/read/valuations), and placed tensors, wires and shared labels from [Placements and prices](#/read/placements-prices). Natural logarithms $\ln$ are used throughout.
+This chapter defines the basic objects of arithmetic tensor geometry: the soft sum $\operatorname{soft}_w$ with temperature $w$, tensor functionals, geometric and local tensor functionals, and local losses. It proves only direct consequences of the definitions: bounds for the soft sum, the value of shared labels and the entrywise bounds, the change of scale, and the geometric and local values of an integer matrix. The comparison theorem is the subject of [The simultaneous adelic comparison theorem](#/read/adelic-comparison-theorem). The chapter uses restrictions and direct sums from [Tensors: rank, restriction, direct sum and Kronecker product](#/read/tensors), the fact that the mean width of a planar convex body is half its perimeter from [Metric and convex geometry](#/read/metric-geometry), places, the normalization of absolute values, the Smith normal form and the local loss $L_p(\lambda)$ of an integer matrix (Definition 5.3) from [Valuations and adeles](#/read/valuations), and placed tensors, wires and shared labels from [Placements and prices](#/read/placements-prices). Natural logarithms $\ln$ are used throughout.
 
 ## The soft sum with temperature
 
@@ -88,13 +88,13 @@ $$H(T)=\ln q,\qquad P_\lambda(T)=\ln \sum_{j=1}^{q}|d_j|_p^{\lambda}.$$
 
 *Proof.* Write $T=UDV$ with $U,V$ unimodular integer matrices and $D$ the Smith form (see [Valuations and adeles](#/read/valuations)). $U,V$ and their inverses are integral maps at every prime, acting at one point each, so by rule 2 the tensors $T$ and $D$ have the same value. Deleting the zero rows and columns of $D$ is an integral map that can be undone integrally, so it does not change the value. What remains is the direct sum of the $q$ scalars $d_j$ on two points at distance 1, so the temperature is 1. For $H$ the trivial valuation gives $H(d_j)=0$, and Proposition 1.2(b) gives $H(T)=\ln q$. For $P_\lambda$ we have $P_\lambda(d_j)=\lambda \ln|d_j|_v=\lambda \ln|d_j|_p$, so $P_\lambda(T)=\ln \sum_j\exp(\lambda \ln|d_j|_p)=\ln \sum_j|d_j|_p^{\lambda}$. ∎
 
-**Definition 4.3 (local loss of an integer matrix).** In the setting of Proposition 4.2 write
+**Remark 4.3 (relation to the local loss of an integer matrix).** Definition 5.3 of [Valuations and adeles](#/read/valuations) defines, for an integer matrix,
 
 $$L_p(\lambda)=\ln q-\ln \sum_{j=1}^q p^{-\lambda v_p(d_j)},$$
 
-where $v_p$ is the $p$-adic valuation. By Proposition 4.2 this is the local loss of $T$ at any $v\mid p$. If $p\nmid d_1\cdots d_q$, every term of the sum is 1 and $L_p(\lambda)=0$.
+where $v_p$ is the $p$-adic valuation. By Proposition 4.2 and $|d_j|_p^{\lambda}=p^{-\lambda v_p(d_j)}$, for the placement of this section $L_p(\lambda)$ is the local loss $H(T)-P_\lambda(T)$ of Definition 4.1 at any $v\mid p$, independently of the choice of $H$ and $P_\lambda$.
 
-**Example 4.4.** Let $m>0$ and $T_m=\mathrm{diag}(1,2^m)$. Over the rationals the two columns are independent; modulo 2 the second column vanishes and the rank drops from 2 to 1, for every $m$. The local loss distinguishes the values of $m$: only the loss at $p=2$ is nonzero, and
+**Example 4.4.** This is the matrix of Example 5.4 of [Valuations and adeles](#/read/valuations), now read as a local loss of tensor functionals. Let $m>0$ and $T_m=\mathrm{diag}(1,2^m)$. Over the rationals the two columns are independent; modulo 2 the second column vanishes and the rank drops from 2 to 1, for every $m$. The local loss distinguishes the values of $m$: only the loss at $p=2$ is nonzero, and
 
 $$L_2(\lambda)=\ln 2-\ln(1+2^{-m\lambda}).$$
 
@@ -104,13 +104,13 @@ At $\lambda=1$, $m=1$ gives $\ln(4/3)$ and $m=3$ gives $\ln(16/9)$. As $\lambda 
 fig-prime-depth
 ```
 
-**Remark 4.5.** By the Smith normal form, the rank of $T$ modulo $p$ is the number of $d_j$ not divisible by $p$: $U$ and $V$ have determinant $\pm1$ and stay invertible modulo $p$. Hence as $\lambda \to \infty$ the sum $\sum_j p^{-\lambda v_p(d_j)}$ tends to the rank of $T$ modulo $p$; if that rank is positive, the local loss tends to $\ln q$ minus the logarithm of the rank modulo $p$. At finite scale each Smith factor contributes $p^{-\lambda v_p(d_j)}$ and so also records the depth of divisibility. The bound on the sum of the local losses over all primes is in Chapter 14. Factors and scale can be changed in the [lab](#/lab?preset=adelic).
+**Remark 4.5.** By Proposition 5.1 of [Valuations and adeles](#/read/valuations), the rank of $T$ modulo $p$ is the number of $d_j$ not divisible by $p$. Hence as $\lambda \to \infty$ the sum $\sum_j p^{-\lambda v_p(d_j)}$ tends to the rank of $T$ modulo $p$; if that rank is positive, the local loss tends to $\ln q$ minus the logarithm of the rank modulo $p$. At finite scale each Smith factor contributes $p^{-\lambda v_p(d_j)}$ and so also records the depth of divisibility. The bound on the sum of the local losses over all primes is in Chapter 14. Factors and scale can be changed in the [lab](#/lab?preset=adelic).
 
 ## Exercises
 
-> Check: If every factor is divisible by $p$, does the curve still have a finite horizontal asymptote?
+> Check: For $T=\mathrm{diag}(2,2)$ with its two indices at two points at distance 1, find the geometric value $H(T)$, the local value $P_\lambda(T)$ at $v\mid 2$ and the local loss.
 
-> Solution: No. Let $m=\min_j v_p(d_j)>0$ and factor $p^{-\lambda m}$ out of the sum. The residual sum tends to the number of minimizing terms, so the loss grows like $\lambda m\ln p$. The weighted rank before taking logarithms tends to zero.
+> Solution: The Smith factors are $2,2$ and $q=2$. By Proposition 4.2, $H(T)=\ln 2$ and $P_\lambda(T)=\ln(2\cdot2^{-\lambda})=\ln 2-\lambda \ln 2$, so the local loss is $\lambda \ln 2$, growing linearly with the scale. The losses at the other primes vanish, so the sum over primes is $\lambda \ln 2=\frac{\lambda}{2}\ln(2\cdot 2)$, and Proposition 5.5 of [Valuations and adeles](#/read/valuations) holds with equality.
 
 > Check: Put both ends of a $q$-dimensional wire at one point and compute, by rule 3, the direct sum of $q$ copies of the scalar $1$ at a single point. Does the result agree with Example 2.4?
 

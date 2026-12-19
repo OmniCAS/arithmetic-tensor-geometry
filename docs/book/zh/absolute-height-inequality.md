@@ -1,6 +1,6 @@
 # 绝对谱高度不等式
 
-本章陈述射影直线上的绝对谱高度不等式（absolute spectral height inequality）：代数点在若干有限位上逼近有理目标的总收益，受点的绝对高度与无穷处一个显式二次型控制，且没有随点的次数增长的误差项。第 1 节陈述坐标线上的两层不等式；第 2 节用黄金比验证其中的负项不能删去；第 3 节陈述一般形式及其两个变体；第 4 节说明证明怎样摆脱次数误差，并证明其中的关键恒等式；第 5 节给出推论。本章依赖[两层局部量与谱高度](#/read/spectral-height-def)的全部定义（$h_2$、$n_v$、$\nu_v$、$c_v$、$d_v$、单频率收益 $I_1,I_2$、谱高度 $b_T$），[高度](#/read/heights)中的射影高度，以及[同时阿代尔比较定理](#/read/adelic-comparison-theorem)中多尺度局部测量的想法。全章使用自然对数。
+本章陈述射影直线上的绝对谱高度不等式（absolute spectral height inequality）：代数点在若干有限位上逼近有理目标的总收益，受点的绝对高度与无穷处一个显式二次型控制，且没有随点的次数增长的误差项。第 1 节陈述坐标线上的两层不等式；第 2 节用黄金比验证其中的负项不能删去；第 3 节陈述一般形式及其两个变体；第 4 节说明证明怎样摆脱次数误差，并证明其中的关键恒等式；第 5 节给出推论。本章依赖[两层局部量与谱高度](#/read/spectral-height-def)的全部定义（Fontaine 环 $A_{\mathrm{inf}}$ 与提升、$c_v$、$d_v$、单频率收益 $I_1,I_2$、谱高度 $b_T$），[赋值与阿代尔](#/read/valuations)中的 $n_v$、$\nu_v$（定义 3.1），[高度](#/read/heights)中的欧氏高度 $h_2$（定义 1.6）与射影高度，以及[同时阿代尔比较定理](#/read/adelic-comparison-theorem)中多尺度局部测量的想法。全章使用自然对数。
 
 ## 坐标线上的两层
 
@@ -30,11 +30,39 @@ $$\sum_v n_v b_3(c_v,d_v)<2h_2(x)-1.3753.$$
 
 定理 1.1 只用坐标目标、一个点和一个频率区间。本节陈述一般形式：按位换目标，按频率区间换点与测试阶数。设 $E/\mathbb{Q}$ 是有限 Galois 扩张，$e=[E:\mathbb{Q}]$，$v$ 取遍有限位。
 
-**定义 3.1（射影高度与旗）。** 固定 $L\in \mathrm{SL}_2(\mathbb{R})$。对非零行向量 $x\in E^2$，令 $h(x)=h([x])$ 为无穷处用 $‖\tau(x)L‖_2$、有限处用 $\min_i\nu_v(x_i)$ 的射影高度（见[高度](#/read/heights)）；由乘积公式，它与代表元无关。在每个有限位 $v$ 取一组旗基（flag basis）$\alpha_v,\beta_v$，即 $\mathrm{GL}_2(\mathbb{Z})$ 中一个矩阵的两行；第一行张成目标线（target line），赋以实权重 $w_v\ge0$，只有有限个 $w_v$ 非零。
+**定义 3.1（射影高度与旗，projective height and flags）。** 固定 $L\in \mathrm{SL}_2(\mathbb{R})$，约定 $\nu_v(0)=+\infty$。对非零行向量 $x\in E^2$，令
 
-**定义 3.2（标记、阶数与稳定性）。** 阶数轮廓（order profile）$a$ 是 $(0,\infty)$ 中具有紧支撑、取非负整数值的阶梯函数。在 $a(u)>0$ 处指定标记（mark）$P(u)\in \mathbb{P}^1(E)$，也按阶梯给出。给线 $[\alpha_v]$ 质量 $n_vw_v$；把质量 $a(u)du/u^2$ 平均分给 $P(u)$ 的各 Galois 共轭。若 $\mathbb{P}^1(E)$ 中每条线上累计的质量都不超过总质量的一半（允许相等），称数据是**稳定的**（stable），这一条件也称平衡条件。
+$$h(x)=h([x])=\frac{1}{e}\sum_{\tau}\ln‖\tau(x)L‖_2-\sum_v n_v\min_i\nu_v(x_i),$$
 
-**定义 3.3（局部收益与无穷处二次型，概述）。** 原文为每个有限位定义局部收益（local gain）$G_v$：在 $v\mid p$ 处，频率 $u,pu,p^2u,\dots$ 上的取值由 Frobenius 相联；在 Fontaine 环中按层读取标记的提升，每一层在前面读数的核上取最小非零输出的赋值，对测度 $du/u^2$ 积分后，扣除同一标量输入上重叠量的一半。$C_P(a)$ 与 $D_P(a)$ 是无穷处的显式二次型：令 $s=1/u$，不同区间之间的相互作用核为 $1/|s-s'|$，与关于零点的反射区间的相互作用核为 $1/(s+s')$；相同的点使前一核取负号，被每个复共轭交换的点对使后一核取负号。完整定义见 [385-4](#/papers/385-4) 第 2.1 节。
+其中 $\tau$ 取遍 $E$ 的复嵌入。这是无穷处用行列式为一的公共欧氏度量的射影高度（见[高度](#/read/heights)）；由乘积公式，它与代表元无关。$L$ 为单位矩阵、$x=(1,x_1)$ 时，$h(x)=h_2(x_1)$。在每个有限位 $v$ 取一组旗基（flag basis）$\alpha_v,\beta_v$，即 $\mathrm{GL}_2(\mathbb{Z})$ 中一个矩阵的两行；第一行张成目标线（target line），赋以实权重 $w_v\ge0$，只有有限个 $w_v$ 非零。
+
+**定义 3.2（标记、阶数与稳定性，marks, orders and stability）。** 阶数轮廓（order profile）$a$ 是 $(0,\infty)$ 中具有紧支撑、取非负整数值的阶梯函数。在 $a(u)>0$ 处指定标记（mark）$P(u)\in \mathbb{P}^1(E)$，也按阶梯给出。给线 $[\alpha_v]$ 质量 $n_vw_v$；把质量 $a(u)du/u^2$ 平均分给 $P(u)$ 的各 Galois 共轭。若 $\mathbb{P}^1(E)$ 中每条线上累计的质量都不超过总质量的一半，即不超过
+
+$$\frac{1}{2}\Big(\sum_v n_vw_v+R(a)\Big),\qquad R(f)=∫ f(u)\frac{du}{u^2},\qquad B(f)=∫ f(u)\frac{du}{u}.$$
+
+则称数据是**稳定的**（stable），这一条件也称平衡条件。允许相等，包括同一条有理线既是旗又是标记的情形。
+
+**定义 3.3（局部收益与无穷处二次型，local gain and archimedean quadratic forms）。** 固定 $v\mid p$ 与诱导 $v$ 的嵌入 $E\to \mathbb{C}_p$，把 $\nu_v$ 延拓为 $\nu$。记 $A=A_{\mathrm{inf}}$，$\varphi$ 为它的 Frobenius 自同构（把乘性提升 $⟨t⟩$ 的根系逐项取 $p$ 次方），$\theta,\xi,⟨t⟩$ 如[两层局部量与谱高度](#/read/spectral-height-def)定义 2.1。令 $\theta_s=\theta \varphi^s$，$\xi_s=\varphi^{-s}\xi$，则 $\theta_s$ 的核由 $\xi_s$ 生成。对 $x\in(\ln p)\mathbb{Q}$，记 $T_x$ 为赋值等于 $x$ 的一个乘性提升（$x<0$ 时取逆）。
+
+每个频率唯一地写成 $z=p^su$，$1\le u<p$。在基频率 $u$ 处，满足 $a_s=a(p^su)>0$ 的整数 $s$ 称为槽（slot）。取 $\mathrm{Frac}(A)^2$ 中满足
+
+$$\alpha_v y\in T_{uw_v/2}A,\qquad \beta_v y\in T_{-uw_v/2}A,\qquad H_{s,b}=A[1/p]/(\xi_s^b).$$
+
+前两式的列向量 $y$ 组成的格。在槽 $s$ 取 $P(p^su)$ 的一个在 $v$ 处本原的代表行 $\lambda_s\in E^2$（$\min_i\nu(\lambda_{s,i})=0$），用行的代数提升在 $H_{s,a_s}$ 中计算 $\lambda_s y$。在每个槽按 $j=0,\dots,a_s-1$ 的顺序读层（不同槽之间可以任意穿插）：在此前全部读数的公共核上取映射 $y\mapsto \theta_s(\lambda_s y/\xi_s^j)$，其非零输出的最小赋值称为主元（pivot）$m_{s,j}(u)$，然后限制到这个映射的核上继续。主元先对 $(\ln p)\mathbb{Q}$ 中的平移定义，再按连续性延拓到实平移（原文引理 2.2）。令
+
+$$D_v^0=∫_{[1,p)}\sum_s p^{-s}\sum_{0\le j<a_s}m_{s,j}(u)\frac{du}{u^2},\qquad C_p^0(a)=(\ln p)\sum_{k\ge1}∫_0^{\infty}a(z)a(z/p^k)\frac{dz}{z^2},\qquad G_v=D_v^0-\frac{1}{2}C_p^0(a).$$
+
+$G_v$ 称为 $v$ 处的局部收益；减去 $C_p^0(a)/2$ 是扣除同一标量输入上不同槽之间接触的一半。
+
+在无穷处，把有标记的频率分成阶数 $a_I$ 与标记 $P_I$ 都不变的区间 $I$，令
+
+$$T_I=\frac{\sup I}{\inf I},\qquad \Gamma_0=\gamma+\ln(2\pi),\qquad ℋ(T)=\frac{T\ln T-(T-1)\ln(T-1)}{T-1},$$
+
+其中 $\gamma$ 是 Euler 常数。$P_I=P_J$ 时 $\epsilon_{IJ}=1$，否则 $\epsilon_{IJ}=-1$。若对 $E$ 的每个嵌入诱导的每个复共轭 $c$ 都有 $P(u')=cP(u)$，令 $\eta(u,u')=-1$，否则 $\eta(u,u')=1$。令
+
+$$C_P(a)=\frac{1}{2}\sum_I a_I^2R(I)(ℋ(T_I)-\Gamma_0)-\frac{1}{4}\sum_{I\ne J}\epsilon_{IJ}a_Ia_J∫_I∫_J\frac{du\,du'}{uu'|u-u'|},\qquad D_P(a)=\frac{1}{4}∫∫\eta(u,u')\frac{a(u)a(u')}{u+u'}\frac{du\,du'}{uu'}.$$
+
+第一式的第二个和对有序对 $I\ne J$ 求和，等价于原文对无序对求和、系数取 $\frac{1}{2}$；第二式在整个有标记的正方形上积分。在倒数变量 $s=1/u$ 下，两个核连同测度分别化为 $ds\,ds'/|s-s'|$ 与 $ds\,ds'/(s+s')$。出处：[385-4](#/papers/385-4) 第 2.1 节的式 (2.1)–(2.4)。
 
 **定理 3.4（绝对谱高度不等式，预印本定理）。** 对任意有限 Galois 扩张 $E/\mathbb{Q}$、任意 $L\in \mathrm{SL}_2(\mathbb{R})$ 和稳定的旗、权重、阶数与标记数据，
 
@@ -52,9 +80,13 @@ $$\sum_v n_v(G_v-w_v h(\alpha_v))\le∫ a(u)h(P(u))\frac{du}{u^2}+\frac{C_P(a)+D
 
 $$\sum_v n_v(G_v^E-w_v h(\alpha_v))\le \frac{1}{e}\sum_g∫ a_g h(\Lambda_g)\frac{du}{u^2}+\frac{1}{2e}A_{*,b}(a).$$
 
-其中 $G_v^E$ 是原文第 10 节对代数旗定义的局部收益，$A_{*,b}$ 是按类修正的无穷处二次型。出处：[385-4 的定理 10.2](#/papers/385-4)。
+这里旗线 $\alpha_v\in \mathbb{P}^1(E)$ 可以是代数的，高度 $h$ 用这些 Hermite 度量按定义 3.1 的方式计算；线 $\Lambda$ 的质量是 $\alpha_v=\Lambda$ 的各位的 $n_vw_v$ 之和加上 $\frac{1}{e}\sum_g$ 在 $\Lambda_g=\Lambda$ 处 $a_g\,du/u^2$ 的积分。$G_v^E=\frac{1}{e}(V_v^E-\frac{1}{2}C_v(a)-\frac{\delta_v}{4}\sum_g R(a_g^2))$ 是原文定义 10.1 对代数旗定义的局部收益，其中 $V_v^E$ 是秩二的局部体积，$C_v$ 是标量接触项，$\delta_v$ 是 $E_v/\mathbb{Q}_p$ 的差积（different）的赋值；$A_{*,b}$ 是按类修正的无穷处二次型。出处：[385-4 的定理 10.2](#/papers/385-4)。
 
-**注 3.8。** 定理 1.1 是定理 3.4 的特例经过优化得到的：取一个非有理点，在区间 $[1,T)$ 上取阶数二，各位的目标取坐标线，再对每个位的权重优化。单频率收益 $I_2(uw)$ 关于 $du/u^2$ 的积分给出[两层局部量与谱高度](#/read/spectral-height-def)中的 $b_T$；常数 $0.8588$ 与 $1.3753$ 来自无穷处二次型与标量接触项的显式计算（原文推论 3.5）。
+**注 3.8。** 定理 1.1 是定理 3.4 的特例经过优化得到的：取一个非有理点，在区间 $[1,T)$ 上取阶数二，各位的目标取坐标线，再对每个位的权重优化。单频率收益 $I_2(uw)$ 关于 $du/u^2$ 的积分给出[两层局部量与谱高度](#/read/spectral-height-def)中的 $b_T$；无穷处二次型与标量接触项给出常数（原文推论 3.5）：对 $T>1$，记 $F(x)=x\ln x$，
+
+$$K_\epsilon(T)=-\Gamma_0+\frac{-F(q)-F(\ell)+\epsilon D(T)/2+2\sum_{p,j\ge1}(\ln p)(p^{-j}-q)_+}{\ell},\qquad q=\frac{1}{T},\quad \ell=1-q,\quad D(T)=F(2)-2F(1+q)+F(2q),$$
+
+取 $P=[1:x]$、$L$ 为单位矩阵、目标为坐标线并对权重优化，得到对每个 $x\in \overline{\mathbb{Q}}\setminus \mathbb{Q}$ 有 $\sum_v n_vb_T(c_v,d_v)\le 2h_2(x)+K_{+1}(T)$，$x$ 全实时右端可换成 $2h_2(x)+K_{-1}(T)$。和式只含 $p^j<T$ 的素数幂：$T=2$ 时为空，$T=3$ 时只有 $p=2$。计算得 $K_{+1}(2)\approx-0.85890$，$K_{-1}(3)\approx-1.37537$，定理 1.1 中的 $0.8588$ 与 $1.3753$ 是它们的舍入，所以那里的不等号是严格的。
 
 ## 摆脱次数误差
 
@@ -74,7 +106,7 @@ $$\sum_{i=0}^n q_i(2i-n)=a\frac{n(n+1)(n+2)}{6}.$$
 
 本节由定理 1.1 与[两层局部量与谱高度](#/read/spectral-height-def)的计算得到非分歧接触在不等式中的贡献，并说明后续用途。
 
-**推论 5.1（非分歧接触的贡献）。** 在定理 1.1 中，非分歧位上的单零点或单极点对两个和式的贡献为 $0$；奇素数 $p$ 处的二重零点或二重极点对两个和式的贡献都是 $n_v\ln p$。
+**推论 5.1（非分歧接触的贡献）。** 在定理 1.1 中，非分歧位上的单零点或单极点对两个和式的贡献为 $0$；非分歧的奇素数 $p$ 之上的位处的二重零点或二重极点对两个和式的贡献都是 $n_v\ln p$。
 
 *证明。* 单零点或单极点有 $m=1$，由同章推论 2.6，$c_v=\ln p$，$d_v=0$；$d_+=0$，故 $b_T(c_v,0)=0$。奇素数处 $m=2$，$c_v=2\ln p$，$d_v=\ln p$，$2c_v-d_v=3\ln p$。$T=2$ 时 $Td_v=2\ln p\le3\ln p$，$T=3$ 时 $Td_v=3\ln p\le3\ln p$，两种情形平方项都为零，$b_T(c_v,d_v)=d_v=\ln p$。乘以权重 $n_v$ 即得。∎
 

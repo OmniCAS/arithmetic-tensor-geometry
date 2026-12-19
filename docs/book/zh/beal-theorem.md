@@ -80,7 +80,7 @@ $$7^k\le\frac{x^2-xy+y^2}{3^j}<\exp(75.08),\qquad j=1\ \text{if}\ 3\mid S,\quad 
 
 于是 $k\le38$。
 
-*证明思路。* 右边的不等式由引理 2.2 与定理 1.7 给出（$75.08=2\times37.54$）。记 $Q=x^2-xy+y^2$。引理 2.2 还说明 $Q/3^j$ 与 $6S$ 互素且大于 $1$。取 $Q/3^j$ 的任一素因子 $\ell$。由 $SQ=z^k$ 与 $\ell\nmid 3S$，$\ell$ 在 $Q/3^j$ 中的重数等于 $k$ 乘以它在 $z$ 中的重数，至少为 $k$。由于 $x,y$ 互素，$\ell\nmid y$；$r=-x/y$ 模 $\ell$ 满足 $r^2+r+1\equiv0$，故 $r^3\equiv1$，又 $\ell\ne3$ 使 $r≢1$，所以 $r$ 的阶为三。于是 $3\mid \ell-1$，$\ell\ge7$，从而 $Q/3^j\ge7^k$。由 $75.08<39\ln 7$ 得 $k\le38$。剩余的 $4\le k\le38$ 用降幂、已有的小指数结果及同余排除，$k=3$ 用经典递降。
+*证明思路。* 右边的不等式由原文引理 2.2 与定理 1.7 给出（$75.08=2\times37.54$）。记 $Q=x^2-xy+y^2$。原文引理 2.2 还说明 $Q/3^j$ 与 $6S$ 互素且大于 $1$。取 $Q/3^j$ 的任一素因子 $\ell$。由 $SQ=z^k$ 与 $\ell\nmid 3S$，$\ell$ 在 $Q/3^j$ 中的重数等于 $k$ 乘以它在 $z$ 中的重数，至少为 $k$。由于 $x,y$ 互素，$\ell\nmid y$；$r=-x/y$ 模 $\ell$ 满足 $r^2+r+1\equiv0$，故 $r^3\equiv1$，又 $\ell\ne3$ 使 $r≢1$，所以 $r$ 的阶为三。于是 $3\mid \ell-1$，$\ell\ge7$，从而 $Q/3^j\ge7^k$。由 $75.08<39\ln 7$ 得 $k\le38$。剩余的 $4\le k\le38$ 用降幂、已有的小指数结果及同余排除，$k=3$ 用经典递降。
 
 **定理 3.3（两项分类，预印本定理）。** (a) 正整数 $x,y>1$，$n>2$，$q\ge2$ 时，Nagell–Ljunggren 方程 $(x^n-1)/(x-1)=y^q$ 仅有解 $(x,y,n,q)=(3,11,5,2),(7,20,4,2),(18,7,3,3)$。(b) 若 $x,y$ 为非零有理数，整数 $i,j\ge2$ 且不同时为二，则带符号的 Catalan 方程 $\pm x^i\pm y^j=1$ 仅有两项为 $9,-8$、指数依次为 $2,3$ 的解，允许互换。
 
@@ -104,8 +104,8 @@ $$d\ge3,\qquad d>\frac{n^{1-3/\sqrt{10}}}{52}.$$
 
 | 步长 | 奇偶条件 | 原文给出的必要条件 | 实际搜索上限 | 不同的强幂数对 $n,n+d$ |
 |---|---|---|---|---|
-| $1$ | $4\mid n$ | $ns^3<2^{112.15}$ | $2^{114}$ | $46$ |
-| $2$ | $n$ 为奇数 | $ns^3<2^{127.35}$ | $3\cdot2^{126}$ | $15$ |
+| $1$ | $4\mid n$ | $ns^3<2^{112.15}$ | $ns^3\le2^{114}$ | $46$ |
+| $2$ | $n$ 为奇数 | $ns^3<2^{127.35}$ | $ns^3\le3\cdot2^{126}$ | $15$ |
 
 **注 4.3。** 即使 $s=1$，逐个扫描平方数也太慢。原文把 $d(n+d)$ 写成 $d+rs\sqrt{-ds}$ 的范数，再利用 $n+d=u^2v^3$ 中 $\min(u,v)\le(n+d)^{1/5}$，先在理想格中枚举较小的归一化范数。得到候选对后，每一对只需指出一个在 $n-d$ 中恰好出现一次的素数即可排除。例如 $8,9$ 的左邻是 $7$，步长二的 $25,27$ 的左邻是 $23$。
 
@@ -120,7 +120,7 @@ $$d\ge3,\qquad d>\frac{n^{1-3/\sqrt{10}}}{52}.$$
 - **Beal。** 用 Clang 21 和 C++17 重跑原稿的[枚举程序](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/verification/direct/direct.cpp#L9-L42)，即命题 3.1 的搜索。两个集合分别有 23,299 和 546,773 个值。遍历 271,433,350 对，和命中 167 次，差命中 258 次，互素命中均为 0。同一恒等式可重复命中。这个检查只覆盖至多一个指数为三且已落入大小界的情形。
 - **强幂数。** 用独立 Python 计算逐行核对[步长一的表](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/verify/pairs.tsv)、[素数证书](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/verify/primes.json)和[步长二的表及证书](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/step2/pairs.json)。61 对的幂分解、范围、奇偶性及左邻项的一次素因子均吻合。小素数用试除，大素数按 $p-1$ 的分解递归检查乘法阶。此检查未重跑[两次完整格搜索](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/verification/computations/README.md)，不能独立保证候选表无遗漏。
 
-**注 5.1（形式化）。** [Family 385 的 Lean 说明](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md)列出 Beal 猜想和由等指数情形推出的费马大定理。其 Beal 证明走另一条路线，另三篇预印本的主要定理均未被这份形式化覆盖。本书也没有据此认证谱高度不等式。外部检查见[附录的核验记录](#/read/verification-audit)。以本章结果为前提的后续预印本（幂之间的间隔、强 Fermat–Catalan 问题、小素数重数自由的分类、Brocard–Ramanujan 方程）放在前沿文献部分的“幂方程”与“素因子的重数与强幂数”两章。
+**注 5.1（形式化）。** [Family 385 的 Lean 说明](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md)列出 Beal 猜想和由等指数情形推出的费马大定理。其 Beal 证明走另一条路线，另三篇预印本的主要定理均未被这份形式化覆盖。本书也没有据此认证谱高度不等式。外部检查见[附录的核验记录](#/read/verification-audit)。以本章结果为前提的后续预印本（幂之间的间隔、强 Fermat–Catalan 问题、小素数重数自由的分类、Brocard–Ramanujan 方程）放在前沿文献部分的“幂方程”“素因子的重数与强幂数”与“另证与条件路线”三章。
 
 ## 习题
 

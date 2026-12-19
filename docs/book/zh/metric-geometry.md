@@ -126,21 +126,21 @@ $$d_{ij}d_{kl}\le d_{ik}d_{jl}+d_{il}d_{jk}.$$
 
 **命题 5.2。** 实希尔伯特空间中的距离满足 Ptolemy 不等式。
 
-*证明。* 设 $a,b,c,d$ 四点，若 $a,b,c$ 中有一点等于 $d$，不等式直接成立；下设三者都不等于 $d$。令 $x^{*}=(x-d)/‖x-d‖^2$。对 $u=x-d$，$v=y-d$，
+*证明。* 设 $a,b,c,o$ 四点，若 $a,b,c$ 中有一点等于 $o$，不等式直接成立；下设三者都不等于 $o$。令 $x^{*}=(x-o)/‖x-o‖^2$。对 $u=x-o$，$v=y-o$，
 
 $$‖x^{*}-y^{*}‖^2=\frac{1}{‖u‖^2}+\frac{1}{‖v‖^2}-\frac{2⟨u,v⟩}{‖u‖^2‖v‖^2}=\frac{‖u-v‖^2}{‖u‖^2‖v‖^2}.$$
 
-所以 $‖x^{*}-y^{*}‖=‖x-y‖/(‖x-d‖‖y-d‖)$。对 $a^{*},b^{*},c^{*}$ 用三角不等式 $‖a^{*}-c^{*}‖\le‖a^{*}-b^{*}‖+‖b^{*}-c^{*}‖$，两边乘以 $‖a-d‖‖b-d‖‖c-d‖$，得 $‖a-c‖‖b-d‖\le‖a-b‖‖c-d‖+‖b-c‖‖a-d‖$。∎
+所以 $‖x^{*}-y^{*}‖=‖x-y‖/(‖x-o‖‖y-o‖)$。对 $a^{*},b^{*},c^{*}$ 用三角不等式 $‖a^{*}-c^{*}‖\le‖a^{*}-b^{*}‖+‖b^{*}-c^{*}‖$，两边乘以 $‖a-o‖‖b-o‖‖c-o‖$，得 $‖a-c‖‖b-o‖\le‖a-b‖‖c-o‖+‖b-c‖‖a-o‖$。四点的任意排列都是这种形式。∎
 
 **定理 5.3。** CAT(0) 空间中的距离满足 Ptolemy 不等式。特别地，度量树中有限点集上的距离是 Ptolemy 伪度量。
 
 这是经典结果（Foertsch、Lytchak 与 Schroeder 2007），本章不证。第二句由定理 3.6 得到。反过来不成立：Ptolemy 伪度量不一定能等距嵌入 CAT(0) 空间。
 
-**定义 5.4（距离二次型与 Cayley–Menger 行列式，Cayley–Menger determinant）。** 对 $m+1$ 个点的距离 $d_{ij}$（$1\le i,j\le m+1$），令 $D=(d_{ij}^2)$ 为平方距离矩阵。在超平面 $\sum_i\lambda_i=0$ 上定义二次型 $q_D(\lambda)=-\frac{1}{2}\lambda^{\mathrm{T}}D\lambda$。Cayley–Menger 行列式是在 $D$ 外加一行一列得到的矩阵 $B$ 的行列式
+**定义 5.4（距离二次型与 Cayley–Menger 行列式，distance quadratic form and Cayley–Menger determinant）。** 对 $m+1$ 个点的距离 $d_{ij}$（$1\le i,j\le m+1$），令 $D=(d_{ij}^2)$ 为平方距离矩阵。在超平面 $\sum_i\lambda_i=0$ 上定义二次型 $q_D(\lambda)=-\frac{1}{2}\lambda^{\mathrm{T}}D\lambda$。Cayley–Menger 行列式是在 $D$ 外加一行一列得到的矩阵 $B$ 的行列式
 
 $$\mathrm{CM}(D)=\det B,\qquad B_{00}=0,\quad B_{0j}=B_{j0}=1,\quad B_{ij}=d_{ij}^2\quad(1\le i,j\le m+1).$$
 
-**定理 5.5（Schoenberg 判据与体积公式，Schoenberg criterion）。** 距离 $d_{ij}$ 能由某个欧氏空间中的点实现，当且仅当 $q_D$ 在超平面 $\sum_i\lambda_i=0$ 上半正定。若 $P_0,\dots,P_m\in \mathbb R^m$，则 $\mathrm{CM}(D)=(-1)^{m+1}2^m(m!)^2\mathrm{Vol}_m(P_0,\dots,P_m)^2$，其中 $\mathrm{Vol}_m$ 是这些点张成的单形的体积。
+**定理 5.5（Schoenberg 判据与体积公式，Schoenberg criterion and volume formula）。** 距离 $d_{ij}$ 能由某个欧氏空间中的点实现，当且仅当 $q_D$ 在超平面 $\sum_i\lambda_i=0$ 上半正定。若 $P_0,\dots,P_m\in \mathbb R^m$，则 $\mathrm{CM}(D)=(-1)^{m+1}2^m(m!)^2\mathrm{Vol}_m(P_0,\dots,P_m)^2$，其中 $\mathrm{Vol}_m$ 是这些点张成的单形的体积。
 
 这是经典结果（Schoenberg 1935；体积公式来自 Cayley 与 Menger），本章不证。体积公式在 $m=1$ 时给出 $2d_{01}^2$，在 $m=2$ 时给出三角形面积平方的 $-16$ 倍。
 

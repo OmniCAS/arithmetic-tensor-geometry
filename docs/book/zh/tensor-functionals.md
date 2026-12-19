@@ -1,6 +1,6 @@
 # 张量泛函与局部损失
 
-本章定义算术张量几何的基本对象：带温度的软和（soft sum with temperature）$\operatorname{soft}_w$、张量泛函（tensor functional）、几何张量泛函与局部张量泛函，以及局部损失（local loss）。本章只证明这些定义的直接推论：软和的上下界、共享标签与按分量的取值界、尺度变换，以及整矩阵的几何值与局部值。比较定理放在[同时阿代尔比较定理](#/read/adelic-comparison-theorem)一章。本章依赖[张量：秩、限制、直和与 Kronecker 积](#/read/tensors)中的限制与直和，[度量与凸几何](#/read/metric-geometry)中平面凸体的平均宽度等于半周长，[赋值与阿代尔](#/read/valuations)中的位、绝对值归一化与 Smith 标准形，以及[放置与价格](#/read/placements-prices)中的放置张量、导线与共享标签。全章使用自然对数 $\ln$。
+本章定义算术张量几何的基本对象：带温度的软和（soft sum with temperature）$\operatorname{soft}_w$、张量泛函（tensor functional）、几何张量泛函与局部张量泛函，以及局部损失（local loss）。本章只证明这些定义的直接推论：软和的上下界、共享标签与按分量的取值界、尺度变换，以及整矩阵的几何值与局部值。比较定理放在[同时阿代尔比较定理](#/read/adelic-comparison-theorem)一章。本章依赖[张量：秩、限制、直和与 Kronecker 积](#/read/tensors)中的限制与直和，[度量与凸几何](#/read/metric-geometry)中平面凸体的平均宽度等于半周长，[赋值与阿代尔](#/read/valuations)中的位、绝对值归一化、Smith 标准形与整矩阵的局部损失 $L_p(\lambda)$（定义 5.3），以及[放置与价格](#/read/placements-prices)中的放置张量、导线与共享标签。全章使用自然对数 $\ln$。
 
 ## 带温度的软和
 
@@ -88,13 +88,13 @@ $$H(T)=\ln q,\qquad P_\lambda(T)=\ln \sum_{j=1}^{q}|d_j|_p^{\lambda}.$$
 
 *证明。* 写 $T=UDV$，$U,V$ 是整可逆矩阵，$D$ 是 Smith 形（见[赋值与阿代尔](#/read/valuations)）。$U,V$ 及其逆在每个素数处都是整映射，分别作用在两个点位上，所以由规则 2，$T$ 与 $D$ 的值相同。去掉 $D$ 的零行零列也是整映射，并且可以整地补回，所以值不变。剩下的是 $q$ 个 $1\times1$ 标量 $d_j$ 在两点上的直和，温度为两点距离 1。对 $H$，平凡赋值给出 $H(d_j)=0$，由命题 1.2(b)，$H(T)=\ln q$。对 $P_\lambda$，$P_\lambda(d_j)=\lambda \ln|d_j|_v=\lambda \ln|d_j|_p$，于是 $P_\lambda(T)=\ln \sum_j\exp(\lambda \ln|d_j|_p)=\ln \sum_j|d_j|_p^{\lambda}$。∎
 
-**定义 4.3（整矩阵的局部损失）。** 在命题 4.2 的设定下，记
+**注 4.3（与整矩阵局部损失的关系）。** [赋值与阿代尔](#/read/valuations)定义 5.3 对整矩阵定义了
 
 $$L_p(\lambda)=\ln q-\ln \sum_{j=1}^q p^{-\lambda v_p(d_j)},$$
 
-其中 $v_p$ 是 $p$ 进赋值。由命题 4.2，它就是 $T$ 在任一 $v\mid p$ 处的局部损失。若 $p\nmid d_1\cdots d_q$，和式的每一项为 1，$L_p(\lambda)=0$。
+其中 $v_p$ 是 $p$ 进赋值。由命题 4.2 与 $|d_j|_p^{\lambda}=p^{-\lambda v_p(d_j)}$，在本节的放置下，$L_p(\lambda)$ 就是 $T$ 在任一 $v\mid p$ 处按定义 4.1 计算的局部损失 $H(T)-P_\lambda(T)$，与 $H$ 和 $P_\lambda$ 的选取无关。
 
-**例 4.4。** 设 $m>0$，$T_m=\mathrm{diag}(1,2^m)$。在有理数上两列独立；模 2 时第二列变成零，秩从 2 降到 1，与 $m$ 无关。局部损失区分不同的 $m$：只有 $p=2$ 的损失非零，
+**例 4.4。** 这是[赋值与阿代尔](#/read/valuations)例 5.4 的矩阵，现在读作张量泛函的局部损失。设 $m>0$，$T_m=\mathrm{diag}(1,2^m)$。在有理数上两列独立；模 2 时第二列变成零，秩从 2 降到 1，与 $m$ 无关。局部损失区分不同的 $m$：只有 $p=2$ 的损失非零，
 
 $$L_2(\lambda)=\ln 2-\ln(1+2^{-m\lambda}).$$
 
@@ -104,13 +104,13 @@ $$L_2(\lambda)=\ln 2-\ln(1+2^{-m\lambda}).$$
 fig-prime-depth
 ```
 
-**注 4.5。** 由 Smith 标准形，$T$ 模 $p$ 的秩等于 $p$ 不整除的 $d_j$ 的个数：$U,V$ 的行列式为 $\pm1$，模 $p$ 后仍可逆。因此当 $\lambda \to \infty$ 时 $\sum_j p^{-\lambda v_p(d_j)}$ 趋于 $T$ 模 $p$ 的秩，若模 $p$ 的秩为正，局部损失趋于 $\ln q$ 减去模 $p$ 秩的对数；有限尺度下，每个 Smith 因子贡献 $p^{-\lambda v_p(d_j)}$，因而同时记录整除的深度。各素数处的局部损失之和的上界见第 14 章。可在[实验台](#/lab?preset=adelic)改动因子和尺度。
+**注 4.5。** 由[赋值与阿代尔](#/read/valuations)命题 5.1，$T$ 模 $p$ 的秩等于 $p$ 不整除的 $d_j$ 的个数。因此当 $\lambda \to \infty$ 时 $\sum_j p^{-\lambda v_p(d_j)}$ 趋于 $T$ 模 $p$ 的秩，若模 $p$ 的秩为正，局部损失趋于 $\ln q$ 减去模 $p$ 秩的对数；有限尺度下，每个 Smith 因子贡献 $p^{-\lambda v_p(d_j)}$，因而同时记录整除的深度。各素数处的局部损失之和的上界见第 14 章。可在[实验台](#/lab?preset=adelic)改动因子和尺度。
 
 ## 习题
 
-> 自测：若每个因子都被 $p$ 整除，曲线还有有限的水平渐近线吗？
+> 自测：对 $T=\mathrm{diag}(2,2)$，两个指标放在相距 1 的两点上，求几何值 $H(T)$、$v\mid 2$ 处的局部值 $P_\lambda(T)$ 与局部损失。
 
-> 解答：没有。令 $m=\min_j v_p(d_j)>0$，先从和式中提出 $p^{-\lambda m}$。余下的和趋于取得最小值的项数，故损失按 $\lambda m\ln p$ 线性增长到无穷。取对数前的加权秩才趋于零。
+> 解答：Smith 因子为 $2,2$，$q=2$。由命题 4.2，$H(T)=\ln 2$，$P_\lambda(T)=\ln(2\cdot2^{-\lambda})=\ln 2-\lambda \ln 2$，局部损失为 $\lambda \ln 2$，随尺度线性增长。其他素数处损失为零，所以各素数处的损失之和为 $\lambda \ln 2=\frac{\lambda}{2}\ln(2\cdot 2)$，这时[赋值与阿代尔](#/read/valuations)命题 5.5 取等号。
 
 > 自测：把 $q$ 维导线的两端放在同一点位，按规则 3 计算 $q$ 个标量 $1$ 在单点上的直和，结果与例 2.4 一致吗？
 

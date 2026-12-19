@@ -105,7 +105,7 @@ Source: Theorem 1.1 of [379-7](#/papers/379-7). Together with Proposition 4.2 th
 **Theorem 5.2 (approximation lower bounds for T states, preprint theorem).** Consider $m$ copies of a T state.
 
 1. Under Hypothesis 3 of the paper, at error $2^{-m}$, $\liminf_m (\log_2\chi_{2^{-m}})/m\ge1/448$.
-2. For fixed error below $1/\sqrt{2}$, $\chi$ grows superpolynomially.
+2. Under the same hypothesis, for fixed error below $1/\sqrt{2}$, $\chi$ grows superpolynomially.
 3. Assuming in addition the transfer inequality (14) of the paper, there is an exponential lower bound at every fixed error below one.
 
 Source: [Theorem 1 and Corollary 2 of arXiv:2612.01650](https://hexagonmath.org/pdf/2612.01650v1#page=2). The three precision regimes must not be mixed.

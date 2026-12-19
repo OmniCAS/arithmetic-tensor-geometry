@@ -94,7 +94,7 @@ This section defines the two ways of combining tensors and proves that rank is c
 
 *Proof.* Let $T≼ D_S(r)$ and $T'≼ D_S(s)$. By Lemmas 4.3 and 3.2, $T\oplus T'≼ D_S(r)\oplus T'≼ D_S(r)\oplus D_S(s)\simeq D_S(r+s)$, and likewise for the product. The two statements on subrank reverse the direction of restriction and are proved the same way. ∎
 
-**Remark 4.5.** The inequalities of Proposition 4.4 are strict in general. Rank can be strictly submultiplicative under the Kronecker product; this is why the next chapter takes powers of tensors and studies asymptotic rank.
+**Remark 4.5.** The inequalities of Proposition 4.4 can be strict. Rank can be strictly submultiplicative under the Kronecker product; this is why the next chapter takes powers of tensors and studies asymptotic rank.
 
 ## Flattenings and flattening rank
 
@@ -118,7 +118,7 @@ This section regards a tensor of order three as a matrix and uses matrix rank to
 
 > Check: Use Lemma 4.3 to compute $R(D_2\otimes D_3)$ and $Q(D_2\otimes D_3)$.
 
-> Solution: $D_2\otimes D_3\simeq D_6$. Proposition 3.3 gives $R\le6$, Proposition 5.3 gives $R\ge Q\ge6$, and $Q\le r_1=6$, so both equal $6$.
+> Solution: $D_2\otimes D_3\simeq D_6$. Proposition 3.3 gives $R\le6$; $D_6≼ D_6$ gives $Q\ge6$; by Proposition 5.3 and Lemma 5.2, $Q\le r_1(D_6)=6\le R$. So both equal $6$.
 
 > Check: What are the three flattening ranks of $e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_0$? What is its rank?
 

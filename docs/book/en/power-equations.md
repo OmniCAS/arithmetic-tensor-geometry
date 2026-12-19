@@ -4,7 +4,7 @@ This chapter shows how the two-layer local quantities, the absolute spectral hei
 
 ## Preliminaries
 
-This section collects the definitions and known results used in several sections. At a finite place $v\mid p$ write $\mathrm{v}=\nu_v/\log p$, the valuation with $\mathrm{v}(p)=1$; $\nu_v$ and the weights $n_v$ are as in Definition 1.1 of [Chapter 16](#/read/spectral-height-def). $\zeta$ denotes a primitive cube root of unity.
+This section collects the definitions and known results used in several sections. At a finite place $v\mid p$ write $\mathrm{v}=\nu_v/\log p$, the valuation with $\mathrm{v}(p)=1$; $\nu_v$ and the weights $n_v$ are as in Definition 3.1 of [Chapter 4](#/read/valuations). $\zeta$ denotes a primitive cube root of unity.
 
 **Definition 1.1 (primitive sums and full numbers).** Three pairwise coprime nonzero integers with $T_1+T_2+T_3=0$ form a primitive sum, also written $A=B+C$, and we put $M=\max_i|T_i|$, $H=\log M$. A nonzero integer $N$ is $k$-full if every prime factor of $|N|$ occurs with multiplicity at least $k$; by convention $1$ is $k$-full for every $k$. In the Eisenstein integers $\mathbb{Z}[\zeta]$ fullness and coprimality refer to orders at prime ideals. For a nonzero integer $N$ and $k\ge1$ put
 

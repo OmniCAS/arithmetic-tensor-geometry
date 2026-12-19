@@ -32,7 +32,7 @@ $$(1-\rho)\log(c_1\cdots c_m)\le \log\mathrm{rad}\left(\prod_{i=1}^{m}a_i(c_i-a_
 
 A prime dividing several fractions is counted once on the right; $Ψ$ is fixed before the fractions are chosen. This is the rational form of the Lean theorem `jointRadicalBound` of [383-2](#/papers/383-2), written as restated in the manuscript of Section 4; the case $m=1$ is rational abc. It is also the truncated Vojta inequality on $(\mathbb{P}^1)^m$ with boundary $0,1,\infty$ in each factor. The audit status of that Lean proof is in [Verification records](#/read/verification-audit).
 
-**Remark 1.6 (three kinds of premise).** The theorems of this chapter fall into three classes by premise. The first uses only inequalities already checked in Lean: the cyclic comparison of OpenAI's Beal Lean library (Theorem 1.7 and Lemma 5.3 of [Equations in perfect powers](#/read/power-equations)) and Theorem 1.5. The second assumes OpenAI preprint theorems that are not formalized: Theorems 2.1, 3.3 and 10.2 of [385-4](#/papers/385-4), Theorem 3.5 of [385-2](#/papers/385-2) with the local lemmas of its Section 15, and the dihedral comparison of [385-1](#/papers/385-1) (Theorem 1.6 of [Equations in perfect powers](#/read/power-equations)). The third makes further assumptions, such as rational abc, truncated Vojta inequalities in arbitrary dimension, uniformity in genus, or intermediate statements of third-party Lean projects. Remark 1.8 of [Equations in perfect powers](#/read/power-equations) records that the Family 385 Lean notes do not cover the second class.
+**Remark 1.6 (three kinds of premise).** The theorems of this chapter fall into three classes by premise. The first uses only inequalities already checked in Lean: the cyclic comparison of OpenAI's Beal Lean library (Theorem 1.7 and Lemma 5.3 of [Equations in perfect powers](#/read/power-equations)) and Theorem 1.5 of this chapter. The second assumes OpenAI preprint theorems that are not formalized: Theorems 2.1, 3.3 and 10.2 of [385-4](#/papers/385-4), Theorem 3.5 of [385-2](#/papers/385-2) with the local lemmas of its Section 15, and the dihedral comparison of [385-1](#/papers/385-1) (Theorem 1.6 of [Equations in perfect powers](#/read/power-equations)). The third makes further assumptions, such as rational abc, truncated Vojta inequalities in arbitrary dimension, uniformity in genus, or intermediate statements of third-party Lean projects. Remark 1.8 of [Equations in perfect powers](#/read/power-equations) records that the Family 385 Lean notes do not cover the second class.
 
 ## Maximal number of $k$-full terms in a primitive progression
 
@@ -320,7 +320,7 @@ Let $Δ_{12}^{>3}(A)=\sum_{p\mid A,\ p>3}(1-v_p(A)/12)_+\log p$, $\mathrm{rad}_{
 3. **Inactive places.** Comparing the first-order term of $z^{12}$ in the canonical lift of $\varepsilon A$ gives the defect $(1-v_p(A)/12)_+$ at $p\mid A$ (with extra shifts $1/2$ and $1$ at $p=3,2$).
 4. **Factorials.** For $n\ge39$, $2,3\nmid n!\pm1$. From $v_p(n!)\ge \lfloor n/p\rfloor$, summing by ranges gives $Δ_{12}^{>3}(n!)\le \frac{11}{12}\vartheta(n)-\frac{1}{12}\sum_{j=2}^{12}\vartheta(n/j)$ with $\vartheta$ the Chebyshev function. By the Rosser–Schoenfeld estimates the right side is at most $0.76164852n$ for $n\ge1.5\times10^8$, while $\log B\ge n(\log n-1)$, so the master inequality fails. Squares are powerful, and the remaining $8\le n<1.5\times10^8$ are checked by a C program that verifies $n!+1$ is a quadratic nonresidue modulo at least one of 36 consecutive primes.
 
-**Conditions and checks.** The original states that all conclusions assume Theorem 3.5 and Lemmas 15.8–15.12 of [385-2](#/papers/385-2) and that the author does not claim to have verified that theorem independently. Numerical constants and finite exclusions are rechecked by accompanying programs. The original comes with a Lean prototype that formalizes the algebraic identities, the defect simplifications and the derivations from the master inequality to the corollaries; the bridge from `OAI.NumberTheory.Beal.Spectral` in Lean ($F=\mathbb{Q}$) to Theorem 3.5 of 385-2 ($F=\mathbb{Q}(\sqrt3)$) is not completed. Corollary 11.2(2) has the same conclusion as Hexagon 2612.02559 (see the [bibliography](#/read/bibliography)), under different premises. The original declares that all content was checked by a human.
+**Conditions and checks.** The original states that all conclusions assume Theorem 3.5 and Lemmas 15.8–15.12 of [385-2](#/papers/385-2) and that the author does not claim to have verified that theorem independently. Numerical constants and finite exclusions are rechecked by accompanying programs. The original comes with a Lean prototype that formalizes the algebraic identities, the defect simplifications and the derivations from the master inequality to the corollaries; the bridge from `OAI.NumberTheory.Beal.Spectral` in Lean ($F=\mathbb{Q}$) to Theorem 3.5 of 385-2 ($F=\mathbb{Q}(\sqrt3)$) is not completed. Corollary 11.2(2) has the same conclusion as Hexagon 2612.02559 (see Section 13 of [Alternative proofs and conditional routes](#/read/alternative-routes)), under different premises. The original declares that all content was checked by a human.
 
 **Source.** Minh Khoa Pham, Hexagon 2612.03202v1, 17 December 2026, [https://hexagonmath.org/2612.03202v1](https://hexagonmath.org/2612.03202v1).
 
@@ -404,6 +404,38 @@ In the two-set version one takes two finite sets of positive integers such that 
 
 **Source.** Santiago Pineda Montoya, Hexagon 2612.02765v1, 16 December 2026, [https://hexagonmath.org/2612.02765v1](https://hexagonmath.org/2612.02765v1).
 
+## Primitive sums and progressions that are 4-full away from 2 and 3
+
+**Problem.** Corollary 7.3 of [385-1](#/papers/385-1) excludes primitive sums of three 4-full terms. In the sum $u+w=2v$ coming from a progression $u,v,w$, the coefficient 2 may give the prime $2$ multiplicity one, and removing a common factor may remove a power of $2$, so that corollary does not apply directly to progressions. Once the multiplicities of the primes $2,3$ are left free, which primitive sums and primitive progressions remain?
+
+**Definitions needed.** Let $S$ be a set of primes. A positive integer $x$ is $k$-full outside $S$ if $v_p(x)=0$ or $v_p(x)\ge k$ for every prime $p∉S$; $x=1$ is allowed. Write $S_0=\{2,3\}$. Let $A_S(k)$ be the supremum of the lengths of primitive progressions (first term and difference coprime positive integers) of positive integers $k$-full outside $S$, and $A_S^\infty(k)$ the supremum of the lengths attained infinitely often. For a positive integer $N$ let $F(N)=\prod p^{4-v_p(N)}$ over the primes with $p\ge5$ and $1\le v_p(N)\le3$; it is the least positive multiplier making $N$ 4-full outside $S_0$. Put $G=0.10729$, $\Delta=G-1/12$ and $\eta=1/(8\Delta)<5.218$.
+
+**Hypothesis 17.1 (comparison and local estimates on the degree-twelve cover).** Hypothesis 2.1 of the source: the height comparison on the degree-twelve cover of Sections 3–7 of [385-1](#/papers/385-1) (whose global input is the specialization in Section 4.1 of 385-1 of the absolute spectral height inequality and its extension to unrestricted weights at nonrational marks in Theorems 2.1 and 3.3 of [385-4](#/papers/385-4)), together with the local estimates specified in the source.
+
+**Theorem 17.2 (conditional preprint theorem).** Assume Hypothesis 17.1. The primitive positive sums $a+b=c$ with $a\le b$ and $abc$ 4-full outside $S_0$ are exactly $(a,b,c)=(1,1,2),(1,2,3),(1,3,4),(1,8,9)$. The subcase $v_3(abc)∉\{1,2\}$ has a separate shorter proof and gives only $(1,1,2)$.
+
+**Theorem 17.3 (conditional preprint theorem).** Assume Hypothesis 17.1. The increasing primitive three-term progressions of integers 4-full outside $S_0$ are exactly $(1,2,3)$, $(2,3,4)$ and $(2,9,16)$. For every $k\ge4$: $A_S(k)=2$ for $S=\varnothing,\{2\},\{3\}$ and $A_S(k)=4$ for $S=S_0$; all four sets have $A_S^\infty(k)=2$. The conclusion for $S\subseteq\{2\}$ uses only the shorter proof of Theorem 17.2.
+
+**Theorem 17.4 (explicit height bound, conditional preprint theorem).** Assume Hypothesis 17.1. Every primitive positive sum $a+b=c$ satisfies $c<2^{b_0}F(abc)^\eta$, with $b_0$ taken from the table below. Every increasing primitive three-term progression $u,v,w$ satisfies $w<2^{77.11}F(uvw)^\eta$.
+
+| $b_0$ | $v_3(abc)=0$ or $\ge3$ | $v_3(abc)=2$ | $v_3(abc)=1$ |
+|---|---|---|---|
+| $v_2(abc)=1$ | $52$ | $68$ | $77$ |
+| $v_2(abc)\ge2$ | $41$ | $58$ | $66$ |
+
+**Remark 17.5.** Under the same height hypothesis the source also gives a short proof at multiplicity 19 that avoids the finite searches; under rational $abc$ it removes Sikora's quadratic spread restriction for factors at least three; and it shows that, for elliptic curves over $\mathbb{Q}$ with full rational two-torsion, the condition that the denominator be 8-full outside $2,3$ selects exactly four $j$-invariants.
+
+*Sketch of proof.*
+
+1. Choose one term of the primitive sum as the measured term $A$, write $A=B+C$ with signs on the other two, and take the twelve marks determined by $t^4=-B/C$ on the degree-twelve cover $X$ of Definition 2.2 of [Chapter 21](#/read/beal-theorem).
+2. The leading height coefficient $1/12$ of the cover lies below the local rate $G$ of a prime occurring exactly four times. The source quantifies this discrepancy for smaller multiplicities and keeps the contribution of $2$ and $3$ bounded whatever their multiplicities, which gives Theorem 17.4; the factor $F(abc)^\eta$ comes from primes of multiplicity below four.
+3. A finite search below the height bound follows. Separating cases by the term divisible by 2 and the term divisible by 3 makes the search accessible to exact integer arithmetic; Propositions 5.1 and 5.3 of the source check these finite ranges independently of the height comparison, giving Theorem 17.2.
+4. For a primitive progression $u,v,w$, the sum $u+w=2v$ becomes primitive after removing at most one common factor $2$, and its terms are still 4-full outside $S_0$; Theorem 17.2 then gives Theorem 17.3.
+
+**Conditions and checks.** All three theorems and the global exclusions of Section 6 of the source assume Hypothesis 17.1, and so do the search ranges in the classification proofs. The source states that Beal's assertion itself and Corollary 7.3 of 385-1 serve only as background, and that the Beal Lean proof described in the Family 385 Lean documentation does not certify this spectral input. The accompanying computational material (Zenodo) checks the height cutoffs and all finite searches, with a full retest of 566,004,318,658 candidate pairs; none of these programs establishes the spectral input. This book has not obtained the TeX source; the section was written against the PDF text of v1, and the computations were not rerun.
+
+**Source.** Santiago Pineda Montoya, Hexagon 2612.02697v1, 2026-12-16, [https://hexagonmath.org/2612.02697v1](https://hexagonmath.org/2612.02697v1).
+
 ## Summary
 
 The sections share one sequence of steps: write the cases to be excluded as a primitive sum or a family of fractions and read the multiplicity of a prime factor as a depth of approximation to a rational target; push the total of these depths below the height with the joint radical inequality, a spectral height comparison or rational abc, which bounds the height; and enumerate the finite range. Simple primes matter because a prime of multiplicity 1 contributes only a negative first-order term in the two-layer local quantities, and in the comparison it appears exactly in the form $-r\log P$.
@@ -436,3 +468,4 @@ The sections share one sequence of steps: write the cases to be excluded as a pr
 | Theorem 14.3 | none | unconditional |
 | Theorems 15.1, 15.2 | truncated Vojta and uniformity in genus | further hypotheses |
 | Theorems 16.1, 16.2 | specified cases of truncated Vojta | further hypotheses |
+| Theorems 17.2–17.4 | Hypothesis 17.1 (385-1 degree-twelve comparison, 385-4 Theorems 2.1, 3.3) | further hypotheses (preprint theorems assumed) |

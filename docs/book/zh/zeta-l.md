@@ -16,7 +16,7 @@ $$\zeta(s)=\prod_p(1-p^{-s})^{-1},\qquad \sigma>1.$$
 
 这是经典结论（Riemann 1859；直线 $\sigma=1$ 上无零点由 Hadamard 与 de la Vallée Poussin 1896 年证明），本章不证。
 
-**定义 1.3（理想范数与 Dedekind ζ 函数，Dedekind zeta function）。** 设 $K$ 为数域，$\mathcal{O}_K$ 为整数环，非零整理想 $I$ 的范数为 $N(I)=|\mathcal{O}_K/I|$。在 $\sigma>1$ 内令 $\zeta_K(s)=\sum_{I\ne 0}N(I)^{-s}$。由理想的唯一分解，$\zeta_K(s)=\prod_P(1-N(P)^{-s})^{-1}$，$P$ 取遍非零素理想。$\zeta_{\mathbb{Q}}=\zeta$。
+**定义 1.3（理想范数与 Dedekind ζ 函数，ideal norm and Dedekind zeta function）。** 设 $K$ 为数域，$\mathcal{O}_K$ 为整数环，非零整理想 $I$ 的范数为 $N(I)=|\mathcal{O}_K/I|$。在 $\sigma>1$ 内令 $\zeta_K(s)=\sum_{I\ne 0}N(I)^{-s}$。由理想的唯一分解，$\zeta_K(s)=\prod_P(1-N(P)^{-s})^{-1}$，$P$ 取遍非零素理想。$\zeta_{\mathbb{Q}}=\zeta$。
 
 **定理 1.4（Hecke）。** 设 $K$ 有 $r_1$ 个实嵌入、$r_2$ 对复嵌入，判别式为 $d_K$。令 $\Gamma_{\mathbb{C}}(s)=2(2\pi)^{-s}\Gamma(s)$ 与
 
@@ -68,7 +68,7 @@ $$d\log p\sum_{k\ge 1}p^{-fks}.$$
 
 **例 2.10。** 在 $\mathbb{Q}(i)$ 中，$-1$ 模 $5$ 是平方，模 $3$ 不是。于是 $5$ 分裂，$3$ 惰性。它们在级数中最先出现的项分别是 $2(\log 5)5^{-s}$ 和 $2(\log 3)9^{-s}$。按理想范数截到 $8$ 时，只能看到前者。
 
-**定义 2.11（共轭类的权重）。** 对 $G$ 的共轭类 $C$，令 $F_C$ 在 $C$ 上取值 $1/|C|$，在 $G$ 的其余元素上取零。它在 $G$ 上的平均值为 $1/d$。
+**定义 2.11（共轭类的权重，weight of a conjugacy class）。** 对 $G$ 的共轭类 $C$，令 $F_C$ 在 $C$ 上取值 $1/|C|$，在 $G$ 的其余元素上取零。它在 $G$ 上的平均值为 $1/d$。
 
 **定理 2.12（Chebotarev 密度定理，Chebotarev density theorem）。** 在定义 2.8 的设定下，对每个共轭类 $C$，满足 $\mathrm{Frob}_p=C$ 的素数在全体素数中的密度为 $|C|/d$。
 
@@ -106,7 +106,7 @@ $$\psi(x)=x-\sum_{\rho \in Z(T)}\frac{x^\rho}{\rho}+O(x^{1/4}\log^2 T+\frac{x}{T
 
 这是经典结论，本章不证；更精确的 Riemann–von Mangoldt 公式给出 $N(T)/2=\frac{T}{2\pi}\log \frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T)$，其中 $N(T)/2$ 是满足 $0<\gamma \le T$ 的零点个数。
 
-**定义 3.8（对数轴上的平滑）。** 取光滑紧支撑函数 $W:\mathbb{R}\to \mathbb{R}$，令 $M_W(z)=∫_{\mathbb{R}} W(v)e^{zv}\,dv$。它是整函数，并沿竖线快速衰减。
+**定义 3.8（对数轴上的平滑，smoothing on the logarithmic axis）。** 取光滑紧支撑函数 $W:\mathbb{R}\to \mathbb{R}$，令 $M_W(z)=∫_{\mathbb{R}} W(v)e^{zv}\,dv$。它是整函数，并沿竖线快速衰减。
 
 **命题 3.9（平滑显式公式，smoothed explicit formula）。** 设 $X$ 为中心尺度。在有理数域上，
 
@@ -226,7 +226,7 @@ $$\Lambda_F(s)=Q_F^{s}F(s)\prod_{j=1}^{r}\Gamma(\lambda_js+\mu_j),\qquad \Lambda
 
 存在 $c_0<1/2$，使 $\mathrm{Re}\,s>1$ 时 $\log F(s)=\sum_p\sum_{l\ge1}b_F(p^l)p^{-ls}$，$b_F(p^l)\ll p^{lc_0}$。这里 $\bar{\Lambda}_F(1-\bar{s})$ 表示 $\Lambda_F(1-\bar{s})$ 的复共轭。次数为 $d_F=2\sum_j\lambda_j$。若 $F\ne1$，且 $F$ 在 $S$ 中的每个分解 $F=GH$ 都有 $G=1$ 或 $H=1$，称 $F$ 为本原的。
 
-Selberg 类由 Selberg 1989 年引入。Dirichlet L 函数和 Dedekind ζ 函数属于 $S$。定义 5.12 只要求 Euler 乘积、函数方程和增长条件，不要求函数来自 Galois 表示或自守表示。
+Selberg 类由 Selberg 1989 年引入。本原 Dirichlet 特征的 L 函数和 Dedekind ζ 函数属于 $S$。定义 5.12 只要求 Euler 乘积、函数方程和增长条件，不要求函数来自 Galois 表示或自守表示。
 
 ## 习题
 

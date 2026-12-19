@@ -1,6 +1,6 @@
 # The effective truncated Vojta inequality and abc
 
-This chapter states the effective truncated Vojta inequality with a sketch of its proof, derives from it the $abc$ inequality and the computability of the least multiplier, and then states the joint radical bounds for binary forms and curves from the same group of preprints, together with effective forms of the Zilber–Pink problem for mixed Shimura varieties. Section 1 defines the discriminant term and the truncated count. Section 2 states the effective truncated Vojta inequality and strong Bombieri–Lang. Section 3 proves that the $abc$ inequality is a corollary. Section 4 gives joint radical bounds for moving binary forms and for curves. Section 5 gives the dimension constraint for Zilber–Pink. Weil heights, radicals and the statements of the abc and Vojta conjectures are in [Heights](#/read/heights); normalizations of valuations and residue fields are in [Valuations and adeles](#/read/valuations); the comparison theorem used in the proof is in [The simultaneous adelic comparison theorem](#/read/adelic-comparison-theorem). Unless marked otherwise, $\log$ is the natural logarithm.
+This chapter states the effective truncated Vojta inequality with a sketch of its proof, derives from it the $abc$ inequality and the computability of the least multiplier, and then states the truncated height bounds for moving binary forms and curves and the count of exceptional height ranges from the same group of preprints, together with effective forms of the Zilber–Pink problem for mixed Shimura varieties. Section 1 defines the discriminant term and the truncated count. Section 2 states the effective truncated Vojta inequality and strong Bombieri–Lang. Section 3 proves that the $abc$ inequality is a corollary. Section 4 covers moving binary forms, marked curves and exceptional height ranges. Section 5 gives the dimension constraint for Zilber–Pink. Weil heights, radicals and the statements of the abc and Vojta conjectures are in [Heights](#/read/heights); normalizations of valuations and residue fields are in [Valuations and adeles](#/read/valuations); the comparison theorem used in the proof is in [The simultaneous adelic comparison theorem](#/read/adelic-comparison-theorem). Unless marked otherwise, $\log$ is the natural logarithm.
 
 ## Truncated counting functions
 
@@ -57,7 +57,7 @@ This section deduces the $abc$ inequality from Theorem 2.1, states effective $ab
 
 $$\frac{\log c}{1+\epsilon}\le \log \mathrm{rad}(abc)+C',\qquad c\le e^{(1+\epsilon)C'}\mathrm{rad}(abc)^{1+\epsilon}.$$
 
-*Proof.* In the setting of Example 1.2 take $K=\mathbb{Q}$, $r=1$, $A$ of degree one and $\eta=\epsilon/(1+\epsilon)$. The degree of $K_X+D$ is $-2+3=1$, so the left side is the height $\log c$ of the point $a/c$. Since $d(\mathbb{Q})=0$, Theorem 2.1 gives $\log c\le \log\mathrm{rad}(abc)+\eta\log c+C$ for points outside $Z$. As a proper closed subset of $\mathbb{P}^1$, $Z$ is finite; absorbing its points into the constant gives $C'$. Since $1-\eta=1/(1+\epsilon)$, the first inequality follows; multiply by $1+\epsilon$ and exponentiate for the second. ∎
+*Proof.* In the setting of Example 1.2 take $K=\mathbb{Q}$, $r=1$, $A$ of degree one and $\eta=\epsilon/(1+\epsilon)$. The degree of $K_X+D$ is $-2+3=1$, so the left side is the height $\log c$ of the point $a/c$. Since $d(\mathbb{Q})=0$, Theorem 2.1 gives $\log c\le \log\mathrm{rad}(abc)+\eta\log c+C$ for points outside $Z$. As a proper closed subset of $\mathbb{P}^1$, $Z$ is finite; absorbing its points into the constant gives $C'$. Since $1-\eta=1/(1+\epsilon)$, the first inequality follows; multiply by $1+\epsilon$ and exponentiate for the second. The rationality of $\epsilon$ is needed only because $\eta$ in Theorem 2.1 must be a positive rational; for real $\epsilon>0$ take a rational $0<\epsilon'<\epsilon$, and since $\mathrm{rad}(abc)\ge1$ the same conclusion holds (with the constant belonging to $\epsilon'$). ∎
 
 **Remark 3.2.** The three-mark corollary of the Vojta preprint also explains how the discriminant term compensates for a drop in the truncated count under field extension.
 
@@ -73,9 +73,9 @@ $$c\le \max\{\mathrm{tow}_6(10^{15}N),\mathrm{rad}(abc)^{1+\epsilon}\}.$$
 
 Source: [abc preprint](#/papers/383-1), Theorem A and its section on the algorithm.
 
-## Joint radical bounds
+## Moving divisors and exceptional height ranges
 
-This section extends the three marks to moving binary forms and to finitely many marks on curves. The truncated count becomes a joint radical: a prime counts once, however many factors it meets and with whatever orders.
+This section extends the three marks to moving binary forms and to finitely many marks on curves. The truncated count becomes a joint radical: a prime counts once, however many factors it meets and with whatever orders. Theorem 4.6 at the end returns to classical triples over $\mathbb{Q}$ and counts the height ranges that can contain counterexamples to $abc$.
 
 **Definition 4.1 (joint truncated count).** For a number field $K$ put $\delta_K=\log|\mathrm{Disc}\,K|/[K:\mathbb{Q}]$. Let $h$ be the absolute logarithmic projective height, using the maximum norm also at infinity; for a binary form $F$ over $K$ let $h(F)$ be the height of its coefficient vector. For $P\in\mathbb{P}^1(K)$ with $F(P)\ne0$, let $N_K(F,P)$ be the sum of $\log N𝔭/[K:\mathbb{Q}]$ over the finite primes $𝔭$ with $\bar{F}(\bar{P})=0$. The reductions are taken after scaling the coefficients of $F$ and the coordinates of $P$ **separately** to be integral with at least one unit in each tuple. Each prime counts once, irrespective of multiplicity or the number of factors meeting there.
 

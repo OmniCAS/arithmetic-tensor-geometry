@@ -1,6 +1,6 @@
 # 有效截断 Vojta 不等式与 abc
 
-本章陈述有效截断 Vojta 不等式及其证明思路，由它推出 $abc$ 不等式与最小乘数的可计算性，再陈述同一组预印本中对二元型和曲线的联合根基界，以及混合 Shimura 簇上 Zilber–Pink 问题的有效形式。第 1 节定义判别式项与截断计数；第 2 节陈述有效截断 Vojta 不等式与强 Bombieri–Lang；第 3 节证明 $abc$ 不等式是它的推论；第 4 节是变动二元型与曲线上的联合根基界；第 5 节是 Zilber–Pink 的维数约束。Weil 高度、根基与 abc、Vojta 猜想的陈述见[高度](#/read/heights)；赋值与剩余域的归一化见[赋值与阿代尔](#/read/valuations)；证明中用到的比较定理见[同时阿代尔比较定理](#/read/adelic-comparison-theorem)。除显式标注外，$\log$ 为自然对数。
+本章陈述有效截断 Vojta 不等式及其证明思路，由它推出 $abc$ 不等式与最小乘数的可计算性，再陈述同一组预印本中变动二元型与曲线上的截断高度界和例外高度区间的计数，以及混合 Shimura 簇上 Zilber–Pink 问题的有效形式。第 1 节定义判别式项与截断计数；第 2 节陈述有效截断 Vojta 不等式与强 Bombieri–Lang；第 3 节证明 $abc$ 不等式是它的推论；第 4 节是变动二元型、带标点曲线与例外高度区间；第 5 节是 Zilber–Pink 的维数约束。Weil 高度、根基与 abc、Vojta 猜想的陈述见[高度](#/read/heights)；赋值与剩余域的归一化见[赋值与阿代尔](#/read/valuations)；证明中用到的比较定理见[同时阿代尔比较定理](#/read/adelic-comparison-theorem)。除显式标注外，$\log$ 为自然对数。
 
 ## 截断计数函数
 
@@ -57,7 +57,7 @@ $$h_{K_X+D}(x)\le d(F)+N_S^{(1)}(D,x)+\eta h_A(x)+C.$$
 
 $$\frac{\log c}{1+\epsilon}\le \log \mathrm{rad}(abc)+C',\qquad c\le e^{(1+\epsilon)C'}\mathrm{rad}(abc)^{1+\epsilon}.$$
 
-*证明。* 在例 1.2 的设定下取 $K=\mathbb{Q}$，$r=1$，$A$ 为次数一的线丛，$\eta=\epsilon/(1+\epsilon)$。$K_X+D$ 的次数为 $-2+3=1$，所以左端是点 $a/c$ 的高度 $\log c$。由于 $d(\mathbb{Q})=0$，定理 2.1 给出 $\log c\le \log\mathrm{rad}(abc)+\eta\log c+C$ 对 $Z$ 外的点成立。$Z$ 是 $\mathbb{P}^1$ 的真闭子集，只含有限个点，把它们吸收进常数得到 $C'$。由 $1-\eta=1/(1+\epsilon)$ 得第一个不等式，乘以 $1+\epsilon$ 后取指数得第二个。∎
+*证明。* 在例 1.2 的设定下取 $K=\mathbb{Q}$，$r=1$，$A$ 为次数一的线丛，$\eta=\epsilon/(1+\epsilon)$。$K_X+D$ 的次数为 $-2+3=1$，所以左端是点 $a/c$ 的高度 $\log c$。由于 $d(\mathbb{Q})=0$，定理 2.1 给出 $\log c\le \log\mathrm{rad}(abc)+\eta\log c+C$ 对 $Z$ 外的点成立。$Z$ 是 $\mathbb{P}^1$ 的真闭子集，只含有限个点，把它们吸收进常数得到 $C'$。由 $1-\eta=1/(1+\epsilon)$ 得第一个不等式，乘以 $1+\epsilon$ 后取指数得第二个。要求 $\epsilon$ 为有理数，是因为定理 2.1 中的 $\eta$ 须为正有理数；对实数 $\epsilon>0$，取有理数 $0<\epsilon'<\epsilon$，由 $\mathrm{rad}(abc)\ge1$ 可知同样的结论成立（常数换成 $\epsilon'$ 对应的常数）。∎
 
 **注 3.2。** Vojta 预印本的三标点推论还说明了扩域后截断计数可能下降的部分怎样由判别式项补足。
 
@@ -73,9 +73,9 @@ $$c\le \max\{\mathrm{tow}_6(10^{15}N),\mathrm{rad}(abc)^{1+\epsilon}\}.$$
 
 出处：[abc 预印本](#/papers/383-1)，定理 A 及其算法一节。
 
-## 联合根基界
+## 变动除子与例外高度区间
 
-本节把三标点推广到变动的二元型与曲线上的有限个标点。截断计数在这里成为“联合根基”：一个素数无论碰到几个因子、阶数多高，都只计一次。
+本节把三标点推广到变动的二元型与曲线上的有限个标点，截断计数在这里成为“联合根基”：一个素数无论碰到几个因子、阶数多高，都只计一次。节末的定理 4.6 回到 $\mathbb{Q}$ 上的经典三元组，计数可能出现 $abc$ 反例的高度区间。
 
 **定义 4.1（联合截断计数，joint truncated count）。** 对数域 $K$ 令 $\delta_K=\log|\mathrm{Disc}\,K|/[K:\mathbb{Q}]$。$h$ 为绝对对数射影高度，在无穷处也用最大范数；对 $K$ 上的二元型 $F$，$h(F)$ 为其系数向量的高度。对 $P\in\mathbb{P}^1(K)$，$F(P)\ne0$，令 $N_K(F,P)$ 为对满足 $\bar{F}(\bar{P})=0$ 的有限素理想 $𝔭$ 求和 $\log N𝔭/[K:\mathbb{Q}]$。这里的约化是把 $F$ 的系数与 $P$ 的坐标**分别**缩放为整的、且各含至少一个单位后进行的。每个素理想只计一次，与重数及在那里相交的因子个数无关。
 

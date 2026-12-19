@@ -24,7 +24,7 @@ The value $\widetilde R(T)$ is the asymptotic rank of $T$.
 
 **Lemma 1.4.** The limit in Definition 1.3 exists and equals the supremum of $Q(T^{\otimes k})^{1/k}$ over $k\ge1$, and $1\le \widetilde Q(T)\le \widetilde R(T)$.
 
-*Proof.* Choosing linear forms that pick out a nonzero coefficient of $T$ gives $D_S(1)≼ T$, so $Q(T^{\otimes k})\ge1$. By Proposition 4.4 of Chapter 1, $b_k=\log_2 Q(T^{\otimes k})$ satisfies $b_{k+l}\ge b_k+b_l$. Also $Q(T^{\otimes k})\le r_1(T)^k$ (Proposition 5.3 and Lemma 5.2 of Chapter 1), so $c_k=k\log_2 r_1(T)-b_k$ is nonnegative and subadditive. Lemma 1.1 applied to $c_k$ shows that the limit exists and equals the supremum. The last inequality follows from $Q\le R$. ∎
+*Proof.* Choosing linear forms that pick out a nonzero coefficient of $T$ gives $D_S(1)≼ T$, so $Q(T^{\otimes k})\ge1$. By Proposition 4.4 of Chapter 1, $b_k=\log_2 Q(T^{\otimes k})$ satisfies $b_{k+l}\ge b_k+b_l$. Pick a site $x$, regard $T$ as a linear map from the dual of the other sites to $V_x$, and let $r_x(T)$ be its rank. By the argument of Lemma 5.2 of Chapter 1, $r_x$ does not increase under restriction, is multiplicative under Kronecker product, and $r_x(D_S(q))=q$; hence $Q(T)\le r_x(T)\le R(T)$ and $Q(T^{\otimes k})\le r_x(T)^k$. So $c_k=k\log_2 r_x(T)-b_k$ is nonnegative and subadditive. Lemma 1.1 applied to $c_k$ shows that the limit exists and equals the supremum. The last inequality follows from $Q(T^{\otimes k})\le R(T^{\otimes k})$. ∎
 
 **Definition 1.5 (asymptotic restriction).** If there is a function $f:\mathbb{N}\to \mathbb{N}$ with $f(n)/n\to0$ such that $T^{\otimes n}≼ T'^{\otimes(n+f(n))}$ for every $n$, then $T$ is an asymptotic restriction of $T'$, written $T≲ T'$.
 
@@ -34,7 +34,7 @@ The value $\widetilde R(T)$ is the asymptotic rank of $T$.
 
 **Theorem 1.7 (degeneration implies asymptotic restriction).** Let $k=\mathbb{C}$. If $T⊴ T'$, then $T≲ T'$. In particular, $\widetilde R(T)\le R̲(T)$.
 
-This is a classical result (Bini 1980; Strassen 1987) and is not proved here. The point of the proof is that a degeneration can be written as a polynomial approximation, and the order of approximation only costs a factor of polynomial size, which disappears after taking $n$th roots. The second statement follows from Proposition 3.7 of Chapter 1 and Proposition 1.6.
+This is a classical result (Bini 1980; Strassen 1987) and is not proved here. The point of the proof is that a degeneration can be written as a polynomial approximation, and the order of approximation only costs a factor of polynomial size, which disappears after taking $n$th roots. The second statement follows from Proposition 3.7 of Chapter 1 and Proposition 1.6 of this chapter.
 
 ## Spectral points
 
@@ -118,13 +118,13 @@ This is a standard result of algebraic complexity theory (Strassen 1969; see Cha
 
 **Corollary 4.6.** $\omega \le \log_2 7$.
 
-*Proof.* By Example 4.3, Proposition 4.2 and Proposition 4.4 of Chapter 1, $R(M_{2^k})\le7^k$, so $\widetilde R(M_2)\le7$. Apply Theorem 4.5. ∎
+*Proof.* By Example 4.3 and Proposition 4.2 of this chapter and Proposition 4.4 of Chapter 1, $R(M_{2^k})\le7^k$, so $\widetilde R(M_2)\le7$. Apply Theorem 4.5. ∎
 
 **Proposition 4.7.** $r_i(M_n)=n^2$ for $i=1,2,3$, and hence $\omega \ge2$.
 
 *Proof.* Fixing the coordinate $(i,j)$ of the first factor leaves the slice $\sum_k e_{jk}\otimes e_{ki}$. There are $n^2$ such slices with pairwise disjoint supports, so they are linearly independent and $r_1(M_n)=n^2$. The other two flattenings are similar. By Proposition 5.3 and Lemma 5.2 of Chapter 1, $R(M_2^{\otimes k})\ge r_1(M_2^{\otimes k})=4^k$, so $\widetilde R(M_2)\ge4$. Apply Theorem 4.5. ∎
 
-**Remark 4.8.** By Proposition 1.2, $\widetilde R(M_2)$ is the infimum of all $R(M_{2^k})^{1/k}$, so the search for better algorithms may treat many matrix products at once. After Strassen's algorithm the upper bound was improved many times, while the lower bound $\omega \ge2$ comes from the flattenings, one family of spectral points. The determination of $\omega$ is in Chapter 11.
+**Remark 4.8.** By Proposition 1.2, $\widetilde R(M_2)$ is the infimum of all $R(M_{2^k})^{1/k}$, so the search for better algorithms may treat many matrix products at once. After Strassen's algorithm the upper bound was improved many times, while the lower bound $\omega \ge2$ comes from the flattenings, one family of spectral points. Chapter 11 returns to the matrix multiplication exponent.
 
 ## Examples of known spectral points
 
@@ -158,7 +158,7 @@ This is a theorem of [Christandl, Vrana and Zuiddam](https://arxiv.org/abs/1709.
 
 **Example 5.7.** For every $\theta \inΘ$, $F^\theta(M_n)=n^2$.
 
-*Proof.* Dividing $M_n$ by $n$ gives a unit vector whose reduced density matrix on each factor is $1/n^2$ times the identity of size $n^2$; its spectrum has entropy $\log_2 n^2$, so $F^\theta(M_n)\ge n^2$. On the other hand each factor has dimension $n^2$, so the entropy of a spectrum is at most $\log_2 n^2$, and $F^\theta(M_n)\le n^2$. ∎
+*Proof.* $M_n$ has $n^3$ terms with coefficient 1; dividing by $n^{3/2}$ gives a unit vector whose reduced density matrix on each factor is $1/n^2$ times the identity of size $n^2$; its spectrum has entropy $\log_2 n^2$, so $F^\theta(M_n)\ge n^2$. On the other hand each factor has dimension $n^2$, so the entropy of a spectrum is at most $\log_2 n^2$, and $F^\theta(M_n)\le n^2$. ∎
 
 **Remark 5.8.** The spectral points of this section all take the value $n^2$ on $M_n$, so they all give only $\omega \ge2$. By Corollary 3.2, a stronger lower bound needs a spectral point whose value on $M_2$ exceeds 4.
 

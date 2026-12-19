@@ -37,7 +37,7 @@ In terms of prices, the contracting hypothesis says $D(\mu)\le s\,D(1)$ for all 
 
 **Lemma 2.3 (relation to the book's spectral points).** Every spectral point in the sense of Definition 2.1 of [Chapter 2](#/read/asymptotic-spectrum) (Strassen's sense, additive on direct sums) is a spectral point in the sense of Definition 2.1.
 
-*Proof.* Let $F$ satisfy Definition 1.6. Multiplicativity and $F(1)=1$ hold directly. If $s=\sum_js_j$ with $s_j$ a restriction of $t_j$, then $s$ is a restriction of $\bigoplus_js_j$ (add the direct summands at each party), and $\bigoplus_js_j$ is a restriction of $\bigoplus_jt_j$. Monotonicity and additivity on direct sums give $F(s)\le\sum_jF(t_j)$. ∎
+*Proof.* Let $F$ satisfy Definition 2.1 of Chapter 2. Multiplicativity and $F(1)=1$ hold directly. If $s=\sum_js_j$ with $s_j$ a restriction of $t_j$, then $s$ is a restriction of $\bigoplus_js_j$ (add the direct summands at each party), and $\bigoplus_js_j$ is a restriction of $\bigoplus_jt_j$. Monotonicity and additivity on direct sums give $F(s)\le\sum_jF(t_j)$. ∎
 
 The converse fails: the paper notes that $\phi^a$ is again a spectral point in the sense of Definition 2.1 for $0<a\le1$, although it is in general no longer additive on direct sums. So the class of Definition 2.1 is larger than Strassen's asymptotic spectrum.
 
@@ -67,7 +67,7 @@ Theorem 2.10 is the CN inequality of Bruhat and Tits. From it the paper proves t
 
 **Proposition 2.11 (the Euclidean price theorem implies the flat hypothesis).** Assume Theorem 1.1 of [Chapter 9](#/read/euclidean-price-theorem) (Euclidean prices, Theorem 1.1 of [379-1](#/papers/379-1)). Then the flat hypothesis holds over every field.
 
-*Proof.* Let $V$ be a finite subset of a real Hilbert space $K$, and take the compatible price given by Theorem 2.4 with its spectral point $F_V$ on $V$. For $u\ne v$ the wire $⟨q⟩_{uv}$ is $D_I(q)$ with $I=\{u,v\}$, so by compatibility (padding unused parties with one-dimensional factors does not change the price) and Proposition 2.2 (the mean width of two points is $‖u-v‖$), $W(V)\log_2F_V(⟨q⟩_{uv})=‖u-v‖\log_2q$. Hence $d_{F_V}(u,v)=‖u-v‖/W(V)$. By Lemma 2.3, $F_V$ is a spectral point in the sense of Definition 2.1; with $c=W(V)$ the inequality of the flat hypothesis holds for $\varepsilon=0$. ∎
+*Proof.* Let $V$ be a finite subset of a real Hilbert space $K$, and take the compatible price given by Theorem 2.4 with its spectral point $F_V$ on $V$. For $u\ne v$ the wire $⟨q⟩_{uv}$ is $D_I(q)$ with $I=\{u,v\}$, so by compatibility (padding unused parties with one-dimensional factors does not change the price) and Proposition 4.2 of Chapter 3 (the mean width of two points is $‖u-v‖$), $W(V)\log_2F_V(⟨q⟩_{uv})=‖u-v‖\log_2q$. Hence $d_{F_V}(u,v)=‖u-v‖/W(V)$. By Lemma 2.3, $F_V$ is a spectral point in the sense of Definition 2.1; with $c=W(V)$ the inequality of the flat hypothesis holds for $\varepsilon=0$. ∎
 
 Proposition 2.11 does not change the statement of Theorem 2.4, since Theorem 2.4 gives a lower bound in both cases. It shows that, assuming 379-1, the flat case always occurs; whether the contracting case also occurs remains unknown.
 

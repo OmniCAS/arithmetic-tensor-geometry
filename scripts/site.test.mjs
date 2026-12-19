@@ -48,7 +48,7 @@ test('every page renders in ZH and EN with its figure, sources, Lean card and no
       assert.equal(algorithmPageHTML(model, d, 'no-such-page'), null);
       assert.equal(articlePageHTML(model, d, 'no-such-page'), null);
 
-      assert.ok(pages.home.includes('9/4') && pages.home.includes('hero-map-fig') && pages.home.includes('evidence-strip'));
+      assert.ok(pages.home.includes('home-toc') && pages.home.includes('#/read/preface'));
       assert.ok(pages.contents.includes('map-part-sec') && pages.index.includes('mini-svg'));
       assert.ok(pages['verification-audit'].includes('data-audit-dashboard') && pages['verification-audit'].includes('data-audit-status="partial"') && !pages['verification-audit'].includes('audit-flagged'));
       assert.ok(pages['mean-width-pricing'].includes('9/4 = 2.25'), 'tripod figure states the ratio');

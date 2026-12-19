@@ -1,6 +1,6 @@
 # Hecke and Artin L-functions
 
-[Chapter 20](#/read/dedekind-erh) presented the argument for the zero theorem for Dedekind zeta functions, and [Chapter 6](#/read/zeta-l) gave the explicit formula and Frobenius counting. This chapter asks three questions. First, how does the zero theorem extend to the L-functions of Hecke characters and Artin representations? Second, which inequality does each extension use: the adelic comparison of tensors, a spectral height inequality, or moment estimates from analytic number theory? Third, does the conclusion exclude poles on the critical line? Section 1 supplies the definitions and classical results. Sections 2 to 8 each treat one work, Section 9 treats counterexamples in the Selberg class, and Section 10 collects the results in a table. Logarithms are natural unless stated otherwise.
+[Chapter 20](#/read/dedekind-erh) presented the argument for the zero theorem for Dedekind zeta functions, and [Chapter 6](#/read/zeta-l) gave the explicit formula and Frobenius counting. This chapter asks three questions. First, how does the zero theorem extend to the L-functions of Hecke characters and Artin representations? Second, which inequality does each extension use: the adelic comparison of tensors, a spectral height inequality, or moment estimates from analytic number theory? Third, does the conclusion exclude poles on the critical line? Section 1 supplies the definitions and classical results. Sections 2 to 8 each treat one work, Section 9 treats counterexamples in the Selberg class, Section 10 two alternative routes to Artin holomorphy, and Section 11 collects the results in a table. Logarithms are natural unless stated otherwise.
 
 ## Preliminaries
 
@@ -132,7 +132,7 @@ For the identity term multiplied by $m$, $D_{\mathbb{Q}}$ on the right is replac
 
 Summing over the whole group first, and only then picking out a single character, avoids any assumption on the real zeros of the individual L-functions.
 
-**Conditions and verification.** Theorem 3.1 is conditional on Theorem 8.4 and Lemmas 6.18, 9.6 and 9.10 of [385-4](#/papers/385-4), which are preprint results without peer review. The paper notes that the proof of Lemma 9.6 uses the explicit formula and the classical zero-free region for Dirichlet L-functions, without assuming that the zeros lie on the critical line. Steps 2 to 5 use only classical analytic number theory. The paper notes that the two-interval argument already appears in the same author's preprint on Artin holomorphy, Hexagon 2612.02665; see the [bibliography](#/read/bibliography). The paper claims no Lean formalization.
+**Conditions and verification.** Theorem 3.1 is conditional on Theorem 8.4 and Lemmas 6.18, 9.6 and 9.10 of [385-4](#/papers/385-4), which are preprint results without peer review. The paper notes that the proof of Lemma 9.6 uses the explicit formula and the classical zero-free region for Dirichlet L-functions, without assuming that the zeros lie on the critical line. Steps 2 to 5 use only classical analytic number theory. The paper notes that the two-interval argument already appears in the same author's preprint on Artin holomorphy, Hexagon 2612.02665; see [Section 10 of this chapter](#/read/l-functions). The paper claims no Lean formalization.
 
 **Source.** Baiying Liu, Hexagon 2612.02752v1, 2026-12-16, [https://hexagonmath.org/2612.02752v1](https://hexagonmath.org/2612.02752v1).
 
@@ -206,7 +206,7 @@ Let $P$ be the set of imaginary parts of poles of $D$ in $\mathrm{Re}\,s>1/2$, a
 
 **Remark 5.6 (converse).** An appendix of the paper proves: if $\Lambda(s,\rho)$ is entire with all zeros on the line, then $2S_\rho(T,\omega)\le T(\log q_\rho-r(\gamma+\log(8\pi))+rJ(\omega)+\frac{\pi}{2}(r_--r_+)_+)+\pi^2r/2$. This direction uses only Weil's explicit formula and no spectral height. Hence, for fixed $\rho$, a linear upper bound in $T$ for $S_\rho$ at each frequency is equivalent to the conclusion of Theorem 5.4.
 
-**Conditions and verification.** The paper itself states Theorem 5.4 under the assumption of the independent orders theorem, that is, conditional on Theorem 1.14 (Theorem 10.2 of [385-4](#/papers/385-4)). It stresses that no separate hypothesis on the zeros of Artin L-functions is needed, and Theorem 1.12 is not used. The paper gives a Lean 4 formalization ([source](https://github.com/mengxing2514/artin-spectral-height-lean/tree/73991a58d95f89d368f41fd8b262de1523195421), commit 73991a5) proving the core deduction under explicit hypotheses: from the signed inequality through Frobenius correlations to $S_\rho\le C(1+T)$, and then through the Laplace argument to entireness and the location of zeros. The hypotheses include the specialization of Theorem 1.14 to the two coordinate lines, the local arithmetic data and classical Artin theory. The exact constants of Theorem 5.2, Corollary 5.5 and Remark 5.6 are outside the formalization. The author declares that no part has been checked by a human. Two other routes to the same conclusion are in Hexagon 2612.02665 (see the [bibliography](#/read/bibliography)).
+**Conditions and verification.** The paper itself states Theorem 5.4 under the assumption of the independent orders theorem, that is, conditional on Theorem 1.14 (Theorem 10.2 of [385-4](#/papers/385-4)). It stresses that no separate hypothesis on the zeros of Artin L-functions is needed, and Theorem 1.12 is not used. The paper gives a Lean 4 formalization ([source](https://github.com/mengxing2514/artin-spectral-height-lean/tree/73991a58d95f89d368f41fd8b262de1523195421), commit 73991a5) proving the core deduction under explicit hypotheses: from the signed inequality through Frobenius correlations to $S_\rho\le C(1+T)$, and then through the Laplace argument to entireness and the location of zeros. The hypotheses include the specialization of Theorem 1.14 to the two coordinate lines, the local arithmetic data and classical Artin theory. The exact constants of Theorem 5.2, Corollary 5.5 and Remark 5.6 are outside the formalization. The author declares that no part has been checked by a human. Two other routes to the same conclusion are in Hexagon 2612.02665 (see [Section 10 of this chapter](#/read/l-functions)).
 
 **Source.** Wenxuan Chen, Hexagon 2612.02619v2, 2026-12-16, [https://hexagonmath.org/2612.02619v2](https://hexagonmath.org/2612.02619v2).
 
@@ -329,9 +329,36 @@ The zeros of $1-N^{9-16s}$ are $s=9/16+2\pi ij/(16\log N)$, $j\in\mathbb{Z}$, an
 
 **Source.** Qiyuan Gu, Jonas Iskander, Hexagon 2612.02573v4, 2026-12-18; Adam Henriksson, Hexagon 2612.03876v1, 2026-12-18; [https://hexagonmath.org/2612.02573v4](https://hexagonmath.org/2612.02573v4), [https://hexagonmath.org/2612.03876v1](https://hexagonmath.org/2612.03876v1).
 
+## Two alternative routes to Artin holomorphy
+
+**Problem.** Without assuming the ERH for Dedekind zeta functions (Theorem 1.12), prove the Artin holomorphy conjecture (Conjecture 1.8), and give alternative proofs of the ERH for Dedekind zeta functions and finite-order Hecke L-functions.
+
+**Definitions needed.** Frobenius correlation sums and the interval inequality are written as $P(f)$ and Theorem 3.1 of Section 3. By Brauer's Theorem 1.7 an Artin L-function is written $L(s,\rho)=\prod_iL_{K_i}(s,\lambda_i)^{n_i}$; since the $n_i$ can be negative, holomorphy means proving $\mathrm{ord}_{s_0}L(s,\rho)\ge0$ at every point.
+
+**Theorem 10.1 (Artin holomorphy; preprint theorem).** Let $E/F$ be a finite Galois extension of number fields and $\rho$ a nontrivial irreducible complex representation of $\mathrm{Gal}(E/F)$. Then $L(s,\rho)$ extends to an entire function.
+
+**Theorem 10.2 (two alternative proofs of the ERH; preprint theorem).** For every number field, the zeros in the open strip of the Dedekind zeta function and of every finite-order Hecke L-function lie on $\mathrm{Re}\,s=1/2$. The paper gives two proofs, neither of which assumes Theorem 1.12.
+
+**Corollary 10.3.** Assume Theorems 10.1 and 10.2. Then every nontrivial irreducible Artin L-function is holomorphic in the open strip and its zeros there lie on $\mathrm{Re}\,s=1/2$.
+
+*Proof.* By Theorem 10.2 the zeros of $\zeta_E$ in the open strip lie on the critical line, and Corollary 1.10 places the zeros and poles of $L(s,\rho)$ in the open strip on the critical line. By Theorem 10.1, $L(s,\rho)$ has no poles. ∎
+
+**Remark 10.4.** The paper also gives a mean square criterion for holomorphy in terms of Dirichlet coefficients, and, for a totally real $A_5$-extension of $\mathbb{Q}$, determines at each of the first 92 conjugate pairs of nontrivial zeros of the product of the two three-dimensional Artin L-functions which factor vanishes. This book does not state the criterion in its exact form.
+
+*Sketch of proof.*
+
+1. The interval inequality. From Theorem 8.4 of [385-4](#/papers/385-4) (the volume comparison for filtered local expansions) the paper derives an interval inequality for Frobenius correlation sums, of the same type as Theorem 3.1 of Section 3.
+2. The first route. Gaussian test functions place the nontrivial zeros of Dedekind zeta functions on the critical line, and a nonnegative character test rules out poles of the individual Artin factors on the line.
+3. The second route. Positivity of a Laplace transform (Lemma 1.13) gives the critical line, and a residue calculation in two phases rules out poles on it.
+4. Both routes isolate the factors of the Brauer decomposition one at a time and show that the order of $L(s,\rho)$ is nonnegative everywhere, so that $L(s,\rho)$ is entire.
+
+**Conditions and verification.** Both routes assume Theorem 8.4 of [385-4](#/papers/385-4), a preprint result without peer review; neither assumes Theorem 1.12. This book has not obtained the TeX source of the paper. The section is based on the record of a reading of the v1 text and the author's note on 16 December 2026 (Theorem 10.1 corresponds to Theorem 1.1 and Table 1 of v1) and on the abstract of v2; the form of the test functions and the constants have not been compared line by line with the source. The author's note says that a Lean formalization is in progress. This book has not verified the proof independently, and the verification pointers of Chapter 20 do not cover it. The paper of Section 3 states that its two-interval argument already appears in this paper.
+
+**Source.** Baiying Liu, Hexagon 2612.02665 (v1, v2), 2026-12-16, [https://hexagonmath.org/2612.02665v1](https://hexagonmath.org/2612.02665v1).
+
 ## Summary
 
-The extensions in this chapter fall into three kinds. The first uses the tensor comparison (Sections 2 and 8) or the volume comparison of spectral height theory (Section 3); its conclusions stop at Hecke characters of finite order and do not address poles on the line. The second uses the signed form of the independent orders theorem (Section 5) and obtains both the location of zeros and the absence of poles on the line. The third uses moment estimates for cubic theta functions (Section 4); it treats general unitary characters but gives only half-planes. Sections 6 and 7 give an extension and equivalent forms of the spectral height inequality itself, and Section 9 shows that the axioms of the Selberg class do not suffice for these conclusions.
+The extensions in this chapter fall into three kinds. The first uses the tensor comparison (Sections 2 and 8) or the volume comparison of spectral height theory (Section 3); its conclusions stop at Hecke characters of finite order and do not address poles on the line. The second uses the signed form of the independent orders theorem (Section 5) or the volume comparison through an interval inequality (Section 10) and obtains both the location of zeros and the absence of poles on the line. The third uses moment estimates for cubic theta functions (Section 4); it treats general unitary characters but gives only half-planes. Sections 6 and 7 give an extension and equivalent forms of the spectral height inequality itself, and Section 9 shows that the axioms of the Selberg class do not suffice for these conclusions.
 
 | Theorem | Upstream theorems used | Type of condition | Poles on the line |
 |---|---|---|---|
@@ -348,3 +375,4 @@ The extensions in this chapter fall into three kinds. The first uses the tensor 
 | Theorem 8.5 | 382-2 Theorem A.1, 379-1 | conditional on preprint theorems | not addressed |
 | Theorems 9.1 to 9.5 | results corresponding to Theorems 1.12, 2.1, 5.4 | conditional on preprint or external Lean results | not addressed |
 | Theorem 9.6 | none | unconditional (preprint, Lean) | not addressed |
+| Theorems 10.1, 10.2, Corollary 10.3 | 385-4 Theorem 8.4 (through the interval inequality) | conditional on preprint theorems | excluded |

@@ -150,9 +150,9 @@ This is a classical result (Darmon and Granville 1995) and is not proved here.
 
 **Conjecture 5.4 (Fermat–Catalan conjecture).** Over all $(p,q,r)$ with $\chi<1$, primitive solutions give only finitely many triples $(x^p,y^q,z^r)$. Known examples include $1+2^3=3^2$, $2^5+7^2=3^4$, $7^3+13^2=2^9$, $2^7+17^3=71^2$ and $3^5+11^4=122^2$.
 
-**Definition 5.5 (Beal conjecture).** The Beal conjecture asserts: if positive integers $x,y,z$ and integers $i,j,k\ge3$ satisfy $x^i+y^j=z^k$, then $x,y,z$ have a common prime factor. A solution violating this is a counterexample.
+**Conjecture 5.5 (Beal conjecture).** The Beal conjecture asserts: if positive integers $x,y,z$ and integers $i,j,k\ge3$ satisfy $x^i+y^j=z^k$, then $x,y,z$ have a common prime factor. A solution violating this is a counterexample.
 
-**Remark 5.6.** $1+2^3=3^2$ has an exponent equal to $2$ and lies outside the scope of Definition 5.5. All examples listed in Conjecture 5.4 contain an exponent 2. For $i=j=k=3$ there are no positive solutions at all, by Theorem 5.2.
+**Remark 5.6.** $1+2^3=3^2$ has an exponent equal to $2$ and lies outside the scope of Conjecture 5.5. All examples listed in Conjecture 5.4 contain an exponent 2. For $i=j=k=3$ there are no positive solutions at all, by Theorem 5.2.
 
 **Lemma 5.7.** Let $x^i+y^j=z^k$ be a counterexample. Put $M=z^k$ and $s=1/i+1/j+1/k$. Then $x^i,y^j,z^k$ are pairwise coprime, and
 

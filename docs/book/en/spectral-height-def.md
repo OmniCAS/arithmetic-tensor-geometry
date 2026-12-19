@@ -1,18 +1,18 @@
 # Two-layer local quantities and spectral height
 
-This chapter defines the two-layer local quantities $c_v$, $d_v$ of an algebraic number at each finite place, and the spectral height $b_T(c,d)$ built from them. The ordinary depth $c_v$ records the depth of approximation modulo $p$; the second layer $d_v$ compares two lifts of the same number in Fontaine's ring and records whether the contact multiplicity is divisible by $p$. The chapter proves the formula for $d_v$ at unramified places, computes an example at a ramified place where $d_v$ is negative, and derives the constraints on single-frequency gains. The inequality itself is in Chapter 17. The chapter uses places, local degrees and the normalization of absolute values from [Valuations and adeles](#/read/valuations), Weil heights from [Heights](#/read/heights), and the idea of local measurements at many scales from [Tensor functionals and local loss](#/read/tensor-functionals) and [The simultaneous adelic comparison theorem](#/read/adelic-comparison-theorem). Natural logarithms are used throughout.
+This chapter defines the two-layer local quantities $c_v$, $d_v$ of an algebraic number at each finite place, and the spectral height $b_T(c,d)$ built from them. The ordinary depth $c_v$ records the depth of approximation modulo $p$; the second layer $d_v$ compares two lifts of the same number in Fontaine's ring and records whether the contact multiplicity is divisible by $p$. The chapter proves the formula for $d_v$ at unramified places, computes an example at a ramified place where $d_v$ is negative, and derives the constraints on single-frequency gains. The inequality itself is in Chapter 17. The chapter uses places, the local weights $n_v$ and the valuations $\nu_v$ (Definition 3.1) from [Valuations and adeles](#/read/valuations), the Weil height and the $L^2$ height $h_2$ (Definitions 1.1 and 1.6) from [Heights](#/read/heights), and the idea of local measurements at many scales from [Tensor functionals and local loss](#/read/tensor-functionals) and [The simultaneous adelic comparison theorem](#/read/adelic-comparison-theorem). Natural logarithms are used throughout.
 
 ## Heights and local weights
 
 This section fixes notation. Let $E/\mathbb{Q}$ be a finite Galois extension and $x\in E$.
 
-**Definition 1.1 (local valuations and weights).** For a finite place $v\mid p$, embed $E$ in $\mathbb{C}_p$ via $v$, write $\nu_v=-\ln|\cdot|_v$ normalized by $\nu_v(p)=\ln p$, and write the local weight $n_v=[E_v:\mathbb{Q}_p]/[E:\mathbb{Q}]$.
+**Remark 1.1 (local valuations and weights).** For a finite place $v\mid p$ we keep the valuation $\nu_v=-\ln|\cdot|_v$ (with $\nu_v(p)=\ln p$) and the local weight $n_v=[E_v:\mathbb{Q}_p]/[E:\mathbb{Q}]$ of Definition 3.1 of [Valuations and adeles](#/read/valuations). In this chapter $E$ is embedded in $\mathbb{C}_p$ via $v$, and $\nu_v$ extends to $\mathbb{C}_p$.
 
-**Definition 1.2 (the height $h_2$).** Put
+**Remark 1.2 (the $L^2$ height $h_2$).** This chapter uses the $L^2$ height of Definition 1.6 of [Heights](#/read/heights),
 
 $$h_2(x)=\frac{1}{2[E:\mathbb{Q}]}\sum_{\tau}\ln(1+|\tau x|^2)+\sum_{v}n_v\max\{0,-\nu_v(x)\},$$
 
-where the first sum runs over all complex embeddings $\tau$ of $E$ and the second over the finite places. It is a Weil height of the point $[1:x]$ of the projective line (see [Heights](#/read/heights)), with the Euclidean norm at infinity and denominators counted at finite places. Enlarging $E$ does not change $h_2(x)$.
+where the first sum runs over all complex embeddings $\tau$ of $E$ and the second over the finite places. It is a height of the point $[1:x]$ of the projective line, with the Euclidean norm at infinity and denominators counted at finite places, and it differs from the Weil height by at most $(\ln 2)/2$ (Proposition 1.7 of that chapter). Enlarging $E$ does not change $h_2(x)$.
 
 **Example 1.3 (height of the golden ratio).** Take $x=(1+\sqrt{5})/2$ and $E=\mathbb{Q}(\sqrt5)$. The two conjugates $x,x'$ satisfy $x+x'=1$ and $xx'=-1$, so
 

@@ -113,6 +113,7 @@ This chapter lists all works used in or related to the book, for reference. Sect
 
 - Qiyuan Gu, Jonas Iskander. *The Riemann hypothesis, the orthogonality conjectures and the degree conjecture fail in the Selberg class*. [Hexagon 2612.02573](https://hexagonmath.org/2612.02573v4), 16 December 2026. See [Hecke and Artin L-functions](#/read/l-functions).
 - Wenxuan Chen. *Artin holomorphy from a spectral height inequality*. [Hexagon 2612.02619](https://hexagonmath.org/2612.02619v2), 16 December 2026. See [Hecke and Artin L-functions](#/read/l-functions).
+- Baiying Liu. *Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications*. [Hexagon 2612.02665](https://hexagonmath.org/2612.02665v1), 16 December 2026. See [Hecke and Artin L-functions](#/read/l-functions).
 - Baiying Liu. *An alternative proof of the extended Riemann hypothesis via Frobenius correlations*. [Hexagon 2612.02752](https://hexagonmath.org/2612.02752v1), 16 December 2026. See [Hecke and Artin L-functions](#/read/l-functions).
 - Wenxuan Chen. *Spectral height inequalities in arbitrary rank*. [Hexagon 2612.02852](https://hexagonmath.org/2612.02852v1), 16 December 2026. See [Hecke and Artin L-functions](#/read/l-functions).
 - Baiying Liu. *Masullo’s trace comparison and the extended Riemann hypothesis for finite-order Hecke characters*. [Hexagon 2612.03173](https://hexagonmath.org/2612.03173v1), 17 December 2026. See [Hecke and Artin L-functions](#/read/l-functions).
@@ -160,6 +161,7 @@ This chapter lists all works used in or related to the book, for reference. Sect
 - Mark Stander. *A spectral approach to the Brocard--Ramanujan problem*. [Hexagon 2612.02337](https://hexagonmath.org/2612.02337v2), 15 December 2026. See [Alternative proofs and conditional routes](#/read/alternative-routes).
 - Dave Goel. *Brocard's (1876) Problem Solved: Only Three Solutions Exist*. [Hexagon 2612.02373](https://hexagonmath.org/2612.02373v1), 15 December 2026. See [Alternative proofs and conditional routes](#/read/alternative-routes).
 - Longteng Wang. *Three-point Counting Tensors For Quadratic Polynomial Values, Sieve Parity, And Arithmetic Tensor Geometry*. [Hexagon 2612.02382](https://hexagonmath.org/2612.02382v1), 15 December 2026. See [Alternative proofs and conditional routes](#/read/alternative-routes).
+- Kika Zen-U Hotta. *The Brocard–Ramanujan Equation and the Separation of Factorials from Perfect Powers*. [Hexagon 2612.02559](https://hexagonmath.org/2612.02559v1), 16 December 2026. See [Alternative proofs and conditional routes](#/read/alternative-routes).
 - Antoine-Auguste Le Blanc. *The eñe product and the Riemann hypothesis*. [Hexagon 2612.02867](https://hexagonmath.org/2612.02867v1), 16 December 2026. See [Alternative proofs and conditional routes](#/read/alternative-routes).
 - Jeremy Rodgers. *A Common Arithmetic Geometry of Integral Images: Prime Returns, Adelic Comparison and Arithmetic Motion*. [Hexagon 2612.03641](https://hexagonmath.org/2612.03641v1), 18 December 2026. See [Alternative proofs and conditional routes](#/read/alternative-routes).
 - Antoine-Auguste Le Blanc. *Arithmetic differentials and Weil positivity*. [Hexagon 2612.03712](https://hexagonmath.org/2612.03712v1), 18 December 2026. See [Alternative proofs and conditional routes](#/read/alternative-routes).
@@ -185,6 +187,7 @@ This chapter lists all works used in or related to the book, for reference. Sect
 **Multiplicities of prime factors and powerful numbers**
 
 - justin. *Lower bounds for the span of three powerful numbers (Erdős Problem #364)*. [Hexagon 2612.02694](https://hexagonmath.org/2612.02694v2), 16 December 2026. See [Multiplicities of prime factors and powerful numbers](#/read/multiplicities).
+- Santiago Pineda Montoya. *Primitive sums and arithmetic progressions of integers fourth-full away from two and three*. [Hexagon 2612.02697](https://hexagonmath.org/2612.02697v1), 16 December 2026. See [Multiplicities of prime factors and powerful numbers](#/read/multiplicities).
 - Santiago Pineda Montoya. *Small multiplicities in homogeneous cyclotomic values*. [Hexagon 2612.02704](https://hexagonmath.org/2612.02704v1), 16 December 2026. See [Multiplicities of prime factors and powerful numbers](#/read/multiplicities).
 - Santiago Pineda Montoya. *A large prime of bounded multiplicity in a product of terms in arithmetic progression*. [Hexagon 2612.02708](https://hexagonmath.org/2612.02708v1), 16 December 2026. See [Multiplicities of prime factors and powerful numbers](#/read/multiplicities).
 - Santiago Pineda Montoya. *Multiplicity, sieve, arithmetic progressions, elliptic curves, cyclotomic units, descent*. [Hexagon 2612.02751](https://hexagonmath.org/2612.02751v1), 16 December 2026. See [Multiplicities of prime factors and powerful numbers](#/read/multiplicities).
@@ -214,10 +217,7 @@ This chapter lists all works used in or related to the book, for reference. Sect
 
 **Number theory**
 
-- Kika Zen-U Hotta. *The Brocard–Ramanujan Equation and the Separation of Factorials from Perfect Powers*. [Hexagon 2612.02559](https://hexagonmath.org/2612.02559v1), 16 December 2026.
 - Baiying Liu. *Masullo’s trace comparison and the extended Riemann hypothesis for finite-order Hecke characters*. [Hexagon 2612.02587](https://hexagonmath.org/2612.02587v1), 16 December 2026.
-- Baiying Liu. *Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications*. [Hexagon 2612.02665](https://hexagonmath.org/2612.02665v2), 16 December 2026.
-- Santiago Pineda Montoya. *Primitive sums and arithmetic progressions of integers fourth-full away from two and three*. [Hexagon 2612.02697](https://hexagonmath.org/2612.02697v1), 16 December 2026.
 
 **Algebraic geometry**
 

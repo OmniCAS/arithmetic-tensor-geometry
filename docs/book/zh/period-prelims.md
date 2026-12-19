@@ -52,7 +52,7 @@
 
 **猜想 2.8（Schanuel 猜想，Schanuel's conjecture）。** 对任意 $z=(z_1,\dots,z_m)\in \mathbb{C}^m$，记 $r(z)$ 为 $z_1,\dots,z_m$ 在 $\mathbb{Q}$ 上张成的向量空间的维数，则 $\mathbb{Q}(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})$ 对 $\mathbb{Q}$ 的超越次数至少为 $r(z)$。
 
-这一猜想由 Schanuel 提出，见 Lang 1966 年的《Introduction to Transcendental Numbers》。当 $z_1,\dots,z_m$ 都是代数数时，它就是定理 2.1。取 $z=(1,i\pi)$，它推出 $e$ 与 $\pi$ 代数无关，这一点目前未知。
+这一猜想由 Schanuel 提出，见 Lang 1966 年的《Introduction to Transcendental Numbers》。当 $z_1,\dots,z_m$ 都是代数数时，它推出定理 2.1。取 $z=(1,i\pi)$，它推出 $e$ 与 $\pi$ 代数无关，这一点目前未知。
 
 **命题 2.9。** 若猜想 2.8 成立，则
 
@@ -62,7 +62,7 @@ $$\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(L,T)=2$$
 
 *证明。* 取 $z=(L,T)$。由命题 1.3，$r(z)=2$。指数为 $e^L=2$，$e^T=1$，都是有理数，所以 $\mathbb{Q}(z,e^z)=\mathbb{Q}(L,T)$。由猜想 2.8，其超越次数至少为 2；由引理 1.2 至多为 2。∎
 
-**注 2.10。** 对单个多项式，例如 $L^2+LT+3T^2=0$，可以逐式计算排除。命题 2.9 在猜想 2.8 的前提下一次排除所有非零有理系数多项式关系。由周期理论给出这一结论的另一条路线见第 18 章。
+**注 2.10。** 对单个多项式，例如 $L^2+LT+3T^2=0$，可以逐式计算排除。命题 2.9 在猜想 2.8 的前提下一次排除所有非零有理系数多项式关系。第 18 章回到 $L$ 与 $T$ 之间的代数关系。
 
 ## 周期与周期矩阵
 
@@ -105,7 +105,7 @@ $$0\to H_1(X)\to H_1(X,D)\to \operatorname{ker}(H_0(D)\to H_0(X))\to 0$$
 
 本节让端点变动，计算沿闭路延拓对路径类和周期的作用，并定义单值群。
 
-**定义 4.1（变动端点）。** 把端点 2 换成变量 $y\in \mathbb{C}\setminus\{0,1\}$，取 $D_y=\{1,y\}$。在 $y=2$ 附近取局部分支 $\ell(y)=\log y$，使 $\ell(2)=L$。第一列的形式换成 $du/(y-1)$，它在从 1 到 $y$ 的任一路径上的积分都等于 1。
+**定义 4.1（变动端点，moving endpoint）。** 把端点 2 换成变量 $y\in \mathbb{C}\setminus\{0,1\}$，取 $D_y=\{1,y\}$。在 $y=2$ 附近取局部分支 $\ell(y)=\log y$，使 $\ell(2)=L$。第一列的形式换成 $du/(y-1)$，它在从 1 到 $y$ 的任一路径上的积分都等于 1。
 
 **命题 4.2。** 端点沿圆 $y=2\exp(2\pi i t)$，$0\le t\le1$，走一圈后，路径类从 $\gamma$ 变成 $\gamma+\delta$，矩阵的第一行加上第二行，$L$ 变成 $L+T$。绕 $k$ 圈得到
 
@@ -117,7 +117,7 @@ $$\gamma \mapsto \gamma+k\delta,\qquad \delta \mapsto \delta,\qquad L\mapsto L+k
 
 **推论 4.4。** 本例的单值群由命题 4.2 中的平移组成，它固定 $\delta$，从而固定周期 $T$。
 
-*证明。* 由命题 4.2，每个闭路按其绕原点的圈数 $k$ 作用为 $\gamma \mapsto \gamma+k\delta$，$\delta \mapsto \delta$。∎
+*证明。* 沿一条闭路延拓后，新路径与 $\gamma$ 之差同调于端点 $y$ 所走的闭路；它在 $X=\mathbb{C}^{\times}$ 中同调于 $k\delta$，$k$ 是它绕原点的圈数，绕点 1 的部分在 $X$ 中同调于零。所以每个闭路作用为 $\gamma \mapsto \gamma+k\delta$，$\delta \mapsto \delta$，$k=1$ 时就是命题 4.2。∎
 
 **注 4.5。** 若一个多项式关系在某个开集的所有 $y$ 上成立，沿闭路延拓后仍然成立，从而得到更多关系。若关系只在 $y=2$ 一个点成立，恒等定理不适用。从一个点的数值关系推出整条轨道上的关系，需要算术输入，见第 18 章。
 

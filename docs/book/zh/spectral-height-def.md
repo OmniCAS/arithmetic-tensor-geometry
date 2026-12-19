@@ -1,18 +1,18 @@
 # 两层局部量与谱高度
 
-本章定义代数数在每个有限位上的两层局部量（two-layer local quantities）$c_v$、$d_v$，以及由它们组成的谱高度（spectral height）$b_T(c,d)$。普通深度 $c_v$ 记录模 $p$ 意义下的逼近深度；第二层 $d_v$ 在 Fontaine 环中比较同一个数的两种提升，记录接触重数是否被 $p$ 整除。本章证明非分歧位上 $d_v$ 的公式，计算一个分歧位上 $d_v$ 取负值的例子，并推导单频率收益的约束。不等式本身见第 17 章。本章依赖[赋值与阿代尔](#/read/valuations)中的位、局部次数与绝对值归一化，[高度](#/read/heights)中的 Weil 高度，以及[张量泛函与局部损失](#/read/tensor-functionals)与[同时阿代尔比较定理](#/read/adelic-comparison-theorem)中多尺度局部测量的想法。全章使用自然对数。
+本章定义代数数在每个有限位上的两层局部量（two-layer local quantities）$c_v$、$d_v$，以及由它们组成的谱高度（spectral height）$b_T(c,d)$。普通深度 $c_v$ 记录模 $p$ 意义下的逼近深度；第二层 $d_v$ 在 Fontaine 环中比较同一个数的两种提升，记录接触重数是否被 $p$ 整除。本章证明非分歧位上 $d_v$ 的公式，计算一个分歧位上 $d_v$ 取负值的例子，并推导单频率收益的约束。不等式本身见第 17 章。本章依赖[赋值与阿代尔](#/read/valuations)中的位、局部权重 $n_v$ 与赋值 $\nu_v$（定义 3.1），[高度](#/read/heights)中的 Weil 高度与欧氏高度 $h_2$（定义 1.1、1.6），以及[张量泛函与局部损失](#/read/tensor-functionals)与[同时阿代尔比较定理](#/read/adelic-comparison-theorem)中多尺度局部测量的想法。全章使用自然对数。
 
 ## 高度与局部权重
 
 本节固定记号。设 $E/\mathbb{Q}$ 是有限 Galois 扩张，$x\in E$。
 
-**定义 1.1（局部赋值与权重）。** 对有限位 $v\mid p$，经 $v$ 把 $E$ 嵌入 $\mathbb{C}_p$，记 $\nu_v=-\ln|\cdot|_v$，归一化为 $\nu_v(p)=\ln p$，并记局部权重 $n_v=[E_v:\mathbb{Q}_p]/[E:\mathbb{Q}]$。
+**注 1.1（局部赋值与权重）。** 对有限位 $v\mid p$，沿用[赋值与阿代尔](#/read/valuations)定义 3.1 的赋值 $\nu_v=-\ln|\cdot|_v$（$\nu_v(p)=\ln p$）与局部权重 $n_v=[E_v:\mathbb{Q}_p]/[E:\mathbb{Q}]$。本章经 $v$ 把 $E$ 嵌入 $\mathbb{C}_p$，$\nu_v$ 延拓到 $\mathbb{C}_p$ 上。
 
-**定义 1.2（高度 $h_2$）。** 令
+**注 1.2（欧氏高度 $h_2$）。** 本章使用[高度](#/read/heights)定义 1.6 的欧氏高度
 
 $$h_2(x)=\frac{1}{2[E:\mathbb{Q}]}\sum_{\tau}\ln(1+|\tau x|^2)+\sum_{v}n_v\max\{0,-\nu_v(x)\},$$
 
-第一项对 $E$ 的全部复嵌入 $\tau$ 求和，第二项对有限位求和。它是射影直线上点 $[1:x]$ 的一种 Weil 高度（见[高度](#/read/heights)），无穷处用欧氏范数，有限处记分母。扩大 $E$ 不改变 $h_2(x)$。
+第一项对 $E$ 的全部复嵌入 $\tau$ 求和，第二项对有限位求和。它是射影直线上点 $[1:x]$ 的高度，无穷处用欧氏范数，有限处记分母，与 Weil 高度相差至多 $(\ln 2)/2$（该章命题 1.7）。扩大 $E$ 不改变 $h_2(x)$。
 
 **例 1.3（黄金比的高度）。** 取 $x=(1+\sqrt{5})/2$，$E=\mathbb{Q}(\sqrt5)$。两个共轭 $x,x'$ 满足 $x+x'=1$，$xx'=-1$，所以
 
@@ -24,7 +24,7 @@ $x$ 是代数整数，有限处不计分母，于是 $h_2(x)=(\ln 5)/4$，$2h_2(
 
 本节在 Fontaine 周期环中定义第二层。以下所用的环 $A_{\mathrm{inf}}$、取值映射 $\theta$ 与乘性提升是 $p$ 进 Hodge 理论中的经典构造（Fontaine 1994，*Le corps des périodes p-adiques*，第 1.2.2 节）。
 
-**定义 2.1（乘性提升与代数提升）。** 记 $A_{\mathrm{inf}}$ 为 Fontaine 环，$\theta:A_{\mathrm{inf}}\to \mathcal{O}_{\mathbb{C}_p}$ 为取值映射（evaluation map），它是满的环同态，核由 $\xi = p - ⟨p⟩$ 生成。对整元素 $t\in \mathcal{O}_{\mathbb{C}_p}$，取一组相容的 $p$ 次幂根，记 $⟨t⟩$ 为由它得到的乘性提升（multiplicative lift），$\theta(⟨t⟩)=t$。设 $t$ 在 $\mathbb{Q}_p$ 上代数，记 $\tilde{t}$ 为 $t$ 在 $\mathbb{Q}_p$ 上的极小多项式在 $A_{\mathrm{inf}}[1/p]/(\xi^2)$ 中取值为 $t$ 的根，称为代数提升（algebraic lift）。
+**定义 2.1（乘性提升与代数提升，multiplicative and algebraic lifts）。** 记 $A_{\mathrm{inf}}$ 为 Fontaine 环，$\theta:A_{\mathrm{inf}}\to \mathcal{O}_{\mathbb{C}_p}$ 为取值映射（evaluation map），它是满的环同态，核由 $\xi = p - ⟨p⟩$ 生成。对整元素 $t\in \mathcal{O}_{\mathbb{C}_p}$，取一组相容的 $p$ 次幂根，记 $⟨t⟩$ 为由它得到的乘性提升（multiplicative lift），$\theta(⟨t⟩)=t$。设 $t$ 在 $\mathbb{Q}_p$ 上代数，记 $\tilde{t}$ 为 $t$ 在 $\mathbb{Q}_p$ 上的极小多项式在 $A_{\mathrm{inf}}[1/p]/(\xi^2)$ 中取值为 $t$ 的根，称为代数提升（algebraic lift）。
 
 **定义 2.2（两层局部量，two-layer local quantities）。** 在有限位 $v$，当 $\nu_v(x)\ge0$ 时取 $t_v=x$，否则取 $t_v=1/x$。令
 

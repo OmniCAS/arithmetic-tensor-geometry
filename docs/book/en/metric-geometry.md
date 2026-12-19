@@ -126,11 +126,11 @@ $$d_{ij}d_{kl}\le d_{ik}d_{jl}+d_{il}d_{jk}.$$
 
 **Proposition 5.2.** Distances in a real Hilbert space satisfy the Ptolemy inequality.
 
-*Proof.* Let $a,b,c,d$ be four points. If one of $a,b,c$ equals $d$, the inequality holds directly; assume now that none does. Put $x^{*}=(x-d)/‖x-d‖^2$. For $u=x-d$ and $v=y-d$,
+*Proof.* Let $a,b,c,o$ be four points. If one of $a,b,c$ equals $o$, the inequality holds directly; assume now that none does. Put $x^{*}=(x-o)/‖x-o‖^2$. For $u=x-o$ and $v=y-o$,
 
 $$‖x^{*}-y^{*}‖^2=\frac{1}{‖u‖^2}+\frac{1}{‖v‖^2}-\frac{2⟨u,v⟩}{‖u‖^2‖v‖^2}=\frac{‖u-v‖^2}{‖u‖^2‖v‖^2}.$$
 
-So $‖x^{*}-y^{*}‖=‖x-y‖/(‖x-d‖‖y-d‖)$. Apply the triangle inequality $‖a^{*}-c^{*}‖\le‖a^{*}-b^{*}‖+‖b^{*}-c^{*}‖$ and multiply by $‖a-d‖‖b-d‖‖c-d‖$ to get $‖a-c‖‖b-d‖\le‖a-b‖‖c-d‖+‖b-c‖‖a-d‖$. ∎
+So $‖x^{*}-y^{*}‖=‖x-y‖/(‖x-o‖‖y-o‖)$. Apply the triangle inequality $‖a^{*}-c^{*}‖\le‖a^{*}-b^{*}‖+‖b^{*}-c^{*}‖$ and multiply by $‖a-o‖‖b-o‖‖c-o‖$ to get $‖a-c‖‖b-o‖\le‖a-b‖‖c-o‖+‖b-c‖‖a-o‖$. Every labelling of the four points has this form. ∎
 
 **Theorem 5.3.** Distances in a CAT(0) space satisfy the Ptolemy inequality. In particular, distances on finite subsets of metric trees are Ptolemy pseudometrics.
 

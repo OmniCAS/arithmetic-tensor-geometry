@@ -49,7 +49,7 @@ In this section we work in a spectral space $X$.
 
 **Lemma 3.1.** For a nonempty finite set $I\subset X$ and an integer $q\ge1$, $H(D_I(q))=\delta(I)\log_2 q$, where $\delta(I)=H(D_I(2))$. In particular wires satisfy $H(E_{ab}(q))=d(a,b)\log_2q$.
 
-*Proof.* If $I$ has positive diameter, item 3 of Definition 2.4 and Lemma 2.2 of [the asymptotic spectrum](#/read/asymptotic-spectrum) give $H(D_I(q))=\delta(I)\log_2F_I(D_I(q))=\delta(I)\log_2q$. If $I$ is a single point, $D_I(q)$ is a nonzero local vector; it and $D_I(1)$ are restrictions of each other (by a linear map at that site), and $D_I(1)$ with one-dimensional factors adjoined is a rank-one tensor of price 0, so both sides vanish. ∎
+*Proof.* If $I$ has positive diameter, item 3 of Definition 2.4 of this chapter and Lemma 2.2 of [the asymptotic spectrum](#/read/asymptotic-spectrum) give $H(D_I(q))=\delta(I)\log_2F_I(D_I(q))=\delta(I)\log_2q$. If $I$ is a single point, $D_I(q)$ is a nonzero local vector; it and $D_I(1)$ are restrictions of each other (by a linear map at that site), and $D_I(1)$ with one-dimensional factors adjoined is a rank-one tensor of price 0, so both sides vanish. ∎
 
 **Proposition 3.2 (wire lengths form a pseudometric).** Let $F$ be a spectral point on a finite set of sites $J$ and put $d_F(a,b)=\log_2F(E_{ab}(2))$. Then $d_F$ is a pseudometric on $J$.
 
@@ -89,9 +89,9 @@ $$H\Big(\sum_{i=1}^{m}T_i\Big)\le\delta(S)\log_2\sum_{i=1}^{m}2^{H(T_i)/\delta(S
 
 $$(a+b+c)\log_2n\le D\log_2r,$$
 
-and consequently $\omega\ge(a+b+c)/D$.
+and consequently, for $n\ge2$, $\omega\ge(a+b+c)/D$.
 
-*Proof.* By Example 1.3, item 2 of Proposition 2.2 and Lemma 3.1, $H(M_n)=(a+b+c)\log_2n$. A rank decomposition with $r$ terms shows $M_n≼ D_{ABC}(r)$ (Proposition 3.3 of the [tensors](#/read/tensors) chapter): first take the $r$-valued label shared by the three sites, namely the choice of term, then apply a linear map at each site. Items 1 and 4 of Proposition 2.2 give the first inequality. Apply it to $M_n^{\otimes j}\simeq M_{n^j}$ with $r=R(M_{n^j})$ to get $j(a+b+c)\log_2n\le D\log_2R(M_{n^j})$. Divide by $j$ and let $j\to\infty$; by Theorem 4.5 of [the asymptotic spectrum](#/read/asymptotic-spectrum), $R(M_{n^j})^{1/j}\to\widetilde R(M_n)=n^\omega$, hence $(a+b+c)\log_2n\le D\omega\log_2n$. ∎
+*Proof.* By Example 1.3, item 2 of Proposition 2.2 and Lemma 3.1, $H(M_n)=(a+b+c)\log_2n$. A rank decomposition with $r$ terms shows $M_n≼ D_{ABC}(r)$ (Proposition 3.3 of the [tensors](#/read/tensors) chapter): first take the $r$-valued label shared by the three sites, namely the choice of term, then apply a linear map at each site. Items 1 and 4 of Proposition 2.2 give the first inequality. Apply it to $M_n^{\otimes j}\simeq M_{n^j}$ with $r=R(M_{n^j})$ to get $j(a+b+c)\log_2n\le D\log_2R(M_{n^j})$. Divide by $j$ and let $j\to\infty$; by Theorem 4.5 of [the asymptotic spectrum](#/read/asymptotic-spectrum), $R(M_{n^j})^{1/j}\to\widetilde R(M_n)=n^\omega$, hence $(a+b+c)\log_2n\le D\omega\log_2n$; for $n\ge2$ divide by $\log_2n>0$ to obtain the second conclusion. ∎
 
 **Corollary 4.3.** Every price satisfies $D\ge(a+b+c)/\omega$.
 

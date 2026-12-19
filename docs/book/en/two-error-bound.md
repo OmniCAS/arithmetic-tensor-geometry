@@ -6,7 +6,7 @@ This chapter proves that the lower bound on the wire length needed to share indi
 
 In this section the points lie in the plane, and $S$ is a fixed nonempty finite point set.
 
-**Definition 1.1 (half-perimeter and shared indices).** For a nonempty subset $I \subseteq S$ let $Δ(I)$ be half the perimeter of its convex hull, using the length for a segment and 0 for a point; by [Metric and convex geometry](#/read/metric-geometry), $Δ(I)$ equals the mean width of $I$. Write $D_I(d) = \sum_{j=1}^{d} \otimes_{x \in I} e_j$ for the diagonal tensor sharing one $d$-valued index on $I$, with one-dimensional factors at the other points; when $|I|=2$ it is a wire.
+**Definition 1.1 (half-perimeter and shared indices).** For a nonempty subset $I \subseteq S$ let $Δ(I)$ be half the perimeter of its convex hull, using the length for a segment and 0 for a point; by [Metric and convex geometry](#/read/metric-geometry), $Δ(I)$ equals the mean width of $I$. $D_I(d) = \sum_{j=1}^{d} \otimes_{x \in I} e_j$ is the shared label of Definition 1.4 of the [tensors](#/read/tensors) chapter, the diagonal tensor sharing one $d$-valued index on $I$, with one-dimensional factors at the other points; when $|I|=2$ it is a wire (Definition 1.2 of [Placements and prices](#/read/placements-prices)).
 
 **Definition 1.2 (weighted wire length).** Let $Y = \otimes_{\nu} D_{I_\nu}(d_\nu)$ be a product of independent shared indices. The **weighted wire length** of $Y$ is $w(Y) = \sum_{\nu} Δ(I_\nu) \log_2 d_\nu$.
 
@@ -65,13 +65,15 @@ This section derives the asymptotic lower bound per copy from Theorem 3.1 and sh
 
 **Corollary 4.1 (lower bound per copy, preprint corollary).** In the setting of Definition 2.1, suppose $b_n / q_n \to 0$ and $‖L_n‖_F / ‖Y‖_F^n \to 0$. Then $\liminf_n \mathcal{P}(Z_n) / n \ge w(Y)$. If moreover $Z_n$ is a sum of $2^{o(n)}$ restrictions of products of wires, then some product has weighted wire length at least $n \cdot w(Y) - o(n)$.
 
+Source: Corollary 1.2 of [382-1](#/papers/382-1).
+
 *Proof.* Apply Theorem 3.1 to $Y^{\otimes n}$. From $b_n/q_n\to0$ we get $\beta_n=b_n/(b_n+q_n)\to0$, and from $‖L_n‖_F/‖Y‖_F^n\to0$ we get $\alpha_n\to0$, so $\alpha_n+\beta_n<1$ for large $n$. Also $D_{Y^{\otimes n}} = D_Y^n$, and $Y^{\otimes n}$ is again a product of shared indices with $\mathcal{P}(Y^{\otimes n}) = n \cdot w(Y)$. Dividing the inequality of Theorem 3.1 by $n$, the right side tends to 0 while $1-\alpha_n-\beta_n\to1$, so the upper limit of $w(Y)-\mathcal{P}(Z_n)/n$ is at most 0, which is the first assertion.
 
 For the second, let $Z_n$ be a sum of $m=2^{o(n)}$ restrictions of products. Form the direct sum of these products and map each block to the common output space at each point; this restriction produces $Z_n$. For each functional, additivity on direct sums before taking logarithms bounds the value on $Z_n$ by the largest value of a summand plus $Δ(S)\log_2 m$. Each summand has value at most the weighted wire length of its product, uniformly in the functional. Hence some product has weighted wire length at least $\mathcal{P}(Z_n)-Δ(S)\log_2 m=\mathcal{P}(Z_n)-o(n)$. By the first assertion, $\mathcal{P}(Z_n)\ge n\cdot w(Y)-o(n)$. ∎
 
 **Example 4.2.** Let $S$ be the vertices of a unit equilateral triangle and $Y=D_S(2)$ one bit shared by the three points. $Δ(S)=3/2$, so $w(Y)=3/2$. By Corollary 4.1, sharing $n$ bits among the three vertices requires at least $3n/2 - o(n)$ bits of wire capacity in some summand.
 
-**Definition 4.3 (cuts and flattening ranks).** A partition of $S$ into two nonempty sets $S_1,S_2$ is called a cut. Grouping all indices on each side gives a matrix called the flattening; its rank is the cut rank.
+**Definition 4.3 (cuts and flattening ranks).** A partition of $S$ into two nonempty sets $S_1,S_2$ is called a cut. Grouping all indices on each side gives a matrix called the flattening; its rank is the cut rank. This generalizes the flattening rank of Definition 5.1 of the [tensors](#/read/tensors) chapter: for three points a cut separates one point from the other two.
 
 **Example 4.4 (a difference cut ranks miss, example from a preprint).** On the unit equilateral triangle take $Y=D_S(d)$ and
 

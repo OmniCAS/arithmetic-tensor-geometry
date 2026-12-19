@@ -38,7 +38,7 @@ $$4n\sqrt{(c-x)^2+s^2}+2x\log_2 m$$
 
 The derivative at zero is $-4nc+2\log_2 m$, so a small displacement saves cost if $\rho<2c$. Moving vertically in the second bank requires $\sigma<2s$. Both strict inequalities can hold precisely in the open quarter disk. Adding the banks costs at most a constant extra. Turning the resulting linear gap into limiting error 1 requires the two-error comparison of [Arithmetic tensor geometry](#/papers/382-1), Theorems 5.8 and 8.1, and the tensor power argument at fixed modulus in Feng's Lemma 14.3b.
 
-**Give each bank $\lfloor d^{6/5}\rfloor$ channels.** The exponents sum to 2.4, outside the determinant regime $\rho+\sigma<2$, but their squares sum to just 2.88. Proposition 14.2 even allows $d$ channels per bank to match or exceed the target rank on every submatrix of every coordinate flattening of the raw scores simultaneously. Enough independent rows can still point in the wrong directions.
+**Give each bank $\lfloor d^{6/5}\rfloor$ channels.** The exponents sum to 2.4, outside the determinant regime $\rho+\sigma<2$, but their squares sum to just 2.88. Proposition 14.2 of the paper even allows $d$ channels per bank to match or exceed the target rank on every submatrix of every coordinate flattening of the raw scores simultaneously. Enough independent rows can still point in the wrong directions.
 
 We recomputed [§14.5, Table 15](https://arxiv.org/html/2612.21913v1#S14.SS5). For $b=q$ and $n=512$, one copy gives an error lower bound near 0.0661. Four copies in the proof improve it to 0.2390. These bounds alone do not establish error close to 1 at this finite size.
 

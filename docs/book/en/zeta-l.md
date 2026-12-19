@@ -226,7 +226,7 @@ $$\Lambda_F(s)=Q_F^{s}F(s)\prod_{j=1}^{r}\Gamma(\lambda_js+\mu_j),\qquad \Lambda
 
 and there is $c_0<1/2$ such that $\log F(s)=\sum_p\sum_{l\ge1}b_F(p^l)p^{-ls}$ for $\mathrm{Re}\,s>1$ with $b_F(p^l)\ll p^{lc_0}$. Here $\bar{\Lambda}_F(1-\bar{s})$ denotes the complex conjugate of $\Lambda_F(1-\bar{s})$. The degree is $d_F=2\sum_j\lambda_j$. If $F\ne1$ and every factorization $F=GH$ in $S$ has $G=1$ or $H=1$, then $F$ is primitive.
 
-The Selberg class was introduced by Selberg in 1989. Dirichlet L-functions and Dedekind zeta functions belong to $S$. Definition 5.12 asks only for an Euler product, a functional equation and growth conditions; it does not ask that the function come from a Galois or automorphic representation.
+The Selberg class was introduced by Selberg in 1989. L-functions of primitive Dirichlet characters and Dedekind zeta functions belong to $S$. Definition 5.12 asks only for an Euler product, a functional equation and growth conditions; it does not ask that the function come from a Galois or automorphic representation.
 
 ## Exercises
 

@@ -18,10 +18,10 @@ function applyChrome() {
   set('#brand-sub', brand.subtitle);
   set('.skip-link', tr('跳至正文', 'Skip to content'));
   set('#menu-toggle', tr('导航', 'Menu'));
-  const navLabels = {learn: tr('学习路线', 'Study paths'), papers: tr('研究论文', 'Papers'), contents: tr('知识地图', 'Map'), algorithms: tr('核心机制', 'Mechanisms'), lab: tr('在线实验', 'Lab')};
+  const navLabels = {papers: tr('原始论文', 'Source papers'), contents: tr('目录', 'Contents'), lab: tr('实验', 'Experiments')};
   document.querySelectorAll('#primary-nav a[data-nav]').forEach(a => { if (navLabels[a.dataset.nav]) a.textContent = navLabels[a.dataset.nav]; });
   const s = document.querySelector('#site-search');
-  if (s) s.placeholder = tr('搜索理论、机制、公式…', 'Search theory, mechanisms, math…');
+  if (s) s.placeholder = tr('搜索全书…', 'Search the book…');
   const gh = document.querySelector('#github');
   if (gh && cfg.repository) gh.href = `https://github.com/${cfg.repository}`;
   const lb = document.querySelector('#lang');

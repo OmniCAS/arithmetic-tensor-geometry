@@ -362,3 +362,13 @@
 .study-range { white-space:nowrap; color:var(--muted); font-size:13px; margin-left:4px; }
 .study-resume { border-block:1px solid var(--line); padding:13px 8px; margin-top:28px; background:var(--surface); }
 .study-resume a:last-child { margin-left:auto; }
+
+/* plain book home */
+.home-toc { display:grid; gap:18px; }
+.home-part h3 { font-family:var(--serif); font-size:17px; margin:0 0 6px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+.home-part ol { list-style:none; margin:0; padding:0; columns:2; column-gap:32px; }
+.home-part li { break-inside:avoid; padding:3px 0; }
+.home-part a { display:flex; gap:10px; text-decoration:none; color:inherit; }
+.home-part a:hover span:last-child { text-decoration:underline; }
+.home-part .book-num { min-width:1.8em; color:var(--muted, #777); font-variant-numeric:tabular-nums; }
+@media (max-width:640px) { .home-part ol { columns:1; } }

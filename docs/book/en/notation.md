@@ -1,6 +1,6 @@
 # Notation and terminology
 
-This appendix lists the terms of Chapters 1–21 (English and Chinese) and the notation used throughout the book, each with the chapter and number where it is first defined; the links lead to that chapter. Terms are grouped by the four parts of the book and, within a part, ordered by chapter and number; the few terms that are defined again or renamed in a later chapter get a row at each place. The last table lists the main theorems of Chapters 8–21 and their sources.
+This appendix lists the terms of Chapters 1–21 (English and Chinese) and the notation used throughout the book, each with the chapter and number where it is first defined; the links lead to that chapter. Terms are grouped by the four parts of the book and, within a part, ordered by chapter and number; each term is listed once, at its formal definition. The last table lists the main theorems of Chapters 8–21 and their sources.
 
 ## Terminology
 
@@ -10,7 +10,7 @@ This appendix lists the terms of Chapters 1–21 (English and Chinese) and the n
 | --- | --- | --- |
 | tensor of order three | 三阶张量 | [Chapter 1, Definition 1.1](#/read/tensors) |
 | tensor on a set of sites | 点位上的张量 | [Chapter 1, Definition 1.2](#/read/tensors) |
-| unit tensor, shared label | 单位张量、共享标签 | [Chapter 1, Definition 1.4](#/read/tensors) |
+| unit tensor | 单位张量 | [Chapter 1, Definition 1.4](#/read/tensors) |
 | rank | 秩 | [Chapter 1, Definition 2.1](#/read/tensors) |
 | bilinear rank | 双线性秩 | [Chapter 1, Definition 2.2](#/read/tensors) |
 | border rank | 边界秩 | [Chapter 1, Definition 2.5](#/read/tensors) |
@@ -56,7 +56,7 @@ This appendix lists the terms of Chapters 1–21 (English and Chinese) and the n
 | Smith normal form | Smith 标准形 | [Chapter 4, Theorem 4.1](#/read/valuations) |
 | determinantal divisor | 行列式因子 | [Chapter 4, Definition 4.2](#/read/valuations) |
 | Hadamard's inequality | Hadamard 不等式 | [Chapter 4, Theorem 4.6](#/read/valuations) |
-| local loss | 局部损失 | [Chapter 4, Definition 5.3](#/read/valuations) |
+| rank deficiency | 秩亏损 | [Chapter 4, Definition 5.3](#/read/valuations) |
 | Weil height | Weil 高度 | [Chapter 5, Definition 1.1](#/read/heights) |
 | $L^2$ height | 欧氏高度 | [Chapter 5, Definition 1.6](#/read/heights) |
 | Northcott's theorem | Northcott 定理 | [Chapter 5, Theorem 2.1](#/read/heights) |
@@ -68,7 +68,7 @@ This appendix lists the terms of Chapters 1–21 (English and Chinese) and the n
 | counting function | 计数函数 | [Chapter 5, Definition 4.5](#/read/heights) |
 | generalized Fermat equation | 广义 Fermat 方程 | [Chapter 5, Definition 5.1](#/read/heights) |
 | Fermat's Last Theorem | Fermat 大定理 | [Chapter 5, Theorem 5.2](#/read/heights) |
-| Beal conjecture | Beal 猜想 | [Chapter 5, Definition 5.5](#/read/heights) |
+| Beal conjecture | Beal 猜想 | [Chapter 5, Conjecture 5.5](#/read/heights) |
 | Riemann zeta function | Riemann ζ 函数 | [Chapter 6, Definition 1.1](#/read/zeta-l) |
 | ideal norm and Dedekind zeta function | 理想范数与 Dedekind ζ 函数 | [Chapter 6, Definition 1.3](#/read/zeta-l) |
 | von Mangoldt function and Chebyshev functions | von Mangoldt 函数与 Chebyshev 函数 | [Chapter 6, Definition 2.1](#/read/zeta-l) |
@@ -130,7 +130,6 @@ This appendix lists the terms of Chapters 1–21 (English and Chinese) and the n
 | local tensor functional | 局部张量泛函 | [Chapter 13, Definition 3.2](#/read/tensor-functionals) |
 | archimedean size | 阿基米德大小 | [Chapter 13, Definition 3.4](#/read/tensor-functionals) |
 | local loss | 局部损失 | [Chapter 13, Definition 4.1](#/read/tensor-functionals) |
-| local loss of an integer matrix | 整矩阵的局部损失 | [Chapter 13, Definition 4.3](#/read/tensor-functionals) |
 | simultaneous adelic comparison theorem | 同时阿代尔比较定理 | [Chapter 14, Theorem 3.1](#/read/adelic-comparison-theorem) |
 | cost of a record | 记录代价 | [Chapter 14, Definition 4.1](#/read/adelic-comparison-theorem) |
 | transport of Hodge filtrations | Hodge 滤过的传输 | [Chapter 14, Theorem 4.5](#/read/adelic-comparison-theorem) |
@@ -140,15 +139,13 @@ This appendix lists the terms of Chapters 1–21 (English and Chinese) and the n
 | supremum of complex spectral functionals | 复谱泛函的上确界 | [Chapter 15, Definition 2.4](#/read/two-error-bound) |
 | two-error bound | 双误差界 | [Chapter 15, Theorem 3.1](#/read/two-error-bound) |
 | cuts and flattening ranks | 截面与展平秩 | [Chapter 15, Definition 4.3](#/read/two-error-bound) |
-| local valuations and weights | 局部赋值与权重 | [Chapter 16, Definition 1.1](#/read/spectral-height-def) |
-| the height $h_2$ | 高度 $h_2$ | [Chapter 16, Definition 1.2](#/read/spectral-height-def) |
 | multiplicative and algebraic lifts | 乘性提升与代数提升 | [Chapter 16, Definition 2.1](#/read/spectral-height-def) |
 | two-layer local quantities | 两层局部量 | [Chapter 16, Definition 2.2](#/read/spectral-height-def) |
 | single-frequency gain | 单频率两层收益 | [Chapter 16, Definition 4.1](#/read/spectral-height-def) |
 | spectral height | 谱高度 | [Chapter 16, Definition 4.4](#/read/spectral-height-def) |
 | projective height and flags | 射影高度与旗 | [Chapter 17, Definition 3.1](#/read/absolute-height-inequality) |
 | marks, orders and stability | 标记、阶数与稳定性 | [Chapter 17, Definition 3.2](#/read/absolute-height-inequality) |
-| local gains and archimedean quadratic forms | 局部收益与无穷处二次型 | [Chapter 17, Definition 3.3](#/read/absolute-height-inequality) |
+| local gain and archimedean quadratic forms | 局部收益与无穷处二次型 | [Chapter 17, Definition 3.3](#/read/absolute-height-inequality) |
 | absolute spectral height inequality | 绝对谱高度不等式 | [Chapter 17, Theorem 3.4](#/read/absolute-height-inequality) |
 
 ### The four main theorems
@@ -174,8 +171,6 @@ This appendix lists the terms of Chapters 1–21 (English and Chinese) and the n
 | special closure, defect and optimal subvarieties | 特殊闭包、缺陷与最优子簇 | [Chapter 19, Definition 5.1](#/read/vojta-abc) |
 | extended Riemann hypothesis | 扩展 Riemann 猜想 | [Chapter 20, Theorem 1.1](#/read/dedekind-erh) |
 | digit splitting | 数字的拆分 | [Chapter 20, Definition 3.5](#/read/dedekind-erh) |
-| class weight | 共轭类的权重 | [Chapter 20, Definition 4.1](#/read/dedekind-erh) |
-| smoothing on the log scale | 对数轴上的平滑 | [Chapter 20, Definition 4.2](#/read/dedekind-erh) |
 | regular data | 正则数据 | [Chapter 20, Definition 4.8](#/read/dedekind-erh) |
 | excess per output | 每个输出的增量 | [Chapter 20, Definition 4.16](#/read/dedekind-erh) |
 | primitive sum and $r$-full number | 本原和与 $r$-full 数 | [Chapter 21, Definition 1.1](#/read/beal-theorem) |
@@ -211,12 +206,12 @@ The notation follows the chapters. Prices and shared-label rates use binary loga
 | $v$，$v\mid p$ | a place; the finite place $v$ lies over the prime $p$ | [Chapter 4, Definition 3.1](#/read/valuations) |
 | $v_p$ | $p$-adic valuation | [Chapter 4, Definition 1.3](#/read/valuations) |
 | $\mathrm{val}$ | real-valued additive valuation | [Chapter 4, Definition 2.2](#/read/valuations) |
-| $\nu_v$ | valuation at $v$, normalized by $\nu_v(p)=\ln p$ | [Chapter 16, Definition 1.1](#/read/spectral-height-def) |
+| $\nu_v$ | valuation at $v$, normalized by $\nu_v(p)=\ln p$ | [Chapter 4, Definition 3.1](#/read/valuations) |
 | $n_v$ | local weight of the place $v$ | [Chapter 4, Definition 3.1](#/read/valuations) |
 | $\mathbb{Q}_p$，$\mathbb{Z}_p$ | the $p$-adic numbers and their valuation ring | [Chapter 4, Definition 2.1](#/read/valuations) |
 | $𝔸_K$，$C_K$ | adele ring, idele class group | [Chapter 4, Definition 3.6](#/read/valuations) |
 | $Δ_j(T)$ | the $j$-th determinantal divisor | [Chapter 4, Definition 4.2](#/read/valuations) |
-| $L_p(\lambda)$ | local loss of an integer matrix at the prime $p$ and scale $\lambda$ | [Chapter 4, Definition 5.3](#/read/valuations) |
+| $L_p(\lambda)$ | rank deficiency of an integer matrix at the prime $p$ and scale $\lambda$ | [Chapter 4, Definition 5.3](#/read/valuations) |
 | $h(P)$，$h(x)$ | Weil height | [Chapter 5, Definition 1.1](#/read/heights) |
 | $h_2(x)$ | $L^2$ height | [Chapter 5, Definition 1.6](#/read/heights) |
 | $\mathrm{rad}(n)$ | radical: product of the distinct prime factors of $n$ | [Chapter 5, Definition 3.1](#/read/heights) |
@@ -238,19 +233,19 @@ The notation follows the chapters. Prices and shared-label rates use binary loga
 
 ## Main theorems at a glance
 
-“Preprint theorem” marks a result of the 2026 preprints; the chapter gives the statement, the idea of the proof and the source. “Chapter proposition” marks a basic result proved in the chapter itself, with no separate source paper.
+“Preprint theorem” marks a result of the 2026 preprints; the chapter gives the statement, the idea of the proof and the source. “Proposition” marks a basic result proved in the chapter itself, with no separate source paper.
 
 | Chapter | Result | Type | Source |
 | --- | --- | --- | --- |
-| [Chapter 8](#/read/placements-prices) | Proposition 4.2 (the shared-label rate bounds ω) | chapter proposition | — |
-| [Chapter 9](#/read/euclidean-price-theorem) | Theorem 1.1 (Euclidean price theorem) | preprint theorem | [379-1](#/papers/379-1) |
+| [Chapter 8](#/read/placements-prices) | Proposition 4.2 (the shared-label rate bounds ω) | proposition | — |
+| [Chapter 9](#/read/euclidean-price-theorem) | Theorem 1.1 (Euclidean prices) | preprint theorem | [379-1](#/papers/379-1) |
 | [Chapter 10](#/read/spectral-flatness) | Theorem 1.3 (existence of spectral flats) | preprint theorem | [379-1](#/papers/379-1) |
 | [Chapter 11](#/read/omega-nine-fourths) | Theorem 3.1 (matrix multiplication exponent) | preprint theorem | [379-6](#/papers/379-6) |
 | [Chapter 12](#/read/exponents-circuits) | Theorem 1.2 (rank of rectangular tensors and the dual exponent) | preprint theorem | [379-6](#/papers/379-6) |
-| [Chapter 13](#/read/tensor-functionals) | Proposition 4.2 (two values of an integer matrix) | chapter proposition | — |
-| [Chapter 14](#/read/adelic-comparison-theorem) | Theorem 3.1 (simultaneous adelic comparison theorem) | preprint theorem | [385-3](#/papers/385-3) |
+| [Chapter 13](#/read/tensor-functionals) | Proposition 4.2 (two values of an integer matrix) | proposition | — |
+| [Chapter 14](#/read/adelic-comparison-theorem) | Theorem 3.1 (simultaneous adelic comparison) | preprint theorem | [385-3](#/papers/385-3) |
 | [Chapter 15](#/read/two-error-bound) | Theorem 3.1 (two-error bound) | preprint theorem | [382-1](#/papers/382-1) |
-| [Chapter 16](#/read/spectral-height-def) | Proposition 2.5 (second layer at unramified places) | chapter proposition | — |
+| [Chapter 16](#/read/spectral-height-def) | Proposition 2.5 (second layer at unramified places) | proposition | — |
 | [Chapter 17](#/read/absolute-height-inequality) | Theorem 3.4 (absolute spectral height inequality) | preprint theorem | [385-4](#/papers/385-4) |
 | [Chapter 18](#/read/period-orbit-theorem) | Theorem 3.9 (period orbit theorem) | preprint theorem | [382-3](#/papers/382-3) |
 | [Chapter 19](#/read/vojta-abc) | Theorem 2.1 (effective truncated Vojta inequality) | preprint theorem | [383-2](#/papers/383-2) |

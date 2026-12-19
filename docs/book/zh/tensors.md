@@ -94,7 +94,7 @@ $$\frac{1}{\epsilon}((e_0+\epsilon e_1)^{\otimes 3}-e_0^{\otimes 3})=W+\epsilon(
 
 *证明。* 设 $T≼ D_S(r)$，$T'≼ D_S(s)$。由引理 4.3 和引理 3.2，$T\oplus T'≼ D_S(r)\oplus T'≼ D_S(r)\oplus D_S(s)\simeq D_S(r+s)$，乘积同理。子秩的两条把限制的方向反过来，论证相同。∎
 
-**注 4.5。** 命题 4.4 中的不等式一般是严格的。秩在 Kronecker 积下可以严格次可乘，这正是下一章对张量取幂、讨论渐近秩的原因。
+**注 4.5。** 命题 4.4 中的不等式可以是严格的。秩在 Kronecker 积下可以严格次可乘，这正是下一章对张量取幂、讨论渐近秩的原因。
 
 ## 展平与展平秩
 
@@ -118,7 +118,7 @@ $$\frac{1}{\epsilon}((e_0+\epsilon e_1)^{\otimes 3}-e_0^{\otimes 3})=W+\epsilon(
 
 > 自测：用引理 4.3 计算 $R(D_2\otimes D_3)$ 与 $Q(D_2\otimes D_3)$。
 
-> 解答：$D_2\otimes D_3\simeq D_6$。由命题 3.3 得 $R\le6$，由命题 5.3 得 $R\ge Q\ge6$，又 $Q\le r_1=6$，所以两者都是 $6$。
+> 解答：$D_2\otimes D_3\simeq D_6$。由命题 3.3 得 $R\le6$；$D_6≼ D_6$ 给出 $Q\ge6$；由命题 5.3 与引理 5.2，$Q\le r_1(D_6)=6\le R$。所以两者都是 $6$。
 
 > 自测：张量 $e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_0$ 的三个展平秩是多少？它的秩是多少？
 

@@ -52,7 +52,7 @@ This is classical (Baker 1966) and is not proved here. Theorem 2.3 is the specia
 
 **Conjecture 2.8 (Schanuel's conjecture).** For any $z=(z_1,\dots,z_m)\in \mathbb{C}^m$, let $r(z)$ be the dimension of the $\mathbb{Q}$-vector space spanned by $z_1,\dots,z_m$. Then the transcendence degree of $\mathbb{Q}(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})$ over $\mathbb{Q}$ is at least $r(z)$.
 
-The conjecture is due to Schanuel; see Lang's *Introduction to Transcendental Numbers* of 1966. When $z_1,\dots,z_m$ are all algebraic it is Theorem 2.1. Taking $z=(1,i\pi)$, it implies that $e$ and $\pi$ are algebraically independent, which is currently unknown.
+The conjecture is due to Schanuel; see Lang's *Introduction to Transcendental Numbers* of 1966. When $z_1,\dots,z_m$ are all algebraic it implies Theorem 2.1. Taking $z=(1,i\pi)$, it implies that $e$ and $\pi$ are algebraically independent, which is currently unknown.
 
 **Proposition 2.9.** If Conjecture 2.8 holds, then
 
@@ -62,7 +62,7 @@ that is, $L$ and $T$ are algebraically independent over $\mathbb{Q}$.
 
 *Proof.* Take $z=(L,T)$. By Proposition 1.3, $r(z)=2$. The exponentials are $e^L=2$ and $e^T=1$, both rational, so $\mathbb{Q}(z,e^z)=\mathbb{Q}(L,T)$. By Conjecture 2.8 its transcendence degree is at least 2; by Lemma 1.2 it is at most 2. ∎
 
-**Remark 2.10.** A single polynomial such as $L^2+LT+3T^2=0$ can be excluded by direct computation. Under Conjecture 2.8, Proposition 2.9 excludes all nonzero polynomial relations with rational coefficients at once. Another route to this conclusion through period theory is in Chapter 18.
+**Remark 2.10.** A single polynomial such as $L^2+LT+3T^2=0$ can be excluded by direct computation. Under Conjecture 2.8, Proposition 2.9 excludes all nonzero polynomial relations with rational coefficients at once. Chapter 18 returns to algebraic relations between $L$ and $T$.
 
 ## Periods and period matrices
 
@@ -117,7 +117,7 @@ $$\gamma \mapsto \gamma+k\delta,\qquad \delta \mapsto \delta,\qquad L\mapsto L+k
 
 **Corollary 4.4.** The monodromy group of the example consists of the translations of Proposition 4.2; it fixes $\delta$ and hence the period $T$.
 
-*Proof.* By Proposition 4.2, a loop with winding number $k$ around the origin acts by $\gamma \mapsto \gamma+k\delta$ and $\delta \mapsto \delta$. ∎
+*Proof.* After continuation along a loop, the new path differs from $\gamma$ by the loop traced by the endpoint $y$; in $X=\mathbb{C}^{\times}$ this loop is homologous to $k\delta$, where $k$ is its winding number around the origin, and winding around the point 1 is null-homologous in $X$. So every loop acts by $\gamma \mapsto \gamma+k\delta$ and $\delta \mapsto \delta$; for $k=1$ this is Proposition 4.2. ∎
 
 **Remark 4.5.** A polynomial relation holding for all $y$ in an open set still holds after continuation along loops, which yields further relations. A relation holding only at the single point $y=2$ is out of reach of the identity theorem. Passing from a numerical relation at one point to relations along a whole orbit needs arithmetic input; see Chapter 18.
 

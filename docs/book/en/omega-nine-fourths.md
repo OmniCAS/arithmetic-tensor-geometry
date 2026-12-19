@@ -16,7 +16,7 @@ where the perimeter is the sum of the three wire lengths and $D$ is the shared-l
 
 ## The upper bound
 
-**Theorem 2.1 (upper bound, preprint theorem).** For every $\gamma>0$ there is a recursive algorithm computing the product of two $n\times n$ matrices with $O(n^{9/4+\gamma})$ integer arithmetic operations, with enormous hidden constants.
+**Theorem 2.1 (upper bound, preprint theorem).** For every $\gamma>0$ there is an explicit recursive algorithm that, for every positive integer $n$, multiplies two $n\times n$ integer matrices with $O(n^{9/4+\gamma})$ integer arithmetic operations; in particular $\omega\le9/4$. The hidden constants are enormous.
 
 Source: Theorem 1.1 of [arXiv:2610.28627](https://arxiv.org/abs/2610.28627).
 

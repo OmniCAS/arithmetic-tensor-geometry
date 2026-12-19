@@ -58,7 +58,7 @@ $$\sum_{v\nmid \infty} n_v(-\ln |a|_v)=\sum_{v\mid \infty} n_v\ln |a|_v.$$
 
 *Proof.* An algebraic integer lies in the valuation ring at every finite place, so $|a|_v\le1$. Moving the finite terms of Theorem 3.3 to the other side gives the identity. ∎
 
-**Remark 3.5.** The terms on the left of Proposition 3.4 are nonnegative and measure how far $a$ is divisible at each prime. So being highly divisible at many primes at once must be paid for by size under some complex embedding. If denominators are allowed, terms of opposite sign appear on the left and the constraint is lost.
+**Remark 3.5.** The terms on the left of Proposition 3.4 are nonnegative and measure how far $a$ is divisible at each prime. So if $a$ is divisible to high order at many primes at once, the right side is large, that is, $a$ is large under some complex embedding. If denominators are allowed, terms of opposite sign appear on the left and the constraint is lost.
 
 **Definition 3.6 (adele ring and idele class group).** The adele ring $𝔸_K$ of $K$ is the restricted product of all $K_v$ with respect to the valuation rings $\mathcal{O}_v$: its elements are $(x_v)_v$ with $x_v\in K_v$ and $x_v∉\mathcal{O}_v$ for only finitely many finite places $v$. Its unit group $𝔸_K^\times$ is the idele group; $K^\times$ embeds diagonally, and the quotient $C_K=𝔸_K^\times/K^\times$ is the idele class group. The absolute value of an idele is $‖x‖=\prod_v|x_v|_v^{[K_v:\mathbb{Q}_v]}$.
 
@@ -90,7 +90,7 @@ This is a classical result and is not proved here.
 
 ## Ranks of integer matrices at each prime
 
-This section expresses the rank of an integer matrix modulo $p$ through its Smith factors, replaces the yes-or-no question of whether the rank drops by a continuous family of weights, and proves that the sum of the losses over all primes is bounded by the Frobenius norm. Below, the integer matrix $T$ has rank $q>0$ and nonzero Smith factors $d_1,\ldots,d_q$, and $‖T‖_F$ is the square root of the sum of the squares of its entries.
+This section expresses the rank of an integer matrix modulo $p$ through its Smith factors, replaces the yes-or-no question of whether the rank drops by a continuous family of weights, and proves that the sum of the rank deficiencies over all primes is bounded by the Frobenius norm. Below, the integer matrix $T$ has rank $q>0$ and nonzero Smith factors $d_1,\ldots,d_q$, and $‖T‖_F$ is the square root of the sum of the squares of its entries.
 
 **Proposition 5.1.** The rank of $T$ modulo $p$ equals the number of Smith factors $d_j$ not divisible by $p$. In particular, the rank drops only at the finitely many primes dividing $d_q$.
 
@@ -98,13 +98,13 @@ This section expresses the rank of an integer matrix modulo $p$ through its Smit
 
 **Example 5.2.** $A=\mathrm{diag}(1,2)$ and $B=\mathrm{diag}(1,8)$ have the same rank over every finite field: 1 modulo 2 and 2 modulo every other prime. Yet the second Smith factor of $B$ has two more factors of 2. Rank modulo $p$ does not see this difference.
 
-**Definition 5.3 (local loss).** For a prime $p$ and $\lambda>0$,
+**Definition 5.3 (rank deficiency).** For a prime $p$ and $\lambda>0$,
 
 $$L_p(\lambda)=\ln q-\ln \sum_{j=1}^q p^{-\lambda v_p(d_j)}.$$
 
 If $p\nmid d_1\cdots d_q$, every term of the sum is 1 and $L_p(\lambda)=0$.
 
-**Example 5.4.** Let $m>0$ and $T_m=\mathrm{diag}(1,2^m)$. Only the loss at $p=2$ is nonzero, and $L_2(\lambda)=\ln 2-\ln(1+2^{-m\lambda})$. As $\lambda \to \infty$, $L_2(\lambda)\to \ln 2$, and the right derivative at zero is $m\ln 2/2$. So the end $\lambda \to \infty$ only sees how many dimensions survive modulo $p$, while the end $\lambda \to0$ sees how deeply the factors are divisible by $p$ on average. For $A$ and $B$ of Example 5.2 at $\lambda=1$, the loss of $A$ is $\ln 2-\ln(3/2)=\ln(4/3)$ and the loss of $B$ is $\ln 2-\ln(9/8)=\ln(16/9)$; they differ.
+**Example 5.4.** Let $m>0$ and $T_m=\mathrm{diag}(1,2^m)$. Only the rank deficiency at $p=2$ is nonzero, and $L_2(\lambda)=\ln 2-\ln(1+2^{-m\lambda})$. As $\lambda \to \infty$, $L_2(\lambda)\to \ln 2$, and the right derivative at zero is $m\ln 2/2$. So the end $\lambda \to \infty$ only sees how many dimensions survive modulo $p$, while the end $\lambda \to0$ sees how deeply the factors are divisible by $p$ on average. For $A$ and $B$ of Example 5.2 at $\lambda=1$, the rank deficiency of $A$ is $\ln 2-\ln(3/2)=\ln(4/3)$ and the rank deficiency of $B$ is $\ln 2-\ln(9/8)=\ln(16/9)$; they differ.
 
 *Proof.* The first statement follows from the remark after Definition 5.3, and the second by substitution. $2^{-m\lambda}\to0$ gives the limit. Differentiating in $\lambda$ gives $m\ln 2\cdot 2^{-m\lambda}/(1+2^{-m\lambda})$, which is $m\ln 2/2$ at $\lambda=0$. The last two values come from $m=1$ and $m=3$. ∎
 
@@ -124,13 +124,13 @@ $$\sum_p L_p(\lambda)\le \lambda \ln ‖T‖_F.$$
 
 ## Exercises
 
-> Check: If every factor is divisible by $p$, does the curve still have a finite horizontal asymptote?
+> Check: If every $d_j$ is divisible by $p$, does $L_p(\lambda)$ have a finite limit as $\lambda \to \infty$?
 
-> Solution: No. Let $m=\min_j v_p(d_j)>0$ and factor $p^{-\lambda m}$ out of the sum. The residual sum tends to the number of minimizing terms, so the loss grows like $\lambda m\ln p$. The weighted rank before taking logarithms tends to zero.
+> Solution: No. Let $m=\min_j v_p(d_j)>0$ and factor $p^{-\lambda m}$ out of the sum. The residual sum tends to the number of minimizing terms, so $L_p(\lambda)$ grows like $\lambda m\ln p$. The weighted rank before taking logarithms tends to zero.
 
-> Check: A nonzero one-by-one matrix gives equality. Does the row matrix $(2,2)$ do so?
+> Check: Proposition 5.6 is an equality for a nonzero one-by-one integer matrix. Is it an equality for the row matrix $(2,2)$?
 
-> Solution: Its only nonzero Smith factor is 2. The two sides are $\lambda \ln 2$ and $\lambda \ln(2\sqrt{2})$, with a gap of $\lambda \ln 2/2$. Rank one only counts the nonzero Smith factors.
+> Solution: Its only nonzero Smith factor is 2. The two sides are $\lambda \ln 2$ and $\lambda \ln(2\sqrt{2})$, with a gap of $\lambda \ln 2/2$, which comes from $‖T‖_F=2\sqrt{2}$ exceeding $d_1=2$.
 
 > Check: For the matrix of Example 4.5 with rows $(2,4)$ and $(6,8)$, find its rank modulo 2 and modulo 3.
 

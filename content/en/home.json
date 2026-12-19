@@ -1,5 +1,5 @@
 {
-  "kicker": "OmniCAS Mathematics Research · Textbook",
+  "kicker": "A textbook · Chinese and English",
   "title": "Arithmetic tensor geometry",
   "statement": "One bit shared by three people, or a separate secret for each pair? On an equilateral triangle of side one, the geometric prices are **3/2 and 3**.\n\nNow examine a tensor at each prime. Divisibility can hide information. How large can the combined loss be? That question connects matrix multiplication, approximation and zeta functions.",
   "about": "A textbook built from the bottom up. The preliminaries give the classical notions that are needed; Euclidean tensor geometry prices a tensor by placing its indices in a metric space; arithmetic tensor geometry measures the loss at each prime and combines the losses into one inequality; then come the four main theorems derived from it and the later works that take them as premises, one section per work. Each chapter proceeds by definition, example, lemma, theorem, corollary and exercises. Experiments form a separate part outside the main text. All 2026 results in the book are preprints without peer review and are stated as in the sources.",
@@ -10,20 +10,8 @@
       "primary": true
     },
     {
-      "label": "Introduction",
+      "label": "Introduction: what is arithmetic tensor geometry",
       "href": "#/read/introduction"
-    },
-    {
-      "label": "Contents",
-      "href": "#/contents"
-    },
-    {
-      "label": "Bibliography",
-      "href": "#/read/bibliography"
-    },
-    {
-      "label": "Lab",
-      "href": "#/lab"
     }
   ],
   "standingTitle": "Two numbers to read carefully",
