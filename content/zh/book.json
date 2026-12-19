@@ -267,6 +267,11 @@
         },
         {
           "kind": "article",
+          "ref": "releases",
+          "title": "同期发布一览：OpenAI 与 Anthropic 的数学结果"
+        },
+        {
+          "kind": "article",
           "ref": "bibliography",
           "title": "文献"
         }

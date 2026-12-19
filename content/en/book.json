@@ -267,6 +267,11 @@
         },
         {
           "kind": "article",
+          "ref": "releases",
+          "title": "Releases of the period: mathematical results from OpenAI and Anthropic"
+        },
+        {
+          "kind": "article",
           "ref": "bibliography",
           "title": "Bibliography"
         }
