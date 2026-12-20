@@ -129,3 +129,19 @@ Source: [Theorem 1 and Corollary 2 of arXiv:2612.01650](https://hexagonmath.org/
 > Check: Explain from Theorem 1.3 why $\omega(F;1,1,t)=2$ for $t\le1/2$, and compare with the interval for $\alpha_F$ in Theorem 1.2.
 
 > Solution: For $t\le1/2$, $(x+y)z-xy=2t-1\le0$, the square term vanishes and the exponent is $x+y=2$; for $t>1/2$ it exceeds 2. So the formula gives $\alpha=1/2$, the lower endpoint of the interval $[1/2,2/3]$. The interval comes from the corollary of the preprint, the exact value from the formula listed in the formalization scope document.
+
+> Check: Use Theorem 1.3 to compute $\omega(F;3,2,2)$, the exponent for multiplying an $n^3\times n^2$ matrix by an $n^2\times n^2$ matrix, and compare it with the exponent of the rank lower bound of Theorem 1.2 for $T_{n^3,n^2,n^2}$.
+
+> Solution: Sorted, $x=3$ and $y=z=2$; $(x+y)z-xy=10-6=4$ and $4xyz=48$, so $\omega=5+\frac{16}{48}=\frac{16}{3}\approx5.333$. The exponents of the four quantities in Theorem 1.2 are $ab$: 5, $bc$: 4, $ca$: 5, $(abc)^{3/4}$: $\frac{3}{4}\cdot7=\frac{21}{4}=5.25$. The largest is $5.25$, below $\frac{16}{3}$, so the two are compatible.
+
+> Check: Walk through the proof of Theorem 1.2 for $(a,b,c)=(1,2,3)$: write down the three flattening ranks and $(abc)^{3/4}$, say what the cube argument gives, and determine the rank of $T_{1,2,3}$.
+
+> Solution: $ab=2$, $bc=6$, $ca=3$, $(abc)^{3/4}=6^{3/4}\approx3.834$, so the bound is the maximum 6. The cube argument: $T_{1,2,3}\otimes T_{2,3,1}\otimes T_{3,1,2}\simeq T_6$, and by Corollary 3.2 the geometric border rank of $T_6$ is at least $6^{9/4}\approx56.34$; so the cube of the geometric border rank of $T_{1,2,3}$ is at least this number, i.e. it is at least $6^{3/4}\approx3.834$. Here the flattening rank 6 is stronger. $T_{1,2,3}$ multiplies a $1\times2$ row vector by a $2\times3$ matrix; each of the 3 outputs is a sum of 2 products, so 6 products suffice and the rank is at most 6. The rank is at least the geometric border rank, so the rank is exactly 6.
+
+> Check: Proposition 4.2 requires $r\ge3$. What does the construction give for $r=2$? What is the threshold that guarantees a 2-petal sunflower?
+
+> Solution: For $r=2$ each block has $r-1=1$ element, and the construction gives $1^k=1$ set. Two distinct sets have only one pairwise intersection, so the condition holds automatically and any two distinct sets form a 2-petal sunflower; a family without a 2-petal sunflower has at most 1 member, and the threshold is 2, independent of $k$. The step "all distinct needs $r$ elements" in the proof excludes nothing for $r=2$; exponential growth needs $r\ge3$.
+
+> Check: Use Theorem 1.3 to find $t\in(0,1]$ with $\omega(F;1,1,t)=2.1$. Solving the equation produces two roots; which one is genuine?
+
+> Solution: By Example 1.4 we need $\frac{\max(0,2t-1)^2}{4t}=\frac{1}{10}$. Ignoring the $\max$ gives $(2t-1)^2=\frac{2t}{5}$, i.e. $20t^2-22t+5=0$, so $t=\frac{11\pm\sqrt{21}}{20}$, approximately $0.7791$ and $0.3209$. The second is below $\frac{1}{2}$, where $\max(0,2t-1)=0$ and the exponent is 2, not $2.1$, so it is spurious. The answer is $t=\frac{11+\sqrt{21}}{20}\approx0.7791$.

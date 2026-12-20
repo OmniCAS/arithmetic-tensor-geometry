@@ -129,3 +129,15 @@ This section derives from Theorem 1.1 and the computations of [Two-layer local q
 > Check: In Lemma 4.2, why does the mean order $nt$ not appear in the result?
 
 > Solution: The coefficients $2i-n$ are symmetric about $i=n/2$, so $\sum_{i=0}^n(2i-n)=0$ and the constant part $nt$ multiplied by their sum vanishes. Only the part $a(i-n/2)$ that varies linearly with $i$ remains.
+
+> Check: Use the formula of Remark 3.8 to compute $K_{+1}(2)$ and check that it is about $-0.8589$; then list the values of the terms in the computation of $K_{-1}(3)$. Take $\gamma\approx0.57722$.
+
+> Solution: For $T=2$, $q=\ell=1/2$. Then $-F(q)-F(\ell)=2\cdot\frac{1}{2}\ln 2=\ln 2$, $D(2)=F(2)-2F(3/2)+F(1)=2\ln 2-3\ln(3/2)$, and the sum over prime powers is empty. The numerator is $\ln 2+\ln 2-\frac{3}{2}\ln(3/2)$; dividing by $\ell=1/2$ gives $4\ln 2-3\ln(3/2)\approx2.7726-1.2164=1.5562$. With $\Gamma_0=\gamma+\ln(2\pi)\approx0.5772+1.8379=2.4151$, $K_{+1}(2)\approx-2.4151+1.5562=-0.8589$. For $T=3$, $q=1/3$ and $\ell=2/3$: $-F(q)-F(\ell)=\frac{1}{3}\ln 3-\frac{2}{3}\ln(2/3)\approx0.6365$; $D(3)=2\ln 2-\frac{8}{3}\ln(4/3)+\frac{2}{3}\ln(2/3)\approx0.3488$, contributing $-D(3)/2\approx-0.1744$ for $\epsilon=-1$; the only prime power is $2$, contributing $2(\ln 2)(\frac{1}{2}-\frac{1}{3})=\frac{1}{3}\ln 2\approx0.2310$. The numerator is about $0.6931$, dividing by $2/3$ gives $1.0397$, and $K_{-1}(3)\approx-1.3754$.
+
+> Check: Verify Lemma 4.2 directly for $n=2$ and $n=4$.
+
+> Solution: $n=2$: $q_0=2t-a$, $q_1=2t$, $q_2=2t+a$, and the coefficients $2i-n$ are $-2,0,2$, so the sum is $-2(2t-a)+2(2t+a)=4a$; the formula gives $a\cdot2\cdot3\cdot4/6=4a$. $n=4$: the coefficients are $-4,-2,0,2,4$, the common term $4t$ is multiplied by their sum $0$, and what remains is $\frac{a}{2}\sum(2i-4)^2=\frac{a}{2}(16+4+0+4+16)=20a$; the formula gives $a\cdot4\cdot5\cdot6/6=20a$.
+
+> Check: Corollary 5.1 concerns unramified places only. By Proposition 2.5, at an unramified place where $x$ is a unit ($m=0$) the contribution is zero. Use the golden ratio to show that this fails at a ramified place.
+
+> Solution: At an unramified place with $m=0$, $c_v=d_v=0$ and $b_T(0,0)=0$, so the contribution vanishes. The golden ratio $x$ is a unit at every finite place, but $5$ ramifies in $\mathbb{Q}(\sqrt5)$, and by Example 3.2 of [Two-layer local quantities and spectral height](#/read/spectral-height-def) there $c_v=0$, $d_v=-(\ln 5)/2$ and $n_v=1$, so the contribution is $b_T(0,d_v)=d_v\approx-0.805$. A unit at a ramified place can contribute a negative amount; this is where the negative left side in Example 2.1 comes from.

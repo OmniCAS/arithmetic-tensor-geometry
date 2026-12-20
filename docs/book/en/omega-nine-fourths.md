@@ -110,3 +110,19 @@ Theorem 4.2 occupies most of the paper. It consists of four parts; the table lis
 > Check: For $n=4$, what lower bound does Corollary 3.2 give for the number of products in an exact bilinear algorithm? Compare with one level of recursion of Strassen's algorithm.
 
 > Solution: $4^{9/4}=2^{4.5}\approx22.63$, so the lower bound is 23. One level of recursion of Strassen's algorithm uses $7^2=49$ products.
+
+> Check: For $n=3$, what lower bounds does Corollary 3.2 give for the number of products of an exact bilinear algorithm and for the number of nonscalar multiplication or division gates of a formal circuit? Compare with the $3^3$ products of the definition.
+
+> Solution: $3^{9/4}=9\cdot3^{1/4}\approx11.845$, so a bilinear algorithm needs at least 12 products and a formal circuit at least $\lceil11.845/2\rceil=\lceil5.922\rceil=6$ nonscalar multiplication or division gates. The definition uses 27 products, compatible with the bounds. The two bounds differ by about a factor of two because each gate contributes at most two products in Lemma 3.3.
+
+> Check: Walk through the proof of Lemma 3.3 for $s=1$. The circuit first computes $g=1/y$ and then $f=x/g$, with output $f=xy$; both divisors are nonconstant, so $q=2$. Take $B\ne0$, compute the expansion coefficients gate by gate on $x=A+uX$, $y=B+vY$, and count the new products.
+
+> Solution: Gate $g=1/y$: the numerator is 1 and the divisor $b=y$ has $b_{00}=B$, $b_{10}=0$, $b_{01}=Y$, $b_{11}=0$. Comparing coefficients in $bg=1$ gives $g_{00}=1/B$, $g_{10}=0$, $g_{01}=-Y/B^2$, $g_{11}=0$; the products $b_{10}g_{01}$ and $b_{01}g_{10}$ in the formula are zero, so no new product is needed. Gate $f=x/g$: the numerator $a=x$ has $a_{00}=A$, $a_{10}=X$, and the rest zero. In turn $f_{00}=AB$, $f_{10}=BX$, $f_{01}=AY$, and $g_{00}f_{11}=a_{11}-g_{11}f_{00}-g_{10}f_{01}-g_{01}f_{10}=(Y/B^2)(BX)$ gives $f_{11}=XY$. Only one new product was used, $g_{01}\cdot f_{10}$, a linear form in $Y$ times a linear form in $X$. The mixed coefficient $XY$ of the output lies in the span of one product, so $\operatorname{rank}(T_1)\le1\le2q=4$.
+
+> Check: The proof of Lemma 3.3 requires a point at which every divisor is nonzero. Use the circuit $f=(x\cdot x\cdot y)/x$ with $s=1$ to show why the expansion fails at $A=0$.
+
+> Solution: At $A=0$ we have $x=uX$, so the numerator is $a=(uX)^2(B+vY)=0$ because $u^2=0$, and the divisor $b=uX$ has $b_{00}=0$. The equation $bf=a$ becomes $uXf_{00}+uvXf_{01}=0$, which only gives $f_{00}=f_{01}=0$ and leaves $f_{10}$ and $f_{11}$ unconstrained; the formula $b_{00}f_{11}=\dots$ cannot be solved for $f_{11}$. So the expansion does not determine the mixed coefficient of the output gate by gate. At $A\ne0$ every divisor is nonzero and the argument goes through, giving $\operatorname{rank}(T_1)\le2q=6$.
+
+> Check: In the proof of Proposition 4.4 take $w=10$. Find $n_w$ and $h=\lceil\log_2n_w\rceil$ and compare them with $w$. If Theorem 4.2 gave $\gamma=\frac{1}{10}$, what is the smallest admissible integer $J$?
+
+> Solution: $n_{10}=2^{10}\cdot20=20480$. Since $2^{14}=16384<20480\le32768=2^{15}$, $h=15$. In general $\log_2n_w=w+\log_2(2w)$, and for $w=10$ the excess is $\log_220\approx4.32$; this is $h=w+O(\log w)$. $J>2/\gamma=20$, so the smallest choice is $J=21$.

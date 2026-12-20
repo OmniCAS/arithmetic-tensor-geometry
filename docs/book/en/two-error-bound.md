@@ -120,3 +120,19 @@ Source: [382-1, Theorem 2.1](#/papers/382-1).
 > Check: In Example 4.4, why does $U$ have rank $d$ across every cut?
 
 > Solution: Flatten with the first point on one side. The row for $e_1$ in the first leg is $\sum_{j\ge2}e_j\otimes e_j$, and the row for $e_j$ ($j\ge2$) is $e_1\otimes e_j+e_j\otimes e_1$. These $d$ rows are nonzero with pairwise disjoint supports, so the rank is $d$. The other two cuts follow by symmetry.
+
+> Check: Let $S$ be the vertices of a unit equilateral triangle and $Y=D_S(2)$. Consider a two-error decomposition of $Y'=Y^{\otimes 100}$ with $‖L‖_F/‖Y'‖_F=0.01$, $b=1$ and $q=99$. Find $\alpha$ and $\beta$, and use Theorem 3.1 to bound $\mathcal{P}(Z)$ from below.
+
+> Solution: $\alpha=\log_2(1.03)\approx0.0426$ and $\beta=1/100=0.01$, so $\alpha+\beta\approx0.0526<1$. $Y$ is a $2\times2\times2$ tensor, so $D_{Y'}=8^{100}$ and $\log_2 D_{Y'}=300$; $\operatorname{diam}(S)=1$ and $Δ(S)=3/2$. The right side is $0.0526\cdot300+\frac{3}{2}\log_2 3\approx15.79+2.38=18.17$; dividing by $1-\alpha-\beta\approx0.947$ gives $\mathcal{P}(Y')-\mathcal{P}(Z)\le19.18$. Since $\mathcal{P}(Y')=w(Y')=100\cdot\frac{3}{2}=150$, we get $\mathcal{P}(Z)\ge130.8$.
+
+> Check: In Theorem 5.1 fix a cut where $Y$ has flattening rank $r=8$, and take $\epsilon=0.6$, $b=0$, $q=10$. How large must the flattening rank of $Z$ be?
+
+> Solution: $1-\epsilon^2=0.64$, $\epsilon/\sqrt{1-\epsilon^2}=0.6/0.8=0.75$ and $\log_2 1.75\approx0.807$. Substituting gives $R\ge0.64\cdot8\cdot(10-0.807)/10\approx4.71$. Ranks are integers, so $R\ge5$.
+
+> Check: Run the second part of the proof of Corollary 4.1 on the tensor $U$ of Example 4.4 to obtain $\mathcal{P}(U)\le \log_2(d-1)+\frac{3}{2}\log_2 3$, and find the smallest $d$ for which this bound is below $w(Y)=\frac{3}{2}\log_2 d$.
+
+> Solution: Each of the three terms of $U$ is a wire times a fixed vector. For example, the first term $\sum_{j\ge2}e_1\otimes e_j\otimes e_j$ shares a $(d-1)$-valued index between the second and third points, which are at distance 1, and has the fixed vector $e_1$ at the first point; its value is at most its weighted wire length $\log_2(d-1)$, and likewise for the other two terms. Take the direct sum of the three terms on $S$ and then, at each point, add the blocks into a common coordinate space; this is a restriction. By additivity on direct sums before taking logarithms, the value of the direct sum is at most the largest value of a term plus $Δ(S)\log_2 3=\frac{3}{2}\log_2 3$, and a restriction does not increase the value, which gives the bound. Comparing $\log_2(d-1)+\frac{3}{2}\log_2 3$ with $\frac{3}{2}\log_2 d$: for $d=24$ the numbers are $6.901$ against $6.877$, so the bound is larger; for $d=25$ they are $6.962$ against $6.966$, so the bound is smaller. The difference $\frac{3}{2}\log_2 d-\log_2(d-1)$ increases with $d$ for $d\ge3$, so the smallest $d$ is $25$.
+
+> Check: Theorem 3.1 requires $\alpha+\beta<1$. Consider the decomposition $Y=0+0+Y$ ($Z=0$, $G=0$, $L=Y$, $b=0$), compute $\alpha$, and explain why this condition cannot be dropped.
+
+> Solution: $‖L‖_F/‖Y‖_F=1$, so $\alpha=\log_2 4=2$ and $\beta=0$, and the condition fails. This decomposition exists for every $Y$, and $Z=0$ carries no information about $Y$, so no lower bound depending on $w(Y)$ is possible for it. When $\alpha+\beta\ge1$ the coefficient $1-\alpha-\beta$ on the left is $\le0$, and the inequality no longer bounds $\mathcal{P}(Z)$ from below. For $b=0$ the condition $\alpha<1$ is equivalent to $‖L‖_F<‖Y‖_F/3$.

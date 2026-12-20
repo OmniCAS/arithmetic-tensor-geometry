@@ -130,3 +130,19 @@ fig-placement-price
 > Check: In Proposition 3.5 take $m$ equal tensors $T_i=T$. What is the bound? Compare it with the actual price of $\sum_iT_i=mT$.
 
 > Solution: The bound is $H(T)+\delta(S)\log_2m$. If $m$ is nonzero in $k$, then $mT$ is $T$ times a nonzero scalar; an invertible linear map at one site turns each into the other, so the price is $H(T)$ and the bound is not sharp. If the characteristic of $k$ divides $m$, then $mT=0$ and the price is $-\infty$.
+
+> Check: Suppose the Euclidean plane $\mathbb{R}^2$ sits isometrically in a spectral space, so that the trees in Proposition 3.3 may pass through any auxiliary point of the plane. Take $A=(0,0)$, $B=(3,0)$, $C=(0,4)$. Find the wire lengths $a,b,c$, the bounds on the shared-label rate $D$ given by Proposition 3.3, and the lower bound for $\omega$ that follows from these bounds and Proposition 4.2 alone.
+
+> Solution: $a=d(A,B)=3$, $b=d(B,C)=5$, $c=d(C,A)=4$, and the perimeter is 12. The lower bound is the diameter 5. For the upper bound take the shortest tree joining the three points: the largest angle is the right angle, below 120°, so the shortest tree passes through the Fermat point, and its length $L$ satisfies the classical formula $L^2=\frac{a^2+b^2+c^2}{2}+2\sqrt{3}\cdot S$ with area $S=6$. This gives $L^2=25+12\sqrt{3}$, $L\approx6.766$; the tree along the two legs has length 7, which is longer. So $5\le D\le6.766$. By Proposition 4.2, $\omega\ge12/D\ge12/6.766\approx1.773$. Chapter 9 proves that in the plane $D$ equals the half-perimeter 6, and then the ratio is 2.
+
+> Check: In the plane of the previous exercise take $A=(0,0)$, $B=(1,0)$, $C=(1,1)$, and let $T=E(2)$ be the binary wire tensor with two indices. Compare the price difference of the placements $x=(A,B)$ and $y=(A,C)$ with the bound of Proposition 3.4, and write out the restriction used in the proof of Proposition 3.4 to move the second index. Then find the price difference when the second index is moved to $A$.
+
+> Solution: By item 2 of Definition 2.4, $H(T;x)=d(A,B)=1$ and $H(T;y)=d(A,C)=\sqrt{2}$, a difference of $\sqrt{2}-1\approx0.414$. The bound of Proposition 3.4 is $d(A,A)\log_22+d(B,C)\log_22=1$. The restriction in the proof: take the wire $E_{BC}(2)$; then $(T;x)\otimes E_{BC}(2)=\sum_{i,j=1}^{2}e_i\otimes(e_i\otimes e_j)\otimes e_j$ with the middle factor at $B$, and applying $e_i\otimes e_j\mapsto[i=j]$ at $B$ gives $E_{AC}(2)$, so $H(T;y)\le1+1=2$. After moving the second index to $A$ both indices sit at one site and the price is 0; the difference is $1=d(B,A)\log_22$, so the bound is attained.
+
+> Check: Take three sites $J=\{a,b,c\}$ and let $F=r_3$ be the flattening rank that separates the factor at $c$ from the others ([asymptotic spectrum](#/read/asymptotic-spectrum), Proposition 5.1: it is a spectral point). Compute $d_F$ of Proposition 3.2 on the three pairs of sites. Is $d_F$ a metric?
+
+> Solution: $E_{ab}(2)$ has a one-dimensional factor at $c$, so its third flattening is a nonzero $1\times4$ matrix of rank 1, and $d_F(a,b)=0$. The third flattening ranks of $E_{bc}(2)$ and $E_{ca}(2)$ are both 2, so $d_F(b,c)=d_F(c,a)=1$. The triangle inequality holds ($1\le0+1$), but $a\ne b$ while $d_F(a,b)=0$, so $d_F$ is only a pseudometric, and Proposition 3.2 cannot be strengthened to a metric.
+
+> Check: The second conclusion of Proposition 4.2 requires $n\ge2$. What does the first inequality say for $n=1$?
+
+> Solution: $M_1=e\otimes e\otimes e=D_{ABC}(1)$; with $r=1$ both sides are 0, and $0\le0$ holds for every $a,b,c,D$. For general $r$ the left side is 0 and the right side is nonnegative, so again there is no information. Deriving the second conclusion divides by $\log_2n$, which is 0 for $n=1$, so nothing about $\omega$ follows.

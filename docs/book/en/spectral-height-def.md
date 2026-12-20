@@ -117,3 +117,15 @@ fig-two-layer-calc
 > Check: Take $c=2\ln 3$ and $d=\ln 3$ (the second row of Example 2.7). What is the largest $T$ with $b_T(c,d)=d$?
 
 > Solution: One needs $Td\le 2c-d=3\ln 3$, that is $T\le3$. So $b_3(c,d)=\ln 3$, and for $T>3$ there is a loss.
+
+> Check: Take $x=144/125\in \mathbb{Q}$. Find $(c_v,d_v)$ at every prime, and then $\sum_v n_vb_2(c_v,d_v)$.
+
+> Solution: Over $\mathbb{Q}$ each prime has a single place, $n_v=1$, and all are unramified, so Corollary 2.6 applies. $144=2^4\cdot3^2$ and $125=5^3$. At $p=2$: $t=x=2^4u$, $m=4$, $2\mid4$, so $c=d=4\ln 2$. At $p=3$: $t=x=3^2u$, $m=2$, so $c=2\ln 3$ and $d=\ln 3$. At $p=5$: $\nu(x)<0$, $t=1/x=5^3u$, $m=3$, so $c=3\ln 5$ and $d=2\ln 5$. At the other primes $x$ is a unit, $c=d=0$ and $b_2(0,0)=0$. At $p=2$, $Td=8\ln 2>2c-d=4\ln 2$, the square term is $(\sqrt8-2)^2\ln 2=(12-8\sqrt2)\ln 2$ and $b_2=(8\sqrt2-8)\ln 2\approx2.297$; at $p=3$, $2\ln 3\le3\ln 3$ and $b_2=\ln 3$; at $p=5$, $4\ln 5\le4\ln 5$ and $b_2=2\ln 5$. The total is about $2.297+1.099+3.219=6.614$.
+
+> Check: For $p=3$ and $t_v=9u$ with $u$ a unit, write out the computation in the proof of Proposition 2.5 step by step and find $\partial t_v$ and $d_v$; then do the same for $t_v=27u$.
+
+> Solution: Take $⟨t_v⟩=⟨3⟩^2⟨u⟩$ and $\tilde{t}_v=9\tilde{u}$. Since $⟨3⟩=3-\xi$, $9-⟨3⟩^2=(3-⟨3⟩)(3+⟨3⟩)=\xi(3+⟨3⟩)$, and after applying $\theta$ the factor $3+⟨3⟩$ becomes $6$, so $\partial t_v=6u+9\partial u$. Here $\nu(6u)=\ln 3$ and $\nu(9\partial u)\ge2\ln 3$, so $\nu(\partial t_v)=\ln 3$, $c_v=2\ln 3$ and $d_v=\ln 3$. For $t_v=27u$: $27-⟨3⟩^3=\xi(9+3⟨3⟩+⟨3⟩^2)$, which becomes $27$ after $\theta$, so $\partial t_v=27u+27\partial u$; both terms have valuation at least $3\ln 3=c_v$, and after truncation $d_v=c_v=3\ln 3$.
+
+> Check: Corollary 2.6 says that a double zero at an odd prime has $d_v=\ln p$. What happens for $p=2$, $m=2$, and which step of the proof of Proposition 2.5 changes?
+
+> Solution: By Corollary 2.6, $d_v=\min(2,1+v_2(2))\ln 2=2\ln 2=c_v$, so the second layer no longer loses a layer. In the proof of Proposition 2.5, $\partial t_v=2\cdot2u+4\partial u=4u+4\partial u$; the first term has valuation $\nu(2)+\ln 2=2\ln 2$, which is no longer strictly below the lower bound $2\ln 2$ for the second term, so one only gets $\nu(\partial t_v)\ge c_v$, and after truncation $d_v=c_v$. An odd prime $p$ does not divide $2$, the first term has valuation $\ln p<2\ln p$, and so $d_v=\ln p$.

@@ -109,3 +109,19 @@ fig-tripod-rate
 > Check: Why does part (b) of Proposition 4.3 need the strict inequality $\omega<9/4$?
 
 > Solution: If $\omega=9/4$, the lower bound $\omega\ge9/4$ given by the rate $8/3$ is equal to it, and there is no contradiction. Only under a strict saving is $D=8/3$ excluded.
+
+> Check: Take a tripod with arms $1,2,3$. Find the wire lengths on the three endpoints, the range of the shared-label rate from Proposition 3.3, $D^*(1,2,3)$, and the ratios given by Proposition 3.4 when $D$ equals $D^*$ and when it is at the top of the range. Compare with the planar triangle that has the same pairwise distances.
+
+> Solution: The wire lengths are $1+2=3$, $2+3=5$, $3+1=4$, with perimeter 12, so $5\le D\le6$. The sum of reciprocals is $1+\frac{1}{2}+\frac{1}{3}=\frac{11}{6}$, so $D^*=6-\frac{6}{11}=\frac{60}{11}\approx5.455$, inside the range; over an algebraically closed field Proposition 4.1 gives $D\ge\frac{60}{11}$. At $D=D^*$ the ratio is $12\cdot\frac{11}{60}=\frac{11}{5}=2.2$, and at the top $D=6$ it is 2. The planar triangle with sides 3, 4, 5 has the same pairwise distances; by Proposition 3.2 of [the Euclidean price theorem](#/read/euclidean-price-theorem) its shared-label rate is the half-perimeter 6 and the ratio is 2.
+
+> Check: Take a tripod with arms $0,1,1$ (the first endpoint is the centre). Find the range of Proposition 3.3 and $D^*(0,1,1)$, and interpret the result.
+
+> Solution: The wire lengths are $0+1=1$, $1+1=2$, $1+0=1$, so the range is $2\le D\le2$ and $D=2$. One arm is zero, so the reciprocal term is taken as zero and $D^*=0+1+1=2$, equal to $D$. The ratio is $4/2=2$. The three points lie on a segment with the centre in the middle, so the configuration embeds isometrically in a line, in agreement with the ratio 2 of Theorem 3.3 of [the Euclidean price theorem](#/read/euclidean-price-theorem).
+
+> Check: For a tripod with arms $1,1,t$ ($t>0$), take $D=D^*(1,1,t)$. Show that the ratio of Proposition 3.4 equals $\frac{2t^2+5t+2}{(t+1)^2}$, that it is at most $9/4$, with equality only at $t=1$. Compute the values for $t=2$ and $t=\frac{1}{2}$.
+
+> Solution: The sum of reciprocals is $2+\frac{1}{t}=\frac{2t+1}{t}$, so $D^*=2+t-\frac{t}{2t+1}$. Hence $(2t+1)D^*=(2+t)(2t+1)-t=2t^2+4t+2=2(t+1)^2$, and the ratio is $\frac{2(2+t)}{D^*}=\frac{(2+t)(2t+1)}{(t+1)^2}=\frac{2t^2+5t+2}{(t+1)^2}$. Moreover $\frac{9}{4}-\frac{2t^2+5t+2}{(t+1)^2}=\frac{9(t+1)^2-4(2t^2+5t+2)}{4(t+1)^2}=\frac{(t-1)^2}{4(t+1)^2}\ge0$, with equality exactly when $t=1$. For $t=2$, $D^*=\frac{18}{5}$ and the ratio is $\frac{20}{9}\approx2.222$; for $t=\frac{1}{2}$, $D^*=\frac{9}{4}$ and the ratio is again $\frac{20}{9}$. This is arithmetic about $D^*$ only: if the shared-label rate were exactly $D^*$, equal arms would give the largest ratio.
+
+> Check: Proposition 4.3 (a) uses the upper bound $\omega\le9/4$. If one only uses $\omega\le3$ from the schoolbook algorithm ($n^3$ products give $R(M_n)\le n^3$), what does the same argument give on the unit-arm tripod?
+
+> Solution: By Corollary 4.3 of [placements and prices](#/read/placements-prices), $D\ge6/\omega\ge6/3=2$. This is exactly the lower bound of Proposition 3.3 (the diameter 2), so there is no new information. The bound $D\ge8/3$ comes from the upper bound $9/4$ on $\omega$; without that hypothesis the conclusion does not follow.
