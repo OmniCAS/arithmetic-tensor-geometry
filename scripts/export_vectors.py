@@ -23,6 +23,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from atglab import (  # noqa: E402
+    determinantal_divisors,
+    gain_i2,
+    placement_quantities,
+    rank_mod_p,
+    smith_invariant_factors,
+    tripod_quantities,
     abc_stats,
     convex_hull_2d,
     hull_perimeter,
@@ -167,7 +173,47 @@ def build() -> dict:
         "smithAdelic": smith,
         "twoLayer": two_layer,
         "abc": abc,
+        **figure_vectors(),
     }
+
+PLACEMENT_CASES = [
+    ("unit-triangle", [[0.0, 0.0], [1.0, 0.0], [0.5, 0.8660254037844386]]),
+    ("right-triangle-3-4-5", [[0.0, 0.0], [3.0, 0.0], [0.0, 4.0]]),
+    ("obtuse-150", [[0.0, 0.0], [1.0, 0.0], [-0.8660254037844386, 0.5]]),
+    ("collinear", [[0.0, 0.0], [1.0, 0.0], [3.0, 0.0]]),
+    ("scalene", [[0.0, 0.0], [2.0, 0.3], [0.7, 1.9]]),
+]
+TRIPOD_ARM_CASES = [[1.0, 1.0, 1.0], [1.0, 2.0, 3.0], [0.5, 0.5, 2.0], [1.0, 1.0, 0.0], [2.5, 2.5, 2.5]]
+SMITH_MATRIX_CASES = [
+    [[2, 4, 4], [-6, 6, 12], [10, -4, -16]],
+    [[1, 2], [3, 4]],
+    [[2, 4], [6, 8]],
+    [[6, 0, 0], [0, 10, 0], [0, 0, 15]],
+    [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+    [[999, -1000, 997, 991], [983, 977, -971, 967], [953, 947, 941, -937], [-929, 919, 911, 907]],
+]
+GAIN_CASES = [(3.0, 2.0, x) for x in (0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)] + [(2.0, 2.0, 1.5), (5.0, 1.0, 9.5)]
+
+
+def figure_vectors() -> dict:
+    placement = []
+    for name, pts in PLACEMENT_CASES:
+        r = placement_quantities(pts)
+        placement.append({"name": name, "points": pts, "wires": r["wires"], "perimeter": r["perimeter"], "diam": r["diam"],
+                          "treeLength": r["tree_length"], "hubVertex": r["hub_vertex"], "meanWidth": r["mean_width"]})
+    tripod = []
+    for arms in TRIPOD_ARM_CASES:
+        r = tripod_quantities(arms)
+        tripod.append({"arms": arms, "wires": r["wires"], "perimeter": r["perimeter"], "lower": r["lower"], "upper": r["upper"],
+                       "dStar": r["d_star"], "ratioAtDStar": r["ratio_at_d_star"]})
+    smith = []
+    for m in SMITH_MATRIX_CASES:
+        factors = smith_invariant_factors(m)
+        primes = sorted({p for s in factors for p in range(2, 60) if s % p == 0 and all(p % q for q in range(2, p))})
+        smith.append({"matrix": m, "divisors": determinantal_divisors(m), "factors": factors, "rank": len(factors),
+                      "ranksModP": [{"p": p, "rank": rank_mod_p(m, p)} for p in (primes or [2])]})
+    gain = [{"c": c, "d": d, "x": x, "value": gain_i2(x, c, d)} for c, d, x in GAIN_CASES]
+    return {"placement": placement, "tripodQuantities": tripod, "smithMatrix": smith, "gainI2": gain}
 
 
 def close(a, b, path="$"):

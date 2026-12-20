@@ -219,3 +219,87 @@ def two_error_stability_bound(
         "per_copy_loss_bound": per_copy,
         "total_loss_bound": per_copy * copies,
     }
+
+
+def steiner_tree_3(points: Sequence[Point2D]) -> dict:
+    """Shortest tree joining three points of the plane (Fermat-Torricelli).
+
+    If some angle of the triangle is at least 120 degrees, or two points coincide,
+    the tree consists of the two sides at that vertex ("hub_vertex" is its index).
+    Otherwise the hub is the Fermat point, where the three segments meet at 120
+    degrees ("hub_vertex" is -1). Mirrors steinerTree3 in web/lab-core.js.
+    """
+    if len(points) != 3:
+        raise ValueError("Provide exactly three points.")
+    P = [(float(x), float(y)) for x, y in points]
+    if any(not math.isfinite(v) for pt in P for v in pt):
+        raise ValueError("Points must have finite coordinates.")
+    for i in range(3):
+        j, k = (i + 1) % 3, (i + 2) % 3
+        u, w, opp = _dist(P[i], P[j]), _dist(P[i], P[k]), _dist(P[j], P[k])
+        if u < 1e-12 or w < 1e-12 or (u * u + w * w - opp * opp) / (2 * u * w) <= -0.5 + 1e-12:
+            return {"hub": P[i], "hub_vertex": i, "length": u + w}
+
+    def apex(i: int, j: int, k: int) -> Point2D:
+        mx, my = (P[i][0] + P[j][0]) / 2, (P[i][1] + P[j][1]) / 2
+        dx, dy = P[j][0] - P[i][0], P[j][1] - P[i][1]
+        h = math.sqrt(3) / 2
+        c1, c2 = (mx - dy * h, my + dx * h), (mx + dy * h, my - dx * h)
+        return c1 if _dist(c1, P[k]) > _dist(c2, P[k]) else c2
+
+    e0, e1 = apex(1, 2, 0), apex(2, 0, 1)
+    d0 = (e0[0] - P[0][0], e0[1] - P[0][1])
+    d1 = (e1[0] - P[1][0], e1[1] - P[1][1])
+    den = d0[0] * d1[1] - d0[1] * d1[0]
+    s = ((P[1][0] - P[0][0]) * d1[1] - (P[1][1] - P[0][1]) * d1[0]) / den
+    hub = (P[0][0] + s * d0[0], P[0][1] + s * d0[1])
+    return {"hub": hub, "hub_vertex": -1, "length": sum(_dist(pt, hub) for pt in P)}
+
+
+def placement_quantities(points: Sequence[Point2D]) -> dict:
+    """Readouts of a three-point placement: wires, perimeter, diameter, Steiner tree, mean width."""
+    tree = steiner_tree_3(points)
+    A, B, C = [(float(x), float(y)) for x, y in points]
+    wires = [_dist(A, B), _dist(B, C), _dist(C, A)]
+    perimeter = sum(wires)
+    width = mean_width_2d([A, B, C])
+    return {
+        "wires": wires,
+        "perimeter": perimeter,
+        "diam": max(wires),
+        "tree_length": tree["length"],
+        "hub": tree["hub"],
+        "hub_vertex": tree["hub_vertex"],
+        "mean_width": width,
+        "ratio": perimeter / width if width > 0 else float("nan"),
+    }
+
+
+def tripod_quantities(arms: Sequence[float]) -> dict:
+    """Tripod with arm lengths alpha, beta, gamma >= 0.
+
+    Wires are the pairwise sums, the perimeter is 2(alpha+beta+gamma), the shared rate
+    D lies between the largest wire and alpha+beta+gamma, and
+    D* = (alpha+beta+gamma) - (1/alpha + 1/beta + 1/gamma)^{-1}, the reciprocal term
+    being zero when an arm is zero. Mirrors tripodQuantities in web/lab-core.js.
+    """
+    if len(arms) != 3:
+        raise ValueError("Provide three arm lengths.")
+    a = [float(x) for x in arms]
+    if any(not math.isfinite(x) or x < 0 for x in a):
+        raise ValueError("Arm lengths must be finite and nonnegative.")
+    al, be, ga = a
+    wires = [al + be, be + ga, ga + al]
+    total = al + be + ga
+    harmonic = 0.0 if any(x == 0 for x in a) else 1.0 / (1.0 / al + 1.0 / be + 1.0 / ga)
+    d_star = total - harmonic
+    return {
+        "arms": a,
+        "wires": wires,
+        "perimeter": 2 * total,
+        "lower": max(wires),
+        "upper": total,
+        "d_star": d_star,
+        "ratio_at_d_star": 2 * total / d_star if d_star > 0 else float("nan"),
+        "ratio_at_upper": 2.0 if total > 0 else float("nan"),
+    }

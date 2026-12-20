@@ -2,6 +2,7 @@
 import {escapeHTML as e, inlineHTML, mathHTML, routeURL, githubBlobURL} from './lib.js';
 import {readingList, recentResearchHTML} from './papers.js';
 import {isEn, tr} from './i18n.js';
+import {chapterExperiments, chapterExperimentsHTML, experimentsByChapterHTML} from './experiments.js';
 import {
   algorithmDiagramHTML,
   miniDiagramHTML,
@@ -288,7 +289,7 @@ export function contentsHTML(model, data) {
         const art = !isAlg ? data.articles.find(a => a.id === ch.ref) : null;
         const desc = isAlg ? (alg?.intuition || '') : (art?.summary || '');
         const figs = isAlg ? 1 : figCountOf(art);
-        const typeLbl = isAlg ? tr('核心机制', 'Mechanism') : ch.ref === 'verification-audit' ? tr('审计与证据', 'Audit') : tr('章', 'Chapter');
+        const typeLbl = isAlg ? tr('实验', 'Experiment') : ch.ref === 'verification-audit' ? tr('审计与证据', 'Audit') : tr('章', 'Chapter');
         return `<a class="card-link map-card" href="${e(ch.href)}">
           <div class="card-top-row">
             <span class="quiet">${e(ch.label)}</span>
@@ -307,10 +308,12 @@ export function contentsHTML(model, data) {
 
 export function algorithmsIndexHTML(model, data) {
   return `<header class="chapter-head">
-      <div class="crumbs"><a href="#/">${e(tr('首页', 'Home'))}</a> › ${e(tr('核心机制', 'Mechanisms'))}</div>
-      <h1>${e(tr('算术张量几何核心机制索引', 'Core Mechanisms & Calculators'))}</h1>
-      <p class="chapter-lead">${e(tr('每个机制配有由 lab-core.js 实时生成的数学几何/数值 SVG、核心陈述、伪代码、atglab 复算手算小例与 GitHub 源码直链。', 'Each mechanism page includes a concrete geometric/numerical SVG computed via lab-core.js, core statements, pseudocode, worked example verified by atglab, and direct GitHub source link.'))}</p>
+      <div class="crumbs"><a href="#/">${e(tr('首页', 'Home'))}</a> › ${e(tr('实验', 'Experiments'))}</div>
+      <h1>${e(tr('实验', 'Experiments'))}</h1>
+      <p class="chapter-lead">${e(tr('实验在正文之外。每个实验页把正文的一组定义和例子写成可以运行的计算：浏览器里实时算出图和数值，给出伪代码和手算小例，并与仓库中的 Python 库 atglab 的结果对账。下面先按章列出各章对应的实验，再列出三个实验页。', 'The experiments lie outside the main text. Each experiment page turns a group of definitions and examples of the text into a computation that runs: figures and values are computed live in the browser, with pseudocode and a small worked example, and are reconciled with the Python library atglab in the repository. Below, the experiments are first listed chapter by chapter, followed by the three experiment pages.'))}</p>
     </header>
+    ${experimentsByChapterHTML(model, data)}
+    <h2 class="exp-pages-head">${e(tr('实验页', 'Experiment pages'))}</h2>
     <div class="card-grid alg-index-grid">${data.algorithms.map(a => {
       const ch = model.chapter('algorithm', a.id);
       const thumb = miniDiagramHTML(a.id);
@@ -324,7 +327,7 @@ export function algorithmsIndexHTML(model, data) {
           <p class="quiet">${inlineHTML(a.intuition)}</p>
         </a>
         <div class="alg-card-foot">
-          <a class="text-button" href="#/algorithm/${e(a.id)}">${e(ch?.label || '')} · ${e(tr('进入机制页 →', 'Read page →'))}</a>
+          <a class="text-button" href="#/algorithm/${e(a.id)}">${e(ch?.label || '')} · ${e(tr('进入实验页 →', 'Read page →'))}</a>
           <a class="button secondary btn-sm" href="${e(routeURL('/lab', {preset: a.labPreset}))}">${e(tr('交互试算 →', 'Try in Lab →'))}</a>
         </div>
       </article>`;
@@ -415,20 +418,22 @@ export function articlePageHTML(model, data, id, params = new URLSearchParams())
   const prose = art.text.replace(/\]\(https?:\/\/[^)]+\)/g, ']').replace(/\]\(#\/[^)]+\)/g, ']');
   const wordEst = Math.max(2, Math.round(isEn() ? prose.split(/\s+/).length / 210 : prose.length / 420));
   const meta = ARTICLE_META[id] || {};
-  const relatedAlgs = (meta.mechanisms || []).map(mid => data.algorithms.find(a => a.id === mid)).filter(Boolean);
+  const exp = chapterExperiments(id) || {};
+  const metaLab = (exp.labs || [])[0];
+  const relatedAlgs = (exp.pages || []).map(mid => data.algorithms.find(a => a.id === mid)).filter(Boolean);
 
   const metaBar = `<div class="chapter-meta-bar">
     <span class="badge">${e(ch?.part.label || '')}</span>
     <span class="badge">${e(isEn() ? `~${wordEst} min read` : `预计阅读 ${wordEst} 分钟`)}</span>
     ${figCount ? `<span class="badge">${figCount} ${e(tr('张可视化图示', figCount === 1 ? 'visual figure' : 'visual figures'))}</span>` : ''}
-    ${meta.lab ? `<a class="badge meta-jump" href="${e(routeURL('/lab', {preset: meta.lab}))}">${e(tr('打开关联实验 →', 'Open related lab →'))}</a>` : ''}
+    ${metaLab ? `<a class="badge meta-jump" href="${e(routeURL('/lab', {preset: metaLab}))}">${e(tr('打开相关实验 →', 'Open related lab →'))}</a>` : ''}
   </div>`;
 
   const relatedAside = relatedAlgs.length ? `<section class="aside-card">
-    <h4>${e(tr('关联机制与实验', 'Related Mechanisms'))}</h4>
+    <h4>${e(tr('相关实验', 'Related experiments'))}</h4>
     <ul class="book-links">
       ${relatedAlgs.map(a => `<li><a href="#/algorithm/${e(a.id)}">${e(a.title)}</a></li>`).join('')}
-      ${meta.lab ? `<li><a href="${e(routeURL('/lab', {preset: meta.lab}))}">${e(tr('交互实验台试算 →', 'Try in Lab →'))}</a></li>` : ''}
+      ${metaLab ? `<li><a href="${e(routeURL('/lab', {preset: metaLab}))}">${e(tr('交互实验台试算 →', 'Try in Lab →'))}</a></li>` : ''}
     </ul>
   </section>` : '';
 
@@ -437,7 +442,7 @@ export function articlePageHTML(model, data, id, params = new URLSearchParams())
     + relatedAside;
 
   return {
-    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('目录', 'Contents'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header>${pathInfo.bar}<details class="mobile-sections"><summary>${tr("本章目录","On this page")}</summary>${sectionNav}</details><article class="prose">${body}</article>${pathInfo.before ? "" : pathInfo.footer}${readingList(data, id)}${ch ? pagerHTML(model, ch) : ''}`,
+    html: `<header class="chapter-head"><div class="crumbs"><a href="#/contents">${e(tr('目录', 'Contents'))}</a> › ${e(ch?.part.title || '')}</div><h1><span class="book-num">${e(ch?.number || '')}</span>${e(ch?.title || art.title)}</h1>${metaBar}</header>${pathInfo.bar}<details class="mobile-sections"><summary>${tr("本章目录","On this page")}</summary>${sectionNav}</details><article class="prose">${body}${chapterExperimentsHTML(id, data)}</article>${pathInfo.before ? "" : pathInfo.footer}${readingList(data, id)}${ch ? pagerHTML(model, ch) : ''}`,
     aside, chapter: ch, title: ch ? `${ch.label} ${ch.title}` : art.title,
   };
 }

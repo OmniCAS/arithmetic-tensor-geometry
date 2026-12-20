@@ -118,3 +118,27 @@ test('rectangular exponent and two-error stability bound agree with atglab', () 
   }
   assert.throws(() => lab.twoErrorBound(1, 1.5, 3, 0.5, 1, 1, 1), RangeError);
 });
+
+test('figure computations agree with atglab: placement, tripod, Smith form, I_2', () => {
+  for (const c of vectors.placement) {
+    const r = lab.placementQuantities(c.points);
+    r.wires.forEach((w, i) => near(w, c.wires[i], `${c.name} wire ${i}`));
+    near(r.perimeter, c.perimeter, `${c.name} perimeter`);
+    near(r.treeLength, c.treeLength, `${c.name} tree`);
+    near(r.meanWidth, c.meanWidth, `${c.name} W`);
+    assert.equal(r.hubVertex, c.hubVertex, `${c.name} hub`);
+  }
+  for (const c of vectors.tripodQuantities) {
+    const r = lab.tripodQuantities(c.arms);
+    near(r.dStar, c.dStar, `D* ${c.arms}`); near(r.lower, c.lower, 'lower'); near(r.upper, c.upper, 'upper');
+    if (Number.isFinite(c.ratioAtDStar)) near(r.ratioAtDStar, c.ratioAtDStar, 'ratio');
+  }
+  for (const c of vectors.smithMatrix) {
+    const r = lab.smithNormalForm(c.matrix);
+    assert.deepEqual(r.factors, c.factors, JSON.stringify(c.matrix));
+    assert.deepEqual(r.divisors, c.divisors);
+    assert.equal(r.rank, c.rank);
+    for (const e of c.ranksModP) assert.equal(lab.rankModP(c.matrix, e.p), e.rank, `rank mod ${e.p}`);
+  }
+  for (const c of vectors.gainI2) near(lab.gainI2(c.x, c.c, c.d), c.value, `I_2(${c.x})`);
+});

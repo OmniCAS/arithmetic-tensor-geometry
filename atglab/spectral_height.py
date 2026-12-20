@@ -143,3 +143,10 @@ def check_primitive_sum_orders(t1: int, t2: int, t3: int) -> dict:
         "order3_primes_ge5": p_orders,
         "P_product": p_prod,
     }
+
+
+def gain_i2(x: float, c: float, d: float) -> float:
+    """Second-order single-frequency gain I_2(x) = min{x, d, 2c - x}, for c >= 0 and d <= c."""
+    if not (c >= 0.0) or d > c + 1e-12:
+        raise ValueError("Require c >= 0 and d <= c.")
+    return min(x, d, 2.0 * c - x)

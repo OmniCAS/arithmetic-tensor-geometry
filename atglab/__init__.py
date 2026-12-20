@@ -17,6 +17,9 @@ from .mean_width import (
     min_shared_label_rate,
     tripod_matrix_exponent,
     two_error_stability_bound,
+    steiner_tree_3,
+    placement_quantities,
+    tripod_quantities,
 )
 from .adelic import (
     frobenius_norm,
@@ -27,10 +30,13 @@ from .adelic import (
     smith_adelic_comparison,
     smith_invariant_factors,
     scalar_product_formula_check,
+    determinantal_divisors,
+    rank_mod_p,
 )
 from .spectral_height import (
     unramified_two_layers,
     b_T,
+    gain_i2,
     abc_stats,
     check_primitive_sum_orders,
     is_r_full,
@@ -39,6 +45,12 @@ from .spectral_height import (
 )
 
 __all__ = [
+    "steiner_tree_3",
+    "placement_quantities",
+    "tripod_quantities",
+    "determinantal_divisors",
+    "rank_mod_p",
+    "gain_i2",
     "convex_hull_2d",
     "hull_perimeter",
     "mean_width_2d",

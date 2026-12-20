@@ -11,6 +11,12 @@ from pathlib import Path
 import unittest
 
 from atglab import (
+    determinantal_divisors,
+    gain_i2,
+    placement_quantities,
+    rank_mod_p,
+    smith_invariant_factors,
+    tripod_quantities,
     abc_stats,
     convex_hull_2d,
     hull_perimeter,
@@ -94,6 +100,46 @@ class TestSharedVectors(unittest.TestCase):
             self.near(r["beta"], case["beta"])
             self.near(r["per_copy_loss_bound"], case["perCopyLossBound"])
             self.near(r["total_loss_bound"], case["totalLossBound"])
+
+    def test_placement_quantities(self):
+        for case in VECTORS["placement"]:
+            r = placement_quantities(case["points"])
+            for got, want in zip(r["wires"], case["wires"]):
+                self.near(got, want, case["name"])
+            self.near(r["perimeter"], case["perimeter"], case["name"])
+            self.near(r["tree_length"], case["treeLength"], case["name"])
+            self.near(r["mean_width"], case["meanWidth"], case["name"])
+            self.assertEqual(r["hub_vertex"], case["hubVertex"], case["name"])
+            # half-perimeter <= Steiner tree <= sum of the two shortest wires
+            self.assertLessEqual(r["mean_width"], r["tree_length"] + 1e-9)
+            self.assertLessEqual(r["tree_length"], r["perimeter"] - r["diam"] + 1e-9)
+
+    def test_tripod_quantities(self):
+        for case in VECTORS["tripodQuantities"]:
+            r = tripod_quantities(case["arms"])
+            self.near(r["d_star"], case["dStar"], str(case["arms"]))
+            self.near(r["lower"], case["lower"])
+            self.near(r["upper"], case["upper"])
+            self.assertLessEqual(r["lower"] - 1e-9, r["d_star"])
+            self.assertLessEqual(r["d_star"], r["upper"] + 1e-9)
+        unit = tripod_quantities([1, 1, 1])
+        self.near(unit["d_star"], 8 / 3)
+        self.near(unit["ratio_at_d_star"], 9 / 4)
+
+    def test_smith_matrix(self):
+        for case in VECTORS["smithMatrix"]:
+            m = case["matrix"]
+            factors = smith_invariant_factors(m)
+            self.assertEqual(factors, case["factors"])
+            self.assertEqual(determinantal_divisors(m), case["divisors"])
+            for entry in case["ranksModP"]:
+                self.assertEqual(rank_mod_p(m, entry["p"]), entry["rank"])
+                # rank mod p = number of Smith factors not divisible by p
+                self.assertEqual(entry["rank"], sum(1 for s in factors if s % entry["p"]))
+
+    def test_gain_i2(self):
+        for case in VECTORS["gainI2"]:
+            self.near(gain_i2(case["x"], case["c"], case["d"]), case["value"], str(case))
 
 
 if __name__ == "__main__":

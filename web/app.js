@@ -40,7 +40,7 @@ function searchHTML(params) {
   return `<header class="chapter-head"><h1>${e(tr('搜索', 'Search'))}</h1></header>
     <form class="filters" data-filter="/search"><label>${e(tr('关键词', 'Query'))}<input type="search" name="q" value="${e(q)}" autofocus></label><button class="button primary" type="submit">${e(tr('搜索', 'Search'))}</button></form>
     <h2>${e(tr('研究论文','Papers'))} (${papers.length})</h2><div class="paper-grid">${papers.map(paperPreview).join('')}</div>
-    <h2>${e(tr('机制页', 'Mechanisms'))} (${algs.length})</h2><div class="card-grid">${algs.map(a => `<a class="card-link" href="#/algorithm/${e(a.id)}"><h3>${e(a.title)}</h3><p>${inlineHTML(a.intuition)}</p></a>`).join('')}</div>
+    <h2>${e(tr('实验页', 'Experiment pages'))} (${algs.length})</h2><div class="card-grid">${algs.map(a => `<a class="card-link" href="#/algorithm/${e(a.id)}"><h3>${e(a.title)}</h3><p>${inlineHTML(a.intuition)}</p></a>`).join('')}</div>
     <h2>${e(tr('理论章', 'Chapters'))} (${arts.length})</h2><div class="card-grid">${arts.map(a => `<a class="card-link" href="#/read/${e(a.id)}"><h3>${e(a.title)}</h3><p>${inlineHTML(a.summary)}</p></a>`).join('')}</div>`;
 }
 
@@ -56,7 +56,7 @@ function render() {
   else if (path === '/learn') view = learnHTML(data, params.get('goal'));
   else if (path === '/contents') view = {html: contentsHTML(book, data), current: 'contents', wide: true, nav: 'contents', title: tr('知识地图', 'Knowledge Map')};
   else if (path.startsWith('/part/')) view = {html: contentsHTML(book, data), current: book.part(path.split('/')[2]), wide: true, nav: 'contents', title: tr('知识地图', 'Knowledge Map')};
-  else if (path === '/algorithms') view = {html: algorithmsIndexHTML(book, data), noToc: true, nav: 'algorithms', title: tr('核心机制', 'Mechanisms')};
+  else if (path === '/algorithms') view = {html: algorithmsIndexHTML(book, data), noToc: true, nav: 'algorithms', title: tr('实验', 'Experiments')};
   else if (path.startsWith('/algorithm/')) { const v = algorithmPageHTML(book, data, path.split('/')[2]); if (v) view = {...v, current: v.chapter, nav: 'algorithms'}; }
   else if (path.startsWith('/read/')) { const v = articlePageHTML(book, data, path.split('/')[2], params); if (v) view = {...v, current: v.chapter, nav: 'contents'}; }
   else if (path === '/lab') view = {html: labPageHTML(params), noToc: true, nav: 'lab', title: tr('在线实验', 'Lab')};

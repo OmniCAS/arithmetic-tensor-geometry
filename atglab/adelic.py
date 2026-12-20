@@ -209,3 +209,38 @@ def scalar_product_formula_check(c: int, lam: float = 1.0) -> dict:
     res = smith_adelic_comparison([c], lam=lam, frobenius_norm=abs(c))
     res["exact_equality_error"] = abs(res["total_loss"] - res["archimedean_bound"])
     return res
+
+
+def determinantal_divisors(matrix: Sequence[Sequence[int]]) -> List[int]:
+    """Nonzero determinantal divisors Delta_1, Delta_2, ...: gcd of all j-by-j minors."""
+    factors = smith_invariant_factors(matrix)
+    out, running = [], 1
+    for s in factors:
+        running *= s
+        out.append(running)
+    return out
+
+
+def rank_mod_p(matrix: Sequence[Sequence[int]], p: int) -> int:
+    """Rank over F_p of an integer matrix, by Gaussian elimination."""
+    if not is_prime(p):
+        raise ValueError("p must be prime.")
+    A = [[_as_int(x, "Matrix entry") % p for x in row] for row in matrix]
+    if not A or not A[0] or any(len(row) != len(A[0]) for row in A):
+        raise ValueError("Matrix must be rectangular and nonempty.")
+    rank = 0
+    for c in range(len(A[0])):
+        if rank == len(A):
+            break
+        pivot = next((i for i in range(rank, len(A)) if A[i][c]), None)
+        if pivot is None:
+            continue
+        A[rank], A[pivot] = A[pivot], A[rank]
+        inv = pow(A[rank][c], -1, p)
+        A[rank] = [(x * inv) % p for x in A[rank]]
+        for i in range(len(A)):
+            if i != rank and A[i][c]:
+                f = A[i][c]
+                A[i] = [(x - f * y) % p for x, y in zip(A[i], A[rank])]
+        rank += 1
+    return rank
