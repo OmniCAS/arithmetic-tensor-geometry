@@ -1,6 +1,6 @@
 # The period orbit theorem and Schanuel-type results
 
-This chapter states the period orbit theorem and derives from it, together with comparison tools from the same group of preprints, the complex Schanuel theorem, the algebraic independence of odd zeta values and the $p$-adic Schanuel theorem. Section 1 defines rational rank, period relations and the mean truncated order. Section 2 states the differential independence theorem and proves that it implies the Schanuel inequality. Section 3 states the period orbit theorem and explains the two steps of its proof that use tensor comparison. Section 4 derives Lindemann–Weierstrass and four-exponential type statements from complex Schanuel. Section 5 treats odd zeta values and multiple zeta values. Section 6 treats $p$-adic logarithms and $p$-adic Schanuel. Section 7 describes the verification scope. Algebraic independence, transcendence degree, period matrices, monodromy groups, Hodge filtrations and the statement of Schanuel's conjecture are in [Periods](#/read/period-prelims); tensor functionals and local losses are in [Tensor functionals and local losses](#/read/tensor-functionals); the comparison theorems are in [The simultaneous adelic comparison theorem](#/read/adelic-comparison-theorem) and [The two-error bound](#/read/two-error-bound); Euclidean prices are in [Placements and prices](#/read/placements-prices).
+This chapter states the period orbit theorem and derives from it, together with comparison tools from the same group of preprints, the complex Schanuel theorem, the algebraic independence of odd zeta values and the $p$-adic Schanuel theorem. Section 1 defines rational rank, period relations and the mean truncated order. Section 2 states the differential independence theorem and proves that it implies the Schanuel inequality. Section 3 states the period orbit theorem, proves it step by step and explains the two steps of its proof that use tensor comparison. Section 4 proves complex Schanuel step by step and derives Lindemann–Weierstrass and four-exponential type statements from complex Schanuel. Section 5 treats odd zeta values and multiple zeta values. Section 6 treats $p$-adic logarithms and $p$-adic Schanuel. Section 7 describes the verification scope. Algebraic independence, transcendence degree, period matrices, monodromy groups, Hodge filtrations and the statement of Schanuel's conjecture are in [Periods](#/read/period-prelims); tensor functionals and local losses are in [Tensor functionals and local losses](#/read/tensor-functionals); the comparison theorems are in [The simultaneous adelic comparison theorem](#/read/adelic-comparison-theorem) and [The two-error bound](#/read/two-error-bound); Euclidean prices are in [Placements and prices](#/read/placements-prices).
 
 ## Period relations and orders of vanishing
 
@@ -57,7 +57,7 @@ $$\dim_{\mathbb{C}}⟨dz_j-d(e^{z_j})/e^{z_j}⟩_j = r(z)$$
 
 *Proof.* Put $K=\mathbb{Q}(z,e^z)$. In characteristic zero the complex span of $dK$ in $\Omega^1_{\mathbb{C}/\mathbb{Q}}$ has dimension $\operatorname{trdeg}_{\mathbb{Q}}K$ (a standard fact about Kähler differentials: the differentials of a transcendence basis span this space and are linearly independent). Each term $dz_j-d(e^{z_j})/e^{z_j}$ of Theorem 2.2 lies in this span, so $\operatorname{trdeg}_{\mathbb{Q}}K\ge r(z)$. ∎
 
-**Remark 2.5.** For a fixed object over a number field one can study its period matrix directly. An arbitrary $e^z$ can be transcendental, so treating every endpoint as algebraic would leave a gap. The strategy of the source is to vary the endpoints along the locus defined by the algebraic equations satisfied by $z$ and $e^z$, approximate nearby branches by algebraic points, and compare orders of vanishing. A sketch of this strategy is Proposition 4.2 in Section 4; it uses the mean order bound of Section 3.
+**Remark 2.5.** For a fixed object over a number field one can study its period matrix directly. An arbitrary $e^z$ can be transcendental, so treating every endpoint as algebraic would leave a gap. The strategy of the source is to vary the endpoints along the locus defined by the algebraic equations satisfied by $z$ and $e^z$, approximate nearby branches by algebraic points, and compare orders of vanishing. The step-by-step proof of this strategy is Proposition 4.2 in Section 4 and what follows it; it uses the mean order bound of Section 3.
 
 Source: [complex Schanuel preprint](#/papers/382-4), Theorem 1.5 and Sections 1 and 4–7.
 
@@ -87,7 +87,15 @@ Source: [Hodge filtration preprint](#/papers/382-2), Theorem A.1.
 
 **Corollary 3.7 (fixed line test; preprint corollary).** Let a system over a number field satisfy the hypotheses of the period preprint, and let $b$ be an integral Betti row whose Galois translates span the whole dual over $\mathbb{Q}_2$ even after every finite extension of the field of definition. If an algebraic vector $v$ satisfies $bMv=0$, then $v=0$. Source: period preprint, Corollary 7.2.
 
-*Sketch of proof.* Suppose $v\ne0$. Take steps 1 through $n$ of the filtration all equal to the line through $v$; the mean order is then $n/\dim V$. At a point no differential condition prevents increasing $n$; for $n$ large this exceeds the bound of Proposition 3.6, a contradiction. ∎
+*Proof, step by step.* Write $U$ for the system, take $Q=U_B$ with no perturbation and $q=\dim U$; let $a$ bound the absolute weights and Hodge indices, and let $\eta_0$ be as in Proposition 3.6. Suppose $v\ne0$; we derive a contradiction.
+
+**Step 1 (the line filtration).** Choose an integer $n$ with $2n>(3-\eta_0)aq/\eta_0$ and take on the de Rham side the filtration $F^0=U_{dR}$, $F^1=\dots=F^n=\overline{\mathbb{Q}}\,v$, $F^{n+1}=0$. At a point there is no differential condition, so transversality is automatic. Uses: Definition 1.7, Remark 3.5, and the proof of Corollary 7.2 of the period preprint. This step is only a choice and is complete in this book.
+
+**Step 2 (the row kills the first step in every packet).** Claim: in every packet of embeddings used for the selection in Proposition 3.6, the row $e$ kills the first step $(F')^1$ of the induced filtration, and the module spanned by the translates of $e$ has a fixed bounded index in the dual lattice. Uses: $e(Mv)=0$; all packet embeddings fix the data defining this flag and the analytic comparison is computed in the same complex fiber each time, only the finite instructions change; the spanning hypothesis still holds over the finite extension needed to define the flag. The argument for this step is in the proof of Corollary 7.2 of the period preprint and is not repeated here.
+
+**Step 3 (the mean order).** Claim: $\sum_{j=1}^{n}\dim F^j=n$, hence $\bar{m}_n=n/q>(3-\eta_0)a/(2\eta_0)$. This step is complete in this book: steps 1 through $n$ are one-dimensional; substitute into Definition 1.7 and use the choice of $n$ in Step 1.
+
+**Step 4 (contradiction).** Proposition 3.6 bounds the upper limit of $\bar{m}_n$ by $(3-\eta_0)a/(2\eta_0)$, whereas the value in Step 3 equals the same $n/q$ at every scale and exceeds this number. Hence $v=0$. This step is complete in this book. ∎
 
 **Definition 3.8 (compatible system and arithmetic monodromy group).** A system at a number field point is compatibly presented if the maps between its Betti, de Rham and arithmetic $2$-adic realizations agree under comparison and the Betti maps respect the mixed Hodge structures. For such a system let $G$ be the descent to $\mathbb{Q}$ of the identity component of the Zariski closure of the $2$-adic Galois image; it is called the arithmetic monodromy group. That this identity component is defined over $\mathbb{Q}$ in the Betti marking is part of the conclusion of Theorem 3.9.
 
@@ -97,7 +105,44 @@ $$P(M)=0 \implies P(gM)=0 \quad (g\in G(\mathbb{C}))$$
 
 In particular, writing $\overline{\mathbb{Q}}(M)$ for the field generated over $\overline{\mathbb{Q}}$ by the entries of $M$, we have $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(M)\ge \dim G$. Source: [period preprint](#/papers/382-3), Theorem 7.3.
 
-*Sketch of proof.* If the row translates fail to span the dual, one must retain their common kernel. It need not be a Hodge substructure, so the source pushes the encoded state of the filtration to the quotient; comparing upper and lower bounds again by Proposition 3.6 shows that a vanishing row relation persists under every translate. By Lemma 1.5 polynomial relations become row relations on tensor powers, which gives the first statement. For the second, since $M$ is invertible, $g\mapsto gM$ preserves dimension. The smallest algebraic locus of $M$ over the algebraic numbers must contain the orbit $G(\mathbb{C})M$ after extension to the complex numbers, so its dimension is at least $\dim G$. ∎
+*Proof, step by step.* Write $U$ for the system, $M$ for its period matrix (the inverse of the comparison from Betti to de Rham), $a$ for a bound on the absolute weights and Hodge indices on $U$, and let $\eta_0$ be as in Proposition 3.6. The row translates need not span the dual, so Corollary 3.7 cannot be applied directly; Steps 3–6 handle this by keeping the common kernel of the translates.
+
+**Step 1 (connectedness).** Claim: after a finite extension of the field of definition, the Zariski closure of the $2$-adic Galois image is connected and equals the identity component of the original closure; further finite extensions do not change it. Uses: the first paragraph of the proof of Theorem 7.3 of the period preprint. This step is complete in this book: the identity component has finite index in the closure; its preimage in the Galois group is a closed subgroup of finite index, hence open, and corresponds to a finite extension; the image of this subgroup lies in the identity component, and its closure has finite index in the connected identity component, so the two are equal.
+
+**Step 2 (descent of the group to $\mathbb{Q}$).** Claim: in the Betti marking the identity component is defined by equations over $\mathbb{Q}$; write $G$ for the resulting rational group. Uses: for each $d$ take $B=\bigoplus_{j=0}^{d}(U^{∨})^{\otimes j}$ and apply Theorem 6.1 of the period preprint to orbit vectors (the $2$-adic span of an orbit is defined over $\mathbb{Q}$, and the index of the orbit module in its saturation is controlled); the annihilator of the span gives rational defining equations degree by degree. The argument for this step is in the paragraph "Descent of the group" of the proof of Theorem 7.3 of the period preprint and is not repeated here.
+
+**Step 3 (the common kernel).** Let $e$ be any integral Betti row on $U$ and $v$ a nonzero algebraic de Rham vector with $e(Mv)=0$. Let $J$ be the common kernel of all rows $eg$ with $g\in G$, put $Q=U_B/J$, $q=\dim Q$ and $\ell=\mathbb{C}\,Mv$. Claim: $J$ is a rational subspace. Uses: these conditions are vanishing conditions in the coordinate ring $\mathbb{Q}[G]$, so $J$ is defined over $\mathbb{Q}$ (complete in this book); over $\mathbb{Q}_2$ any arithmetic image of finite index gives the same kernel by density (in the same proof of the source, not repeated here). Steps 4–6 prove $\ell\subset J_{\mathbb{C}}$.
+
+**Step 4 (upper bound).** Suppose $\ell⊄ J_{\mathbb{C}}$, so $q>0$. Take a line filtration as in Step 1 of Corollary 3.7, now with $n>3aq/\eta_0$. On the same packets and the same subdivision into digit bands as for Proposition 3.6, push the state $X_U$ encoding the filtration on $U$ forward along the quotient map $\pi:U_B\to Q$, and write $X_Q$ for the result. Claim:
+
+$$\operatorname{size}X_{Q,(0)}\le(2R+3a)q$$
+
+where $\operatorname{size}$ is the size of §5.1 of the source, $R$ is the half-width of the band and the subscript $(0)$ denotes the original packet. Uses: on each subband the joint kernel of the $q$ translated rows has bounded order, and inequality (5.1) of the source splits the size over the rows; Theorem 5.5 of the period preprint (the comparison of Remark 3.5 extending Theorem 3.4 to transverse filtrations, with Theorem 3.1 as input) moves the size of each row, at embeddings chosen once, to the receiving packet $i$, where the translated row becomes the row $\bar{e}$ induced by $e$ on the quotient; then inequality (5.2) of the source and $\bar{e}\pi=e$; finally, since $e$ kills $\ell$, the arrow from $U$ to a single wire bounds each row by $2R+3a$. The argument for this step is in the paragraph "The common kernel of the translates" of the proof of Theorem 7.3 of the period preprint and is not repeated here.
+
+**Step 5 (lower bound).** Let $Y$ be the auxiliary state in packet 0 that puts pure weight $a$ and a single dormant index $-a$ on $U_B$ and keeps the active line filtration. Claim:
+
+$$\operatorname{size}Y_Q\ge 2Rq-3aq+2\eta_0 n,\qquad \operatorname{size}Y_Q\le \operatorname{size}X_{Q,(0)}$$
+
+Uses: the identity from $Y$ to $X_U$ respects weights and both flags and order is preserved under pushforward, which gives the second inequality; Theorem 5.2(4) of the source gives the exact value $\operatorname{size}Y_Q=2Rq-aq+2\eta n-2(1-\eta)aq$, where the active length $\eta$ satisfies $\eta_0\le\eta\le1$. The order statement and the exact value are argued in the same proof of the source and are not repeated here. Deducing the first inequality from the exact value is complete in this book: $2\eta n\ge2\eta_0 n$, and $1-\eta\le1$ gives $-aq-2(1-\eta)aq\ge-3aq$.
+
+**Step 6 (the row relation holds on the whole group).** By Steps 4 and 5, $2Rq-3aq+2\eta_0 n\le(2R+3a)q$, that is $n\le3aq/\eta_0$, contradicting the choice of $n$ in Step 4. Hence $\ell\subset J_{\mathbb{C}}$: from $e(Mv)=0$ we get $e(gMv)=0$ for every $g\in G(\mathbb{C})$. This step is complete in this book; the band width $R$ cancels, leaving only the constants $a$ and $\eta_0$.
+
+**Step 7 (polynomial relations).** Claim: for every polynomial $P$ with algebraic coefficients, $P(M)=0\implies P(gM)=0$. Uses: by Lemma 1.5, write $P$ as a row evaluation on $\bigoplus_{k}M^{\otimes k}$, with one tensor power per monomial (degree zero allowed), a row selecting the positions of the monomials and an algebraic vector supplying the coefficients; the same $g$ acts on every summand. Applying Steps 3–6 to this sum gives the claim. The part from Lemma 1.5 is complete in this book; that the arithmetic image on this sum is dense in the image of $G$ is in the same proof of the source.
+
+**Step 8 (transcendence degree).** Claim: $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(M)\ge \dim G$. This step is complete in this book: let $Z$ be the algebraic locus of $M$ among invertible matrices, the common zero set of all polynomials with algebraic coefficients satisfied by $M$. Its dimension is $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(M)$ and does not change on extension to $\mathbb{C}$. By Step 7, $Z(\mathbb{C})⊇ G(\mathbb{C})M$. Since $M$ is invertible, $g\mapsto gM$ is an isomorphism from $G(\mathbb{C})$ onto the orbit, which therefore has dimension $\dim G$. ∎
+
+The dependencies of the proof of Theorem 3.9 are as follows.
+
+| Step | Results used | Complete in this book |
+|---|---|---|
+| 1 connectedness | first paragraph of the proof of Theorem 7.3 of the source | yes |
+| 2 descent to $\mathbb{Q}$ | Theorem 6.1 of the source | no, see §6 and the proof of Theorem 7.3 of the source |
+| 3 common kernel | proof of Theorem 7.3 of the source | partly: rationality yes, density in the source |
+| 4 upper bound | (5.1), (5.2), Theorem 5.5 of the source; Theorems 3.1 and 3.4 of this chapter | no, see the proof of Theorem 7.3 of the source |
+| 5 lower bound | Theorem 5.2(4) of the source | partly: the inequality from the exact value |
+| 6 row relation on the whole group | Steps 4 and 5 | yes |
+| 7 polynomial relations | Lemma 1.5; density in the source | partly |
+| 8 transcendence degree | Step 7 | yes |
 
 **Remark 3.10 (where the comparison tools enter).** The upper bound of Proposition 3.6 comes from Theorem 3.1 (summing expected losses over the places for tensors over a totally imaginary field) and Theorem 3.4 (simultaneous choice of two embeddings): the first keeps the weighted sum of local losses within $\lambda$ times the height, the second makes the same tests comparable on both sides. The two-error bound ([Chapter 15](#/read/two-error-bound)) is invoked directly in the argument for $p$-adic logarithms in Section 6. The containment in Theorem 3.9 leaves the general Grothendieck period conjecture unresolved.
 
@@ -115,13 +160,63 @@ $$\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(z,e^z) \ge r(z)$$
 
 By Proposition 2.4 it follows from Theorem 2.2. Source: [complex Schanuel preprint](#/papers/382-4), Theorem 1.1.
 
-**Proposition 4.2 (group germ for moving endpoints; preprint argument).** In the setting of the complex Schanuel preprint, the local image contains the required group near its identity.
+**Proposition 4.2 (group germ for moving endpoints; preprint proposition).** Let $\theta=2\pi i,z_1,\dots,z_s$ be linearly independent over $\mathbb{Q}$, put $y_j=e^{z_j}$, and suppose $y_1$ is transcendental. Let $W$ be a smooth affine open subset of the locus over $\mathbb{Q}$ of the point $x=(\theta,z,y)$ (the common zero set of all rational polynomials it satisfies), with coordinate functions $(t,z,y)$, and near $x$ choose local logarithms agreeing with $z$ at $x$. Consider the affine group $\mathrm{Aff}_s=\mathrm{G}_m⋉\mathrm{G}_a^{s}$ with product $(a,b)(a',b')=(aa',b+ab')$, and the map and its left logarithmic differential
 
-*Sketch of proof.* Section 6 of the source applies the construction of Section 3 to polynomials of degree at most $d$, with $a=2d$ bounding the absolute weights and Hodge indices. Write $C=(3-\eta_0)/\eta_0$. By Proposition 3.6, truncating at $n=Ld$ gives a mean at most $Cd$. If the local image failed to contain the required group germ, a count of Taylor coefficients in Section 7 of the source would give
+$$Φ=\left(\frac{t}{\theta},\frac{z-\log y}{\theta}\right),\qquad \omega=Φ^{-1}dΦ$$
 
-$$Ld-C_1 h! L^h \le \bar{m}_{Ld} \le Cd$$
+Then there are an algebraic subgroup $H\subset\mathrm{Aff}_s(\mathbb{C})$ whose germ at the identity lies in the image germ $Φ(W,x)$ and a vector $v\in T_xW$ with $\omega_x(v)\in\mathrm{Lie}\,H$ and $dy_1(v)\ne0$. Source: complex Schanuel preprint, Proposition 2.1, proved in Sections 4–7 of the source.
 
-where $h$ is the group dimension and has a fixed upper bound. Fix an integer $L>C$ and then take $d$ large; the left side exceeds the right, a contradiction. The source transports this containment back to the original point and uses the nonzero integer residue of a logarithmic differential at a zero or pole of an endpoint function to rule out a minimal counterexample to Theorem 2.2. ∎
+*Proof, step by step.* For $p$ near $x$ put $Φ_p(w)=Φ(p)^{-1}Φ(w)$, and let $Y_p=Φ_p(W,p)$ be its image germ at the identity $1$.
+
+**Step 1 (approximating branches and the arithmetic monodromy group).** Claim: $x$ can be approximated by points $p$ on small analytic branches $S$ of algebraic varieties; each branch determines an arithmetic monodromy group $H$ of Kummer type (Lemma 3.1 of the source), and $Φ_p(S,p)\subseteq(H,1)$. The argument for this step is in Section 4 of the source and is not repeated here.
+
+**Step 2 (the vanishing filtration).** Write $h=\dim H$. Let $Q_d$ be the space of polynomials of degree at most $d$ on $\mathrm{Aff}_s$ modulo those vanishing on $H$, so $q=\dim Q_d=(d+h)!/(d!\,h!)$. Claim: there is an algebraic transverse filtration whose induced filtration on $Q_d$ is
+
+$$(F'_p)^j=\operatorname{ker}\big(Q_{d,\mathbb{C}}\to 𝒪/(J_H+J_Y+𝔪^j)\big)\qquad(1\le j\le n)$$
+
+where $𝒪$ is the analytic local ring of $\mathrm{Aff}_s$ at $1$ with maximal ideal $𝔪$, and $J_H,J_Y$ are the ideals of $H$ and $Y_p$; in particular $(F'_p)^1$ is the kernel of evaluation at $1$. Uses: Section 5.1 and Lemma 5.2 of the source. The argument for this step is in the source and is not repeated here.
+
+**Step 3 (codimension bound).** Claim: if $(H,1)⊈ Y_p$, then $\operatorname{codim}(F'_p)^j\le C_1 j^{h-1}$ with $C_1$ independent of $p,H,j$. Uses: Lemma 5.1 of the source (uniform order of contact and constructibility). The argument for this step is in the source and is not repeated here.
+
+**Step 4 (lower bound).** Truncate at $n=Ld$ with $L$ a positive integer. Claim: if $(H,1)⊈ Y_p$, then
+
+$$\bar{m}_{n}\ge Ld-C_1 h!\,L^{h}$$
+
+This step is complete in this book. By Definition 1.7, $q\,\bar{m}_n=\sum_{j=1}^{n}\dim(F'_p)^j=nq-\sum_{j=1}^{n}\operatorname{codim}(F'_p)^j$. By Step 3 the sum of codimensions is at most $C_1\sum_{j=1}^{n}j^{h-1}\le C_1 n^h$. Also $q=(d+h)!/(d!\,h!)\ge d^h/h!$. Hence $\bar{m}_n\ge n-C_1 h!\,n^h/d^h=Ld-C_1h!\,L^h$.
+
+**Step 5 (upper bound).** Claim: for fixed $d,n$, on sufficiently late branches $\bar{m}_n\le(3-\eta_0)/(2\eta_0)\cdot2d=Cd$, where $C=(3-\eta_0)/\eta_0$ and $\eta_0>0$ depends only on the scale parameters, not on $d,n$. Uses: Proposition 3.6 with $a=2d$; the bound $2d$ for the absolute weights and Hodge indices on $Q_d$ comes from the weights of the Tate line and the relative cohomology together with strictness (Section 3.3 of the source). The hypotheses of Proposition 3.6 are verified one by one in the proof of Proposition 6.1 of the source (Section 6.2) and are not repeated here; the substitution $a=2d$ is complete in this book.
+
+**Step 6 (containment).** Claim: $(H,1)\subseteq Y_p$. This step is complete in this book: first fix an integer $L>C$; since $1\le h\le s+1$, then fix $d$ with $(L-C)d>C_1h!\,L^h$ for every such $h$, that is $Ld-C_1h!\,L^h>Cd$. The lower bound of Step 4 then exceeds the upper bound of Step 5, so the hypothesis of Step 4 fails.
+
+**Step 7 (tangent vector and return to the original point).** Claim: some $v\in T_pS$ moves $y_1$ and satisfies $\omega_p(v)\in\mathrm{Lie}\,H$; moreover the same kind of $H$ and $v$ exist at $x$ itself, and $Y_x=Φ(W,x)$. Uses: differentiate the inclusion of Step 1 along $v$; Lemma 5.1 of the source shows that the points admitting such $H,v$ form a constructible set over $\mathbb{Q}$, whose Zariski closure contains $x$, hence equals $W$ by genericity of $x$, and so contains $x$. The argument for this step is in Section 7 of the source and is not repeated here. ∎
+
+*Proof of Theorems 2.2 and 4.1, step by step.* Write $w(z)=dz-d(e^z)/e^z\in\Omega^1_{\mathbb{C}/\mathbb{Q}}$ and $\theta=2\pi i$.
+
+**Step 1 (properties of $w$).** Claim: $w(z+z')=w(z)+w(z')$, so $w$ is $\mathbb{Q}$-linear; $w(\theta)=d\theta$; and if $e^z$ is algebraic, then $w(z)=dz$. This step is complete in this book: from $e^{z+z'}=e^ze^{z'}$ and the product rule, $d(e^{z+z'})/e^{z+z'}=d(e^z)/e^z+d(e^{z'})/e^{z'}$, and $d$ itself is additive, so $w$ is additive; an additive map is linear over the rationals. If $\alpha$ is algebraic with minimal polynomial $f$, then $0=d(f(\alpha))=f'(\alpha)\,d\alpha$ with $f'(\alpha)\ne0$, so $d\alpha=0$; this covers $e^{\theta}=1$ and every algebraic $e^z$.
+
+**Step 2 (a minimal counterexample).** Claim: if Theorem 2.2 fails for some tuple, there is $s\ge0$ such that $\theta,z_1,\dots,z_s$ are linearly independent over $\mathbb{Q}$ while $d\theta,w(z_1),\dots,w(z_s)$ are linearly dependent over $\mathbb{C}$; take $s$ minimal. This step is complete in this book: by Step 1 the image under $w$ of the rational span of the tuple is spanned by $r(z)$ vectors, so always $\dim_{\mathbb{C}}⟨w(z_j)⟩_j\le r(z)$, and failure means strict inequality. Adjoining $\theta$ raises the rational rank by at most one and the differential rank by at most the same amount, so the deficit stays positive; take a rational basis beginning with $\theta$ and then a shortest such basis.
+
+**Step 3 (all endpoints algebraic).** Claim: if every $y_j=e^{z_j}$ is algebraic, then $\theta,z_1,\dots,z_s$ are algebraically independent, contradicting Step 2; hence we may assume $y_1$ transcendental. Uses: Proposition 3.2 of the source, which applies Corollary 3.7 (the fixed line test) to the polynomial spaces $A_d$, with the spanning of translates supplied by the Kummer image of Lemma 3.1 of the source; this part is in Section 3.3 of the source and is not repeated here. The contradiction from algebraic independence is complete in this book: then $w(z_j)=dz_j$ by Step 1, and the differentials of algebraically independent elements are linearly independent (the standard fact in the proof of Proposition 2.4).
+
+**Step 4 (the image space contains no rational translation).** Put $A_p=\omega_p(T_pW)$. Claim: $A_x$ is a proper subspace of codimension one in $\mathrm{Lie}\,\mathrm{Aff}_s(\mathbb{C})$, and $(0,m)∉ A_x$ for every nonzero $m\in\mathbb{Q}^s$. Uses: every tangent vector at $x$ comes from a field derivation, and pairing gives exactly the dependent differentials of Step 2 divided by $\theta$; then the minimality of $s$. The argument for this step is in Section 2 of the source and is not repeated here.
+
+**Step 5 (group germ).** Proposition 4.2 supplies the algebraic subgroup $H$ and the tangent vector $v$.
+
+**Step 6 (residues).** Claim: there is a nonzero $m\in\mathbb{Z}^s$ with $(0,m)\in A_x$, contradicting Step 4. Uses: take the Zariski closure of the graph of $Φ$ over the inverse image of $H$ and, on a projective model, a prime divisor along which $y_1$ has nonzero order; the residues of the $dy_j/y_j$ are the integer orders $m_j$ and exact differentials have zero residue (Rosenlicht's simple-pole argument), so $m$ lies in a fixed image space; then $\mathrm{Ad}(a,b)(0,m)=(0,am)$ moves it back to $A_x$. The argument for this step is in Section 2 of the source and is not repeated here. Hence Theorem 2.2 holds.
+
+**Step 7 (the Schanuel inequality).** By Proposition 2.4, Theorem 2.2 implies Theorem 4.1. This step is complete in this book. ∎
+
+The dependencies of the proof of Theorem 4.1 are as follows.
+
+| Step | Results used | Complete in this book |
+|---|---|---|
+| 1 properties of $w$ | Definition 2.1 | yes |
+| 2 minimal counterexample | Step 1 | yes |
+| 3 algebraic endpoints | Corollary 3.7; Proposition 3.2 and Lemma 3.1 of the source | partly: the contradiction yes |
+| 4 no rational translation | Section 2 of the source | no, see Section 2 of the source |
+| 5 group germ | Proposition 4.2 (Steps 4 and 6 complete, Step 5 uses Proposition 3.6) | partly |
+| 6 residues | Section 2 of the source | no, see Section 2 of the source |
+| 7 Schanuel inequality | Proposition 2.4 | yes |
 
 **Corollary 4.3.** If Theorem 4.1 holds, then $e$ and $\pi$ are algebraically independent over $\mathbb{Q}$; in particular $e+\pi$ is transcendental.
 
@@ -184,7 +279,34 @@ For a unit equilateral triangle a bit shared by the endpoints costs 1 and sharin
 
 *Proof.* Sharing the label at all three points costs the mean width $W(\{A,B,C\})$ times $\log_2 q$, and sharing it only at the endpoints costs $W(\{A,C\})\log_2 q$. In the plane $W$ is the semiperimeter of the convex hull: the first is the semiperimeter $(|AB|+|BC|+|AC|)/2$ and the second is $|AC|$. Their difference is the stated formula. The semiperimeter of a unit equilateral triangle is $3/2$. ∎
 
-*Sketch of proof of Theorem 6.1.* The proposed contradiction in the source turns a hypothetical polynomial relation into repeated matrix blocks, allowing more and more labels to bypass the intermediate test, so that the saving grows as in Proposition 6.2. At a complex embedding the same construction approximately copies the labels at the test as well. A weighted field trace and truncation combine both descriptions into one decomposition whose norm error and denominator-bit ratio decay fast enough for the [two-error bound](#/read/two-error-bound) to bound the spectral drop by a constant, contradicting the growing savings. ∎
+*Proof of Theorem 6.1, step by step.* Write $L_i=\log_p\alpha_i$. We quote one lemma of the source: for a nonzero algebraic $\alpha$, $\log_p\alpha=0$ if and only if $\alpha^m\in p^{\mathbb{Z}}$ for some positive integer $m$ (Lemma 2.1 of the source; its proof uses only that the $p$-adic logarithm and exponential are inverse on a small disk, and is not repeated here).
+
+**Step 1 (normalization).** Claim: the $\alpha_i$ can be replaced by local units so that $\ell_i=cL_i$, for one positive integer $c$, lie in the disk on which the $p$-adic logarithm and exponential are inverse, and the $\ell_i$ remain linearly independent over $\mathbb{Q}$. This step is complete in this book: choose a positive integer $c_0$ with every $c_0v_p(\alpha_i)$ an integer and replace $\alpha_i$ by $\alpha_i^{c_0}p^{-c_0v_p(\alpha_i)}$; since $\log_p p=0$ the logarithm becomes $c_0L_i$. A further common power enters the disk. All logarithms are multiplied by the same positive integer, so linear independence is preserved.
+
+**Step 2 (an integral relation).** Claim: if $L$ satisfies a nonzero polynomial relation with algebraic coefficients, there is a nonzero primitive integer polynomial $A$ of degree at most $k$ vanishing at $\ell$, whose height $H(A)$ (largest absolute coefficient) is a constant independent of the later scale. This step is complete in this book: take the product of the conjugate polynomials over all embeddings of the coefficient field; it is Galois invariant, so its coefficients are rational; it is nonzero and has the original polynomial as a factor, so it vanishes at $L$. Clearing denominators gives an integer polynomial $A_0$; clearing denominators in $A_0(Z/c)$ and dividing by the gcd of the coefficients gives $A$.
+
+**Step 3 (character basis).** Claim: for every sufficiently large scale $M$ there are an integer $m\in[M,2M]$ prime to $p$ and a subgroup $S$ of index $m$ such that the character data are well conditioned, and for the image $S'$ of $S$ under every invertible linear relabeling and every nonzero rational subspace $W$ of dimension less than $\dim W_0$, the reduction of $W$ meets few cosets of $S'$ (written $d_W(S')\ge D$ in the source), with $D\to\infty$. Uses: Proposition 3.3 of the source, proved in Section 10 of the source with Proposition 4.2 of the source (the obstruction at complex places). The argument for this step is in the source and is not repeated here.
+
+**Step 4 (the obstruction at finite places).** Claim: with the data of Step 3 there is no sequence of nonzero primitive integer polynomials $A$ of degree at most $k$ with
+
+$$H(A)=D^{o(1)},\qquad |A(\ell)|_p\le2^{-M^2}$$
+
+Uses: Proposition 3.4 of the source, deduced from Proposition 4.3 of the source. If such $A$ existed, a tensor power of a product could be approximated by interpolation at the places above $p$, with samples having repeated blocks at the complex embeddings; Section 5 of the source uses a shared-index saving as in Proposition 6.2 to show that every model with repeated blocks has value of the geometric tensor functional below that of the target by at least a constant times $U^{-40}$; Section 6 of the source combines the local models by a weighted field trace into a decomposition $Y=A'+Z+E$ with the entries of $A'$ divisible by $2^q$ and those of $Z$ in $2^{-m}\mathbb{Z}$; Lemma 5.3 of the source uses Theorem 3.1 of [Chapter 15](#/read/two-error-bound) (the two-error bound) to get $t\,w(T_{\mathrm{id}})-\mathcal{P}(Z)\le O(1)$. The argument for this step is in Sections 4–9 and 11 of the source and is not repeated here. The comparison of exponents is complete in this book: with $t=U^{100}$ copies in the tensor power and a difference of at least a constant times $U^{-40}$ per copy, the total difference is at least a constant times $U^{60}$; summing $2^{O(U)}$ terms adds only $O(U)$ to the upper bound, so the total difference tends to infinity and cannot be bounded by $O(1)$.
+
+**Step 5 (algebraic independence).** The polynomial $A$ of Step 2 is fixed, so $H(A)$ is bounded while $D\to\infty$, hence $H(A)=D^{o(1)}$; and $A(\ell)=0$. This contradicts Step 4. Hence linearly independent $L_i$ are algebraically independent. This step is complete in this book.
+
+**Step 6 (the ideal of relations in general).** Claim: the ideal of all polynomial relations with algebraic coefficients among $L_1,\dots,L_s$ is generated by linear forms $\sum_in_iX_i$ with $n_i\in\mathbb{Z}$ and $(\prod_i\alpha_i^{n_i})^m\in p^{\mathbb{Z}}$ for some $m>0$. Uses: Proposition 2.2 of the source. This step is complete in this book: let $L_1,\dots,L_r$ be a basis of their rational span and write the others as $L_j=\sum_i c_{ji}L_i$ with $c_{ji}\in\mathbb{Q}$. Let $I$ be the ideal generated by the linear forms $X_j-\sum_ic_{ji}X_i$. Every polynomial $P$ is congruent modulo $I$ to a polynomial $\tilde P$ in $X_1,\dots,X_r$ only. If $P(L)=0$, then $\tilde P(L_1,\dots,L_r)=0$, so $\tilde P=0$ by Step 5 and $P\in I$. Clearing denominators makes these forms integral, and $\sum_in_iL_i=0$ means $\log_p\prod_i\alpha_i^{n_i}=0$, which by the quoted lemma is the stated condition. ∎
+
+The dependencies of the proof of Theorem 6.1 are as follows.
+
+| Step | Results used | Complete in this book |
+|---|---|---|
+| 1 normalization | $\log_p p=0$ | yes |
+| 2 integral relation | product of conjugates | yes |
+| 3 character basis | Propositions 3.3 and 4.2 of the source | no, see Section 10 of the source |
+| 4 obstruction at finite places | Propositions 3.4 and 4.3 and Lemma 5.3 of the source; Proposition 6.2; Theorem 3.1 of Chapter 15 | partly: the comparison of exponents yes |
+| 5 algebraic independence | Steps 2 and 4 | yes |
+| 6 ideal of relations | Lemma 2.1 and Proposition 2.2 of the source | yes (Lemma 2.1 quoted from the source) |
 
 **Remark 6.3.** If the third point lies between the other two, the saving of Proposition 6.2 vanishes. Hence a non-collinear placement is necessary.
 
@@ -195,7 +317,15 @@ For a unit equilateral triangle a bit shared by the endpoints costs 1 and sharin
 | Leopoldt, local logarithms of ordinary units | $r_1+r_2-1$, counting real embeddings and pairs of complex embeddings respectively |
 | Gross–Kuz’min, logarithms of local norms of $p$-units at places over $p$ | With $s$ such places the image is the sum-zero hyperplane, of rank $s-1$ |
 
-*Sketch of proof (totally real cubic field).* Two fundamental units give two columns and three embeddings give three rows whose sum is zero. A vanishing determinant in the first two rows gives a quadratic relation. By Theorem 6.1 it is generated by rational linear relations. Clearing denominators turns each into a product of units with zero logarithm, necessarily a root of unity. Replacing the entries by real logarithms of absolute values preserves all these relations, so the real regulator would vanish, contradicting Dirichlet's unit theorem (a known theorem). ∎
+*Proof, step by step (the Leopoldt part for a totally real cubic field).* Let $F$ be a totally real cubic field, $u,v$ a system of fundamental units and $\rho_1,\rho_2,\rho_3$ the three embeddings of $F$ into $\overline{\mathbb{Q}}$; fix embeddings of $\overline{\mathbb{Q}}$ into $\mathbb{C}_p$ and into $\mathbb{C}$. The argument for general number fields and for the Gross–Kuz’min part is in Section 2.3 of the source and is not repeated here.
+
+**Step 1 (reduction to one determinant).** Claim: the rank is $2=r_1+r_2-1$ if and only if $\Delta_p=\log_p\rho_1(u)\log_p\rho_2(v)-\log_p\rho_1(v)\log_p\rho_2(u)\ne0$. This step is complete in this book: the sum of the three rows is $\log_p$ of the norm $\pm1$, which is zero, so the third row is minus the sum of the first two.
+
+**Step 2 (the quadratic relation is generated by linear ones).** Suppose $\Delta_p=0$. Claim: as a polynomial in four variables, $\Delta$ lies in the ideal generated by the rational linear forms vanishing at the four $p$-adic logarithms. Uses: the second sentence of Theorem 6.1. This step is complete in this book, given Theorem 6.1.
+
+**Step 3 (the linear relations hold for real logarithms).** Claim: if $\sum_{i,j}n_{ij}\log_p\rho_i(u_j)=0$ with $u_1=u$, $u_2=v$ and $n_{ij}\in\mathbb{Z}$, then $\sum_{i,j}n_{ij}\ln|\rho_i(u_j)|=0$. This step is complete in this book: $\beta=\prod_{i,j}\rho_i(u_j)^{n_{ij}}$ is a unit with $\log_p\beta=0$; by Lemma 2.1 of the source, quoted in the proof of Theorem 6.1, $\beta^m\in p^{\mathbb{Z}}$, and since $\beta$ is a unit, $\beta^m=1$, so $|\beta|=1$; take real logarithms.
+
+**Step 4 (contradiction).** By Step 2, $\Delta$ is a polynomial combination of these linear forms, and by Step 3 each of them vanishes at the real logarithms, so the real regulator determinant $\ln|\rho_1(u)|\ln|\rho_2(v)|-\ln|\rho_1(v)|\ln|\rho_2(u)|$ vanishes, contradicting Dirichlet's unit theorem (a known theorem: the regulator is nonzero). This step is complete in this book. ∎
 
 **Theorem 6.5 ($p$-adic Schanuel theorem; preprint theorem).** Normalize $v_p(p)=1$. If every input $z_j$ lies in the open disk $v_p(z_j)>1/(p-1)$, then $\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(z,\exp_p z)\ge r(z)$. Transcendental exponential values are allowed. Source: [$p$-adic Schanuel preprint](#/papers/382-8), Theorem A.
 
@@ -230,3 +360,19 @@ This section describes the formal coverage of the results above.
 > Check: Use Proposition 5.8 to compute $d_9$ and $d_{10}$, and list all Hoffman words of weight 9.
 
 > Solution: From $d_5=2$, $d_6=2$, $d_7=d_5+d_4=3$ and $d_8=4$ we get $d_9=d_7+d_6=5$ and $d_{10}=d_8+d_7=7$. The words of weight 9 are $(3,3,3)$ and the four arrangements of three 2s and one 3, namely $(3,2,2,2)$, $(2,3,2,2)$, $(2,2,3,2)$, $(2,2,2,3)$, five in all.
+
+> Check: Verify from the definitions that $w(\ln 2)=d(\ln 2)$, $w(1)=-de/e$ and $w(2\pi i+\ln 2)=d(2\pi i)+d(\ln 2)$, where $w(z)=dz-d(e^z)/e^z$.
+
+> Solution: $e^{\ln 2}=2$ is algebraic, so $d2=0$ and $w(\ln 2)=d(\ln 2)$. Since $1$ is rational, $d1=0$, and $e^1=e$, so $w(1)=-de/e$. Since $e^{2\pi i+\ln 2}=2$ is algebraic, $w(2\pi i+\ln 2)=d(2\pi i+\ln 2)=d(2\pi i)+d(\ln 2)$; this agrees with additivity, $w(2\pi i)+w(\ln 2)=d(2\pi i)+d(\ln 2)$.
+
+> Check: In Steps 4–6 of Proposition 4.2 take $h=2$, $C_1=1$ and $\eta_0=1/2$. (a) For $L=4$ and $d=10$, compute the value $n-C_1\sum_{j\le n}j^{h-1}/q$ from Step 4, the lower bound $Ld-C_1h!\,L^h$ of Step 4 and the upper bound $Cd$ of Step 5, and explain why there is no contradiction. (b) For $L=6$, how large must $d$ be to obtain a contradiction?
+
+> Solution: $C=(3-\eta_0)/\eta_0=5$. (a) $n=40$, $\sum_{j=1}^{40}j=820$ and $q=12!/(10!\,2!)=66$, so $40-820/66\approx27.58$; the lower bound of Step 4 is $40-2\cdot16=8$; the upper bound is $Cd=50$. The lower bound is below the upper bound, so there is no contradiction; the reason is $L=4<C$, for which $Ld-32<5d$ holds for every $d$. (b) We need $6d-2\cdot36>5d$, that is $d>72$. For $d=73$ the lower bound $438-72=366$ exceeds the upper bound $365$.
+
+> Check: In Steps 4–6 of Theorem 3.9 take $a=2$, $q=3$ and $\eta_0=1/2$. What is the least admissible integer $n$? Verify that the lower bound of Step 5 then exceeds the upper bound of Step 4. In Corollary 3.7 take $\dim U=2$, $a=2$ and $\eta_0=1/2$, find the least $n$ in the same way, and verify that the mean order exceeds the bound of Proposition 3.6.
+
+> Solution: We need $n>3aq/\eta_0=36$, so the least choice is $n=37$. The lower bound $2Rq-3aq+2\eta_0n=6R-18+37=6R+19$ exceeds the upper bound $(2R+3a)q=6R+18$ by 1. Corollary 3.7 requires $2n>(3-\eta_0)a\dim U/\eta_0=20$, so the least choice is $n=11$; the mean order is $11/2=5.5$, while the bound of Proposition 3.6 is $(3-\eta_0)a/(2\eta_0)=5$.
+
+> Check: Let $F$ be a real quadratic field with fundamental unit $u$. Explain why the Leopoldt part (rank $r_1+r_2-1=1$) follows here from Lemma 2.1 of the source alone, without Theorem 6.1. Why does the conclusion fail if $u$ is replaced by the unit $-1$?
+
+> Solution: The two embeddings give $\log_p\rho_1(u)+\log_p\rho_2(u)=\log_p(\pm1)=0$, so the rank is 1 exactly when $\log_p\rho_1(u)\ne0$. If it were zero, Lemma 2.1 of the source would give $\rho_1(u)^m\in p^{\mathbb{Z}}$; since $u$ is a unit, $\rho_1(u)^m=1$, so $u$ would be a root of unity, contradicting the infinite order of a fundamental unit. There is no quadratic relation to exclude, so Theorem 6.1 is not needed. Since $-1$ is a root of unity, $\log_p(-1)=0$ and the rank is 0; without the hypothesis that the unit has infinite order the conclusion fails.
