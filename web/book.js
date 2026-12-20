@@ -121,20 +121,20 @@ function notationCardHTML(entries) {
 export function bookModel(data) {
   const en = isEn();
   const parts = [], chapters = [];
-  let num = 0, pnum = 0, anum = 0, lnum = 0;
+  let num = 0, pnum = 0, anum = 0, lnum = 0, rnum = 0;
   data.book.parts.forEach(src => {
-    const front = src.id === 'front', app = src.id === 'appendix', lab = src.id === 'lab';
-    const idx = front || app || lab ? -1 : pnum++;
+    const front = src.id === 'front', app = src.id === 'appendix', lab = src.id === 'lab', rel = src.id === 'period';
+    const idx = front || app || lab || rel ? -1 : pnum++;
     const part = {
       id: src.id, title: src.title, intro: src.intro, href: `#/part/${src.id}`,
-      label: front || app || lab ? '' : en ? `Part ${ROMANS[idx] ?? idx + 1}` : `第${ORDINALS[idx] ?? idx + 1}部分`,
+      label: front || app || lab || rel ? '' : en ? `Part ${ROMANS[idx] ?? idx + 1}` : `第${ORDINALS[idx] ?? idx + 1}部分`,
       chapters: [],
     };
     for (const item of src.chapters) {
-      const n = front ? '' : app ? String.fromCharCode(65 + anum++) : lab ? String(++lnum) : String(++num);
+      const n = front ? '' : app ? String.fromCharCode(65 + anum++) : lab ? String(++lnum) : rel ? String(++rnum) : String(++num);
       const ch = {
         kind: item.kind, ref: item.ref, title: item.title, part, number: n,
-        label: front ? '' : app ? (en ? `Appendix ${n}` : `附录 ${n}`) : lab ? (en ? `Experiment ${n}` : `实验 ${n}`) : en ? `Chapter ${n}` : `第 ${n} 章`,
+        label: front ? '' : app ? (en ? `Appendix ${n}` : `附录 ${n}`) : lab ? (en ? `Experiment ${n}` : `实验 ${n}`) : rel ? (en ? `Paper ${n}` : `同期论文 ${n}`) : en ? `Chapter ${n}` : `第 ${n} 章`,
         href: item.kind === 'algorithm' ? `#/algorithm/${item.ref}` : `#/read/${item.ref}`,
       };
       part.chapters.push(ch);

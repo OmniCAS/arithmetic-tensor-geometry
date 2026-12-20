@@ -214,6 +214,113 @@
       ]
     },
     {
+      "id": "period",
+      "title": "同期论文",
+      "intro": "同一时期 OpenAI 与 Anthropic 公开、但不属于算术张量几何的结果，每篇一页，照原文陈述。总表见附录“同期发布一览”。",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "rel-local-smoothing",
+          "title": "欧氏波方程的局部光滑估计"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-eth-openai",
+          "title": "指数时间假设不成立：k-CNF 计数的次指数算法"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-vp-vnp-openai",
+          "title": "VP 与 VNP 不同"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-strongly-polynomial-lp",
+          "title": "强多项式时间线性规划"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-polytope-diameter",
+          "title": "单纯多面体图直径的超多项式下界"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-khovanov-four-spheres",
+          "title": "Khovanov 同调检测的怪异四维球"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-skein-width",
+          "title": "四维中的粘合、扫掠算子与 skein 宽度"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-knotted-two-sphere",
+          "title": "纽结群为无限循环群的光滑打结二维球面"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-monopole-degrees",
+          "title": "多项式单极子次数与无穷多个怪异四维球"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-yamabe-four-sphere",
+          "title": "一个怪异四维球的 Yamabe 不变量"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-connected-sum-monoid",
+          "title": "光滑同伦四维球的连通和幺半群"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-eth-claude",
+          "title": "指数时间假设不成立：图灵机上的 k-CNF 计数"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-rh-lean",
+          "title": "Riemann 猜想与 Dirichlet L 函数广义 Riemann 猜想的 Lean 证明"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-vp-vnp-claude",
+          "title": "每个域上 VP ≠ VNP：度量定价路线"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lattice-quantum",
+          "title": "整格与模格问题的拟多项式量子算法"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lattice-svp-sis-lwe",
+          "title": "从搜索 SVP 到 SIS 与 LWE 的归约"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lattice-dual-attack",
+          "title": "对偶攻击的逆命题"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lattice-pke",
+          "title": "基于经典 GapSVP 困难性的公钥加密"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-invariant-subspace",
+          "title": "可分 Hilbert 空间上不变子空间问题的反例"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lean-statements",
+          "title": "41 条数论 Lean 陈述"
+        }
+      ]
+    },
+    {
       "id": "lab",
       "title": "实验",
       "intro": "正文之外的部分：可以动手算的演示页和试算页，各页注明对应的章。",

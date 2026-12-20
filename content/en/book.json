@@ -214,6 +214,113 @@
       ]
     },
     {
+      "id": "period",
+      "title": "Papers of the period",
+      "intro": "Results made public by OpenAI and Anthropic in the same weeks that do not belong to arithmetic tensor geometry, one page each, stated as in the sources. The overview table is in the appendix on releases.",
+      "chapters": [
+        {
+          "kind": "article",
+          "ref": "rel-local-smoothing",
+          "title": "Local smoothing for the Euclidean wave equation"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-eth-openai",
+          "title": "The Exponential Time Hypothesis is false: subexponential counting for k-CNF"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-vp-vnp-openai",
+          "title": "VP and VNP are different"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-strongly-polynomial-lp",
+          "title": "Strongly polynomial linear programming"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-polytope-diameter",
+          "title": "Superpolynomial graph diameter of simple polytopes"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-khovanov-four-spheres",
+          "title": "Exotic four-spheres detected by Khovanov homology"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-skein-width",
+          "title": "Gluing, sweep operators and skein width in dimension four"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-knotted-two-sphere",
+          "title": "A smoothly knotted two-sphere with infinite cyclic knot group"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-monopole-degrees",
+          "title": "Polynomial monopole degrees and infinitely many exotic four-spheres"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-yamabe-four-sphere",
+          "title": "The exact Yamabe invariant of an exotic four-sphere"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-connected-sum-monoid",
+          "title": "The connected-sum monoid of smooth homotopy four-spheres"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-eth-claude",
+          "title": "The Exponential Time Hypothesis is false: counting k-CNF on a Turing machine"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-rh-lean",
+          "title": "The Lean proof of the Riemann hypothesis and of GRH for Dirichlet L-functions"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-vp-vnp-claude",
+          "title": "VP ≠ VNP over every field: the metric pricing route"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lattice-quantum",
+          "title": "Quasi-polynomial quantum algorithms for integral and module lattices"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lattice-svp-sis-lwe",
+          "title": "From search SVP to SIS and LWE"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lattice-dual-attack",
+          "title": "The converse of the dual attack"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lattice-pke",
+          "title": "Public-key encryption from classical hardness of GapSVP"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-invariant-subspace",
+          "title": "A counterexample to the invariant subspace problem on separable Hilbert space"
+        },
+        {
+          "kind": "article",
+          "ref": "rel-lean-statements",
+          "title": "The 41 number-theoretic Lean statements"
+        }
+      ]
+    },
+    {
       "id": "lab",
       "title": "Experiments",
       "intro": "Outside the main text: pages for hands-on computation, each tied to a chapter.",
