@@ -135,4 +135,4 @@ $$R\ge(1-\epsilon^2)r\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.$$
 
 > 自测：定理 3.1 要求 $\alpha+\beta<1$。考虑分解 $Y=0+0+Y$（$Z=0$，$G=0$，$L=Y$，$b=0$），计算 $\alpha$，并说明为什么这一条件不能去掉。
 
-> 解答：$‖L‖_F/‖Y‖_F=1$，$\alpha=\log_2 4=2$，$\beta=0$，条件不成立。这个分解对每个 $Y$ 都存在，而 $Z=0$ 不含 $Y$ 的任何信息，不可能有依赖于 $w(Y)$ 的下界。在 $\alpha+\beta\ge1$ 时，左端的系数 $1-\alpha-\beta\le0$，不等式不再给出 $\mathcal{P}(Z)$ 的下界。$b=0$ 时条件 $\alpha<1$ 等价于 $‖L‖_F<‖Y‖_F/3$。
+> 解答：$‖L‖_F/‖Y‖_F=1$，$\alpha=\log_2 4=2$，$\beta=0$，条件不成立。这个分解对每个 $Y$ 都存在，而 $\mathcal{P}(Z)=\mathcal{P}(0)=-\infty$，不可能有依赖于 $w(Y)$ 的有限下界；所以条件不能整个去掉。在 $\alpha+\beta\ge1$ 时，左端的系数 $1-\alpha-\beta\le0$，不等式（这里两边分别为 $-\infty$ 与有限数，仍然成立）不再给出 $\mathcal{P}(Z)$ 的下界。这个例子只有 $\alpha=2$，不说明阈值 1 是最优的。$b=0$ 时条件 $\alpha<1$ 等价于 $‖L‖_F<‖Y‖_F/3$。

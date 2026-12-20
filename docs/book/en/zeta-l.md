@@ -178,7 +178,7 @@ $$B(\sigma-\epsilon)=\sum_{k\ge0}\frac{(2\epsilon)^k}{k!}∫_0^\infty T^ke^{-(\s
 
 contradicting the definition of $\sigma$. ∎
 
-**Example 4.8.** Numerical computation gives the first nontrivial zero of $\zeta$ as $\rho_1=\frac{1}{2}+i\gamma_1$ with $\gamma_1\approx14.134725$. Hence $|\rho_1|\approx14.1436$; in Lemma 4.3 this pair of zeros has amplitude $2/|\rho_1|\approx0.1414$ and period $2\pi/\gamma_1\approx0.4445$ in $\log x$. For example, at $x=10^6$ the contribution of this pair to $\psi(x)-x$ has absolute value at most $10^3\cdot0.1414\approx141$.
+**Example 4.8.** Numerical computation gives the first nontrivial zero of $\zeta$ as $\rho_1=\frac{1}{2}+i\gamma_1$ with $\gamma_1\approx14.134725$ (see the [LMFDB table of zeta zeros](https://www.lmfdb.org/zeros/zeta/)). Hence $|\rho_1|\approx14.1436$; in Lemma 4.3 this pair of zeros has amplitude $2/|\rho_1|\approx0.1414$ and period $2\pi/\gamma_1\approx0.4445$ in $\log x$. For example, at $x=10^6$ the contribution of this pair to $\psi(x)-x$ has absolute value at most $10^3\cdot0.1414\approx141$.
 
 ## L-functions of Hecke characters and Artin representations
 

@@ -69,7 +69,7 @@ export function placementDyn(pts) {
     row(e(tr('周长 a + b + c', 'Perimeter a + b + c')), tr('命题 4.2', 'Prop. 4.2'), f4(q.perimeter)),
     row(e(tr('共享率下界 diam(S)', 'Lower bound diam(S)')), tr('命题 3.3', 'Prop. 3.3'), f4(q.diam)),
     row(e(tr('共享率上界：最短连接树', 'Upper bound: shortest tree')), tr('命题 3.3', 'Prop. 3.3'), f4(q.treeLength)),
-    row(e(tr('平面共享率 D = W(S)（半周长）', 'Planar rate D = W(S) (half perimeter)')), tr('例 4.4；第 3 章命题 4.5', 'Ex. 4.4; Ch. 3 Prop. 4.5'), f4(q.meanWidth)),
+    row(e(tr('平面共享率 D = W(S)（半周长）', 'Planar rate D = W(S) (half perimeter)')), tr('第 3 章命题 4.5；第 9 章命题 3.2', 'Ch. 3 Prop. 4.5; Ch. 9 Prop. 3.2'), f4(q.meanWidth)),
     row(e(tr('ω 的下界 (a + b + c)/D', 'Bound on ω: (a + b + c)/D')), tr('命题 4.2、注 4.5', 'Prop. 4.2, Rem. 4.5'), f4(q.ratio)),
   ].join('');
   return {svg, readout};

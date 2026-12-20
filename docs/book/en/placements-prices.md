@@ -121,7 +121,7 @@ fig-placement-price
 
 > Check: In the unit equilateral triangle of Example 4.4, which lower bound for $\omega$ follows from Propositions 3.3 and 4.2 alone?
 
-> Solution: Proposition 3.3 only gives $D\le2$, hence $\omega\ge3/D\ge3/2$. This is weaker than the bound $\omega\ge2$ from flattening ranks. To reach $\omega\ge2$ one needs to know $D=3/2$.
+> Solution: The upper bound of Proposition 3.3 depends on which auxiliary points the spectral space contains. Using only trees whose vertices are the three corners (two sides), $D\le2$, hence $\omega\ge3/D\ge3/2$. If the spectral space also contains the plane of the triangle isometrically, the tree may pass through the centre, with three edges of length $1/\sqrt{3}$, so $D\le\sqrt{3}$ and $\omega\ge\sqrt{3}\approx1.732$. Both are weaker than the bound $\omega\ge2$ from flattening ranks. To reach $\omega\ge2$ one needs to know $D=3/2$.
 
 > Check: Take $T_1=T_2=D_S(1)$ and compute $H(T_1\oplus T_2)$ by item 3 of Proposition 2.2. Compare with item 4.
 

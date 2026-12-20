@@ -66,7 +66,7 @@ $$\sum_{v\nmid \infty} n_v(-\ln |a|_v)=\sum_{v\mid \infty} n_v\ln |a|_v.$$
 
 **Remark 3.7.** Theorem 3.3 is equivalent to $‖a‖=1$ for $a\in K^\times$. Hence $‖\cdot‖$ is defined on $C_K$. Chapter 6 uses $C_K$ to define Hecke characters.
 
-**Example 3.8.** Take $K=\mathbb{Q}(i)$ and $a=1+2i$, with norm $a\bar{a}=5$. $K$ has a single infinite place, which is complex, with $n_v=2/2=1$ and $|a|_v=\sqrt{5}$. The prime $5=(1+2i)(1-2i)$ splits in $K$ into the two prime ideals $(1+2i)$ and $(1-2i)$, which are distinct and have ramification index and residue degree 1; the corresponding places $v,v'$ have $K_v=\mathbb{Q}_5$ and $n_v=n_{v'}=1/2$. By Remark 3.2, $\nu_v(a)=\ln 5$; since $(1-2i)/(1+2i)=(-3-4i)/5$ is not an algebraic integer, $a$ is not divisible by $1-2i$ and $\nu_{v'}(a)=0$. As $a$ has norm 5, it is a unit at all other finite places. Hence
+**Example 3.8.** Take $K=\mathbb{Q}(i)$ and $a=1+2i$, with norm $a\bar{a}=5$. $K$ has a single infinite place, which is complex, with $n_v=2/2=1$ and $|a|_v=\sqrt{5}$. The ring of integers of $K$ is $\mathbb{Z}[i]$. The norm of $1\pm2i$ is the prime $5$, so $(1+2i)$ and $(1-2i)$ are prime ideals with residue field $\mathbb{F}_5$; since $(1+2i)/(1-2i)=(-3+4i)/5$ is not in $\mathbb{Z}[i]$, they are distinct and $a$ is not divisible by $1-2i$. Hence the prime $5=(1+2i)(1-2i)$ splits in $K$ into these two prime ideals, with ramification index and residue degree 1; the corresponding places $v,v'$ have $K_v=\mathbb{Q}_5$ and $n_v=n_{v'}=1/2$. By Remark 3.2, $\nu_v(a)=\ln 5$ and $\nu_{v'}(a)=0$. As $a$ has norm 5, it is a unit at all other finite places. Hence
 
 $$\sum_v n_v\ln|a|_v=1\cdot \ln \sqrt{5}+\frac{1}{2}(-\ln 5)+\frac{1}{2}\cdot0=0,$$
 

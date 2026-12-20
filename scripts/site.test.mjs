@@ -365,6 +365,10 @@ test('interactive chapter figures: shared kernels reproduce the chapters\' worke
   assert.equal(lab.smithNormalForm([[0, 0], [0, 0]]).rank, 0);
   assert.equal(lab.smithNormalForm([[1, 2, 3], [2, 4, 6]]).rank, 1);
   assert.throws(() => lab.smithNormalForm([[1, 2], [3]]));
+  // 4 x 4 with entries near 1000: Bareiss products of 3 x 3 minors exceed 2^53, so the determinant must be exact.
+  const big = [[442, 393, 970, 18], [563, -373, 2, 771], [717, -323, 220, -56], [-950, 723, 762, -179]];
+  assert.deepEqual(lab.smithNormalForm(big).factors, [1, 1, 1, 223221810350], 'exact Delta_4 for a 4 x 4 matrix with large entries');
+  assert.deepEqual(lab.smithNormalForm([[1000, 1000, 1000, 1000], [1000, -1000, 1000, -1000], [1000, 1000, -1000, -1000], [1000, -1000, -1000, 1000]]).factors, [1000, 2000, 2000, 4000], 'Hadamard-type 4 x 4');
   for (const M of [[[1, 0], [0, 2]], [[1, 0], [0, 8]], [[2, 4], [6, 8]], [[2, 4, 4], [-6, 6, 12], [10, -4, -16]], [[3, 9, 6], [1, 5, 7]], [[4, 0, 0], [0, 6, 0], [0, 0, 10]]]) {
     const {factors} = lab.smithNormalForm(M);
     for (const p of [2, 3, 5, 7]) assert.equal(lab.rankModP(M, p), factors.filter(d => d % p !== 0).length, `Prop. 5.1 for ${JSON.stringify(M)} at p = ${p}`);

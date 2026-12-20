@@ -178,7 +178,7 @@ $$B(\sigma-\epsilon)=\sum_{k\ge0}\frac{(2\epsilon)^k}{k!}∫_0^\infty T^ke^{-(\s
 
 与 $\sigma$ 的定义矛盾。∎
 
-**例 4.8。** 数值计算给出 $\zeta$ 的第一个非平凡零点 $\rho_1=\frac{1}{2}+i\gamma_1$，$\gamma_1\approx14.134725$。于是 $|\rho_1|\approx14.1436$，引理 4.3 中这对零点的振幅为 $2/|\rho_1|\approx0.1414$，在 $\log x$ 上的周期为 $2\pi/\gamma_1\approx0.4445$。例如 $x=10^6$ 时，这对零点对 $\psi(x)-x$ 的贡献绝对值不超过 $10^3\cdot0.1414\approx141$。
+**例 4.8。** 数值计算给出 $\zeta$ 的第一个非平凡零点 $\rho_1=\frac{1}{2}+i\gamma_1$，$\gamma_1\approx14.134725$（见 [LMFDB 的 ζ 零点表](https://www.lmfdb.org/zeros/zeta/)）。于是 $|\rho_1|\approx14.1436$，引理 4.3 中这对零点的振幅为 $2/|\rho_1|\approx0.1414$，在 $\log x$ 上的周期为 $2\pi/\gamma_1\approx0.4445$。例如 $x=10^6$ 时，这对零点对 $\psi(x)-x$ 的贡献绝对值不超过 $10^3\cdot0.1414\approx141$。
 
 ## Hecke 特征与 Artin 表示的 L 函数
 

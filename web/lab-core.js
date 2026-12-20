@@ -283,17 +283,18 @@ export function tripodQuantities(arms) {
   return {arms: a, wires, perimeter, lower: Math.max(...wires), upper: sum, dStar, ratioAtDStar: dStar > 0 ? perimeter / dStar : NaN, ratioAtUpper: sum > 0 ? perimeter / sum : NaN};
 }
 
-const gcdInt = (a, b) => { let x = Math.abs(a), y = Math.abs(b); while (y) [x, y] = [y, x % y]; return x; };
-
-/** Exact integer determinant by fraction-free (Bareiss) elimination. */
+/**
+ * Exact integer determinant by fraction-free (Bareiss) elimination, in BigInt: for 4 x 4 matrices with entries up to
+ * 1000 the intermediate products of 3 x 3 minors exceed 2^53, so Number arithmetic would round.
+ */
 function detInt(M) {
   const n = M.length;
-  const A = M.map(r => r.slice());
-  let sign = 1, prev = 1;
+  const A = M.map(r => r.map(x => BigInt(x)));
+  let sign = 1n, prev = 1n;
   for (let k = 0; k < n - 1; k++) {
-    if (A[k][k] === 0) {
-      const s = A.findIndex((r, i) => i > k && r[k] !== 0);
-      if (s < 0) return 0;
+    if (A[k][k] === 0n) {
+      const s = A.findIndex((r, i) => i > k && r[k] !== 0n);
+      if (s < 0) return 0n;
       [A[k], A[s]] = [A[s], A[k]];
       sign = -sign;
     }
@@ -304,6 +305,8 @@ function detInt(M) {
   }
   return sign * A[n - 1][n - 1];
 }
+
+const gcdBig = (a, b) => { let x = a < 0n ? -a : a, y = b < 0n ? -b : b; while (y) [x, y] = [y, x % y]; return x; };
 
 function combinations(n, k) {
   const out = [];
@@ -335,10 +338,10 @@ export function smithNormalForm(matrix) {
   const rows = matrix.length;
   const divisors = [];
   for (let j = 1; j <= Math.min(rows, cols); j++) {
-    let g = 0;
-    for (const R of combinations(rows, j)) for (const C of combinations(cols, j)) g = gcdInt(g, detInt(R.map(r => C.map(c => matrix[r][c]))));
-    if (g === 0) break;
-    divisors.push(g);
+    let g = 0n;
+    for (const R of combinations(rows, j)) for (const C of combinations(cols, j)) g = gcdBig(g, detInt(R.map(r => C.map(c => matrix[r][c]))));
+    if (g === 0n) break;
+    divisors.push(Number(g)); // Delta_j <= (1000 sqrt(4))^4 < 2^53 by Hadamard, so the conversion is exact
   }
   const factors = divisors.map((D, i) => D / (i ? divisors[i - 1] : 1));
   return {rows, cols, rank: divisors.length, divisors, factors};

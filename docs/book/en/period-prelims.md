@@ -125,7 +125,7 @@ $$\gamma \mapsto \gamma+k\delta,\qquad \delta \mapsto \delta,\qquad L\mapsto L+k
 
 **Remark 4.5.** A polynomial relation holding for all $y$ in an open set still holds after continuation along loops, which yields further relations. A relation holding only at the single point $y=2$ is out of reach of the identity theorem. Passing from a numerical relation at one point to relations along a whole orbit needs arithmetic input; see Chapter 18.
 
-**Example 4.6.** Let the endpoint go once around the circle $y=\frac{3}{2}+\frac{1}{2}\exp(2\pi it)$, $0\le t\le1$. This circle starts at $y=2$ and winds once around the point 1 but not around the origin, so $k=0$ by the proof of Corollary 4.4: the path class, $L$ and the period matrix are unchanged, and $\ell(y)$ continued along the circle returns to $L$. If instead the endpoint goes once around $y=2\exp(-2\pi it)$, then $k=-1$, $L$ becomes $L-T\approx0.693147-6.283185i$, and the rows of the period matrix become $(1,L-T)$ and $(0,T)$.
+**Example 4.6.** Let the endpoint go once around the circle $y=\frac{5}{4}+\frac{3}{4}\exp(2\pi it)$, $0\le t\le1$. This circle starts at $y=2$ and winds once around the point 1 but not around the origin, so $k=0$ by the proof of Corollary 4.4: the path class, $L$ and the period matrix are unchanged, and $\ell(y)$ continued along the circle returns to $L$. If instead the endpoint goes once around $y=2\exp(-2\pi it)$, then $k=-1$, $L$ becomes $L-T\approx0.693147-6.283185i$, and the rows of the period matrix become $(1,L-T)$ and $(0,T)$.
 
 ## The Hodge filtration
 

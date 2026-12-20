@@ -84,7 +84,7 @@ Since $d\le c$, the maximum of $I_2$ is $d$, attained for $x\in[d,2c-d]$ (when $
 
 **Lemma 4.2.** Let $d>0$ and $T>1$. Then $I_2(uw)=d$ for all $u\in[1,T]$ if and only if $d\le w$ and $Tw\le2c-d$.
 
-*Proof.* $I_2(uw)=d$ if and only if $uw\ge d$ and $2c-uw\ge d$. The first holds for all $u\ge1$ if and only if $w\ge d$; the second holds for all $u\le T$ if and only if $Tw\le 2c-d$. ∎
+*Proof.* $I_2(uw)=d$ if and only if $uw\ge d$ and $2c-uw\ge d$. The first holds for all $u\ge1$ if and only if $w\ge d$; the second holds for all $u\le T$ if and only if $Tw\le 2c-d$. Only $w\ge0$ is used, not $d>0$, so the statement also holds for $d\le0$. ∎
 
 **Example 4.3.** Take the first row of Example 2.7, $c=3\ln 2$ and $d=2\ln 2$. The gain reaches its peak if and only if $2\ln 2\le uw\le4\ln 2$. With $w=2\ln 2$ the gain is at its peak throughout $1\le u<2$; on $1\le u<3$ no $w$ keeps it at its peak throughout: $u=1$ gives $w\ge2\ln 2$, and letting $u$ tend to $3$ gives $w\le \frac{4}{3}\ln 2$, a contradiction. A single weight over a whole frequency interval loses part of the depth.
 
