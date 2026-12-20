@@ -190,3 +190,17 @@ export function githubBlobURL(repo, ref, relPath, line) {
   const cleanPath = String(relPath || '').replace(/^\/+/, '');
   return `https://github.com/${cleanRepo}/blob/${ref || 'main'}/${cleanPath}${line ? `#L${line}` : ''}`;
 }
+
+/** "p/q" when x equals a fraction with denominator <= maxDen (to within 1e-9), otherwise ''. Integers give ''. */
+export function fractionString(x, maxDen = 240) {
+  if (!Number.isFinite(x)) return '';
+  for (let q = 2; q <= maxDen; q++) {
+    const p = Math.round(x * q);
+    if (Math.abs(p / q - x) < 1e-9) {
+      if (p % q === 0) return '';
+      const g = (function gcd(a, b) { return b ? gcd(b, a % b) : Math.abs(a); })(p, q);
+      return g === 1 ? `${p}/${q}` : '';
+    }
+  }
+  return '';
+}

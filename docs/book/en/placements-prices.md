@@ -107,6 +107,10 @@ and consequently, for $n\ge2$, $\omega\ge(a+b+c)/D$.
 
 If $M_2≼ D_{ABC}(r)$, then $3\le(3/2)\log_2r$, that is, $r\ge4$. Replacing bits by $n$-valued labels gives $r\ge n^2$, and Proposition 4.2 only gives $\omega\ge2$. This rules out decompositions with fewer than 4 terms; it does not construct a decomposition with 4 terms.
 
+```figure
+fig-placement-price
+```
+
 **Remark 4.5.** By Proposition 4.2, a lower bound above 2 requires three sites in a spectral space for which the ratio $(a+b+c)/D$ exceeds 2. Chapter 9 proves that this ratio is always 2 in the Euclidean plane; Chapter 10 studies the shared-label rate on a tripod; Chapter 11 explains how the critical value enters the proof of $\omega=9/4$.
 
 ## Exercises

@@ -321,3 +321,92 @@ test('all study paths traverse the intended section ranges and reconnect to the 
     }
   });
 });
+
+test('interactive chapter figures: shared kernels reproduce the chapters\' worked values', async () => {
+  const lab = await import('../web/lab-core.js');
+  const {fractionString} = await import('../web/lib.js');
+  const close = (x, y, msg) => assert.ok(Math.abs(x - y) < 1e-9, `${msg}: ${x} vs ${y}`);
+  assert.equal(fractionString(8 / 3), '8/3');
+  assert.equal(fractionString(9 / 4), '9/4');
+  assert.equal(fractionString(2), '');
+  assert.equal(fractionString(Math.SQRT2), '');
+
+  // placements-prices: Example 4.4 (unit triangle), Proposition 3.3 bounds, metric-geometry Proposition 4.5 / Example 4.6.
+  const unit = lab.placementQuantities(FIGURE_TRIANGLE);
+  unit.wires.forEach(w => close(w, 1, 'unit wire'));
+  close(unit.diam, 1, 'diam'); close(unit.treeLength, Math.sqrt(3), 'Fermat tree'); close(unit.meanWidth, 1.5, 'W = 3/2'); close(unit.ratio, 2, 'ratio 2');
+  close(lab.steinerTree3(FIGURE_TRIANGLE).hub[1], Math.sqrt(3) / 6, 'Fermat point of the equilateral triangle');
+  close(lab.placementQuantities([[0, 0], [2, 0], [1, Math.sqrt(3)]]).meanWidth, 3, 'side 2: W = 3');
+  const line = lab.placementQuantities([[0, 0], [1, 0], [2, 0]]);
+  close(line.meanWidth, 2, 'collinear: W = 2'); close(line.treeLength, 2, 'collinear tree'); close(line.ratio, 2, 'collinear ratio');
+  const obtuse = lab.steinerTree3([[0, 0], [1, 0], [3, 0.2]]);
+  assert.equal(obtuse.hubVertex, 1);
+  for (const pts of [[[0, 0], [1.3, 0.1], [0.4, 1.1]], [[0.2, 0.3], [1.9, 0.2], [1, 1.4]], [[0, 0], [1, 0], [3, 0.2]]]) {
+    const q = lab.placementQuantities(pts);
+    assert.ok(q.diam <= q.treeLength + 1e-12 && q.treeLength <= q.perimeter - q.diam + 1e-12, 'Prop. 3.3 range is nonempty and the tree beats two sides');
+    close(q.ratio, 2, 'planar ratio is always 2');
+  }
+
+  // spectral-flatness: Definition 3.1, Proposition 3.3, Proposition 4.1 / Example 4.2, Proposition 3.4 / Example 3.5.
+  const tri = lab.tripodQuantities([1, 1, 1]);
+  assert.deepEqual(tri.wires, [2, 2, 2]);
+  assert.equal(tri.perimeter, 6); assert.equal(tri.lower, 2); assert.equal(tri.upper, 3);
+  close(tri.dStar, 8 / 3, 'D* = 8/3'); close(tri.ratioAtDStar, 9 / 4, '6/(8/3) = 9/4'); close(tri.ratioAtUpper, 2, 'upper end gives 2');
+  close(tri.ratioAtDStar, lab.tripodRatio().ratio, 'agrees with the mechanism page kernel');
+  close(lab.tripodQuantities([0.5, 0.5, 0.5]).dStar, 4 / 3, 'D* = 8λ/3');
+  assert.ok(Math.abs(lab.tripodQuantities([1, 1, 1e7]).dStar - 1e7 - 1.5) < 1e-6, '(1,1,L): D* − L → 3/2');
+  assert.equal(lab.tripodQuantities([1, 1, 0]).dStar, 2, 'zero arm: reciprocal term is zero');
+  for (const a of [[0.3, 1.2, 2.4], [1, 2, 0.1]]) { const q = lab.tripodQuantities(a); assert.ok(q.lower <= q.dStar && q.dStar <= q.upper, 'D* lies in the range of Prop. 3.3'); }
+
+  // valuations: Example 4.5, Example 5.2, Proposition 5.1, Example 5.4, Propositions 5.5–5.6.
+  assert.deepEqual(lab.smithNormalForm([[2, 4], [6, 8]]), {rows: 2, cols: 2, rank: 2, divisors: [2, 8], factors: [2, 4]});
+  assert.deepEqual(lab.smithNormalForm([[2, 2]]).factors, [2]);
+  assert.deepEqual(lab.smithNormalForm([[2, 4, 4], [-6, 6, 12], [10, -4, -16]]).factors, [2, 6, 12]);
+  assert.equal(lab.smithNormalForm([[0, 0], [0, 0]]).rank, 0);
+  assert.equal(lab.smithNormalForm([[1, 2, 3], [2, 4, 6]]).rank, 1);
+  assert.throws(() => lab.smithNormalForm([[1, 2], [3]]));
+  for (const M of [[[1, 0], [0, 2]], [[1, 0], [0, 8]], [[2, 4], [6, 8]], [[2, 4, 4], [-6, 6, 12], [10, -4, -16]], [[3, 9, 6], [1, 5, 7]], [[4, 0, 0], [0, 6, 0], [0, 0, 10]]]) {
+    const {factors} = lab.smithNormalForm(M);
+    for (const p of [2, 3, 5, 7]) assert.equal(lab.rankModP(M, p), factors.filter(d => d % p !== 0).length, `Prop. 5.1 for ${JSON.stringify(M)} at p = ${p}`);
+  }
+  const {smithState, smithDyn, placementDyn, tripodDyn, twoLayerDyn, SMITH_PRESETS} = await import('../web/live-figures.js');
+  close(smithState([[1, 0], [0, 2]], 1).adelic.totalLoss, Math.log(4 / 3), 'Ex. 5.4: ln(4/3)');
+  close(smithState([[1, 0], [0, 8]], 1).adelic.totalLoss, Math.log(16 / 9), 'Ex. 5.4: ln(16/9)');
+  for (const p of SMITH_PRESETS) for (const lam of [0.25, 1, 4]) {
+    const st = smithState(p.matrix, lam);
+    assert.ok(st.adelic.totalLoss <= st.adelic.jensenBound + 1e-12 && st.adelic.jensenBound <= lam * Math.log(st.frob) + 1e-12, `Props. 5.5–5.6 for ${p.id}`);
+    st.primes.forEach(r => assert.equal(r.rankByElimination, r.rankModP));
+  }
+
+  // spectral-height-def: Example 2.7, Corollary 2.6, Definition 4.1, Example 4.6.
+  close(lab.twoLayer(2, 3).c, 3 * Math.log(2), 'Ex. 2.7 c'); close(lab.twoLayer(2, 3).d, 2 * Math.log(2), 'Ex. 2.7 d');
+  close(lab.twoLayer(3, 2).c, 2 * Math.log(3), 'Ex. 2.7 c'); close(lab.twoLayer(3, 2).d, Math.log(3), 'Ex. 2.7 d');
+  for (const p of [2, 3, 5, 7]) for (let m = 1; m <= 12; m++) close(lab.twoLayer(p, m).d, Math.min(m, m - 1 + lab.padicValuation(m, p)) * Math.log(p), `Cor. 2.6 at p=${p}, m=${m}`);
+  close(lab.twoLayer(5, 3, 2).ratio, 2, 'Ex. 4.6: b_2 = 2 ln 5');
+  close(lab.twoLayer(5, 3, 3).ratio, 2 - (Math.sqrt(6) - 2) ** 2 / 2, 'Ex. 4.6: T = 3 loss');
+  assert.equal(lab.gainI2(3, 3, 2), 2); assert.equal(lab.gainI2(1, 3, 2), 1); assert.equal(lab.gainI2(5, 3, 2), 1);
+
+  // The figures sit in the intended chapters, render statically in both languages, and change with their state.
+  for (const lang of ['zh', 'en']) withLang(lang, d => {
+    const model = bookModel(d);
+    const where = {'placements-prices': 'placement', 'spectral-flatness': 'tripod', valuations: 'smith', 'spectral-height-def': 'two-layer'};
+    for (const [id, live] of Object.entries(where)) {
+      const html = articlePageHTML(model, d, id).html;
+      assert.equal((html.match(/data-live="/g) || []).length, 1, `${lang}/${id}: one interactive figure`);
+      assert.ok(html.includes(`data-live="${live}"`) && html.includes('<svg viewBox='), `${lang}/${id}: static SVG`);
+    }
+    const pp = articlePageHTML(model, d, 'placements-prices').html;
+    assert.ok(pp.includes('1.5000') && pp.includes('1.7321') && pp.includes('2.0000'));
+    const sf = articlePageHTML(model, d, 'spectral-flatness').html;
+    assert.ok(sf.includes('2.6667 (= 8/3)') && sf.includes('2.2500 (= 9/4)'), 'tripod figure states 8/3 and 9/4');
+    assert.ok(articlePageHTML(model, d, 'valuations').html.includes('diag(2, 6, 12)'));
+    assert.ok(articlePageHTML(model, d, 'spectral-height-def').html.includes('2 ln 5 = 3.2189'));
+    const moved = placementDyn([[0, 0], [2, 0], [1, Math.sqrt(3)]]).readout;
+    assert.ok(moved.includes('3.0000') && moved.includes('2.0000') && moved.includes('6.0000'), 'dragging C rescales W and keeps the ratio');
+    const longArm = tripodDyn([1, 1, 2]).readout;
+    assert.ok(longArm.includes(lab.tripodQuantities([1, 1, 2]).dStar.toFixed(4)) && !longArm.includes('8/3'));
+    assert.ok(smithDyn([[1, 0], [0, 8]], 1).table.includes(Math.log(16 / 9).toFixed(4)));
+    assert.ok(twoLayerDyn(5, 3, 3).readout.includes(lab.twoLayer(5, 3, 3).ratio.toFixed(4)) && twoLayerDyn(5, 3, 3).readout.includes('✗'));
+    assert.ok(twoLayerDyn(5, 5, 2).readout.includes('5 ln 5'), 'p | m restores the layer');
+  });
+});

@@ -3,6 +3,7 @@
 // or read from structured data (content/audits.json). All colors use CSS tokens for light & dark themes.
 import {escapeHTML as e} from './lib.js';
 import {isEn, tr} from './i18n.js';
+import {LIVE_FIGURES} from './live-figures.js';
 import {meanWidth2D, tripodRatio, smithAdelic, twoLayer, rectangularExponent, twoErrorBound, softW} from './lab-core.js';
 
 export const FIGURE_TRIANGLE = [[0, 0], [1, 0], [0.5, Math.sqrt(3) / 2]];
@@ -772,6 +773,7 @@ export const KNOWN_FIGURES = new Set([
   'fig-four-families',
   'fig-fermat-signatures',
   'fig-audit-dashboard',
+  ...Object.keys(LIVE_FIGURES),
 ]);
 
 export function figureHTML(id, data) {
@@ -785,7 +787,7 @@ export function figureHTML(id, data) {
     case 'fig-four-families': return figFourFamilies();
     case 'fig-fermat-signatures': return figFermatSignatures();
     case 'fig-audit-dashboard': return figAuditDashboard(data);
-    default: return '';
+    default: return LIVE_FIGURES[id]?.() ?? '';
   }
 }
 

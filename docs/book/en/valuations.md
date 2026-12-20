@@ -120,6 +120,10 @@ $$\sum_p L_p(\lambda)\le \lambda \ln ‖T‖_F.$$
 
 *Proof.* By Corollary 4.4, $d_1\cdots d_q=Δ_q(T)$. Pick a nonzero minor of order $q$; it is a nonzero multiple of $Δ_q(T)$, so its absolute value is at least $d_1\cdots d_q$. By Theorem 4.6 its absolute value is at most the product of the Euclidean lengths of the chosen $q$ rows (restricted to the chosen columns); each is at most $‖T‖_F$, so the minor is at most $‖T‖_F^q$. Then Proposition 5.5 gives $\sum_p L_p(\lambda)\le(\lambda/q)\cdot q\ln‖T‖_F$. ∎
 
+```figure
+fig-smith-ranks
+```
+
 **Remark 5.7.** Integer invertible transformations do not preserve the Frobenius norm in general, so the right side of Proposition 5.6 uses the norm of the original matrix. When matrices are replaced by higher-order tensors, flattening loses the constraint that the legs must be operated on separately; the simultaneous adelic comparison theorem of Chapter 14 treats general placed tensors.
 
 ## Exercises

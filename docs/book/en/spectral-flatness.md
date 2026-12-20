@@ -76,6 +76,10 @@ So over an algebraically closed field Proposition 4.1 gives $D\ge8/3$, which is 
 
 *Proof.* The three reciprocals sum to $3/\lambda$, whose reciprocal is $\lambda/3$; substituting into the definition gives the first two formulas. For $a=(1,1,L)$ the reciprocals sum to $2+L^{-1}$, whose reciprocal tends to $1/2$ as $L\to\infty$, so $D^*-L=2-(2+L^{-1})^{-1}\to3/2$. ∎
 
+```figure
+fig-tripod-rate
+```
+
 **Proposition 4.3 (critical shared-label rate).** (a) If $\omega\le9/4$, then every price on the unit-arm tripod satisfies $D\ge8/3$. (b) If $\omega<9/4$, there is no price on the unit-arm tripod with shared-label rate $D=8/3$.
 
 *Proof.* (a) By Corollary 4.3 of [Placements and prices](#/read/placements-prices), $D\ge6/\omega\ge6/(9/4)=8/3$. (b) A price with $D=8/3$ would give $\omega\ge6/(8/3)=9/4$ by Proposition 3.4, contradicting the hypothesis. ∎

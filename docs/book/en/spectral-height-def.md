@@ -96,6 +96,10 @@ $$b_T(c,d)=d-\frac{(\sqrt{T d_{+}}-\sqrt{2c-d})_{+}^2}{T-1}.$$
 
 **Example 4.6.** Take $p=5$ and $m=3$. By Proposition 2.5, $(c,d)=(3,2)\ln 5$. For $T=2$, $Td=2c-d=4\ln 5$, the squared term vanishes and $b_2=d=2\ln 5$. For $T=3$ the squared term is $(\sqrt{6}-2)^2\ln 5$; dividing by $T-1=2$, the loss is $(\sqrt{6}-2)^2\ln 5/2$. The multiplicity can be changed in the [lab](#/lab?preset=spectral-height).
 
+```figure
+fig-two-layer-calc
+```
+
 ## Exercises
 
 > Check: At an unramified place with $p=3$ and $t_v=3^3u$, what are $c_v$ and $d_v$? How does this differ from $p=2$ and $t_v=2^3u$?

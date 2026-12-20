@@ -3,6 +3,7 @@ import {escapeHTML as e, inlineHTML, parseRoute, routeURL, searchMatch} from './
 import {isEn, tr, applyLang, setLang, localizedData} from './i18n.js';
 import {bookModel, frame, homeHTML, learnHTML, contentsHTML, algorithmsIndexHTML, algorithmPageHTML, articlePageHTML} from './book.js';
 import {paintPrimeDepth} from './diagrams.js';
+import {bindLiveFigures} from './live-figures.js';
 import {paperMatches, paperPreview, papersHTML} from './papers.js';
 import {labPageHTML, bindLab} from './lab.js';
 
@@ -124,6 +125,7 @@ function render() {
     input.addEventListener('input', () => paintPrimeDepth(box, Number(input.value)));
     paintPrimeDepth(box, Number(input.value));
   });
+  bindLiveFigures(main);
   bindLab(main);
   const sec = params.get('section');
   const anchor = sec || (path.startsWith('/part/') ? `part-${path.split('/')[2]}` : '');

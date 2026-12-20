@@ -210,3 +210,167 @@ export function parseIntegers(text) {
     return n;
   });
 }
+
+// ---------------------------------------------------------------------------
+// Interactive chapter figures (placements-prices, spectral-flatness, valuations, spectral-height-def).
+// ---------------------------------------------------------------------------
+
+/**
+ * Shortest tree joining three planar points, auxiliary points allowed (the Fermat–Torricelli tree).
+ * If some angle of the triangle is at least 120 degrees (or points coincide / are collinear), the hub is that vertex
+ * and the length is the sum of the two sides meeting there; otherwise the hub is the Fermat point, built as the
+ * intersection of the lines joining each vertex to the apex of the outward equilateral triangle on the opposite side.
+ */
+export function steinerTree3(points) {
+  if (!Array.isArray(points) || points.length !== 3) throw new RangeError('Provide exactly three points.');
+  const P = points.map(p => [Number(p[0]), Number(p[1])]);
+  if (P.flat().some(v => !Number.isFinite(v))) throw new RangeError('Points must have finite coordinates.');
+  const side = (i, j) => dist(P[i], P[j]);
+  // Vertex i is a hub if the angle there is >= 120 degrees, i.e. cos <= -1/2, or if it coincides with another point.
+  for (let i = 0; i < 3; i++) {
+    const j = (i + 1) % 3, k = (i + 2) % 3;
+    const u = side(i, j), w = side(i, k), opp = side(j, k);
+    if (u < 1e-12 || w < 1e-12 || (u * u + w * w - opp * opp) / (2 * u * w) <= -0.5 + 1e-12) {
+      return {hub: P[i], hubVertex: i, length: u + w};
+    }
+  }
+  const apex = (i, j, k) => {
+    // Apex of the equilateral triangle on segment P[i]P[j], on the side opposite to P[k].
+    const mx = (P[i][0] + P[j][0]) / 2, my = (P[i][1] + P[j][1]) / 2;
+    const dx = P[j][0] - P[i][0], dy = P[j][1] - P[i][1];
+    const h = Math.sqrt(3) / 2;
+    const c1 = [mx - dy * h, my + dx * h], c2 = [mx + dy * h, my - dx * h];
+    return dist(c1, P[k]) > dist(c2, P[k]) ? c1 : c2;
+  };
+  const e0 = apex(1, 2, 0), e1 = apex(2, 0, 1);
+  // Intersect line P0–e0 with line P1–e1.
+  const d0 = [e0[0] - P[0][0], e0[1] - P[0][1]], d1 = [e1[0] - P[1][0], e1[1] - P[1][1]];
+  const den = d0[0] * d1[1] - d0[1] * d1[0];
+  const t = ((P[1][0] - P[0][0]) * d1[1] - (P[1][1] - P[0][1]) * d1[0]) / den;
+  const hub = [P[0][0] + t * d0[0], P[0][1] + t * d0[1]];
+  return {hub, hubVertex: -1, length: P.reduce((acc, p) => acc + dist(p, hub), 0)};
+}
+
+/**
+ * Quantities of a planar three-site placement: wire lengths a = d(A,B), b = d(B,C), c = d(C,A) (Definition 4.1 of
+ * placements-prices), the bounds diam(S) <= delta(S) <= shortest tree (Proposition 3.3), the planar mean width
+ * W(S) = half the hull perimeter (metric-geometry Propositions 4.4–4.5) and the ratio (a+b+c)/W (Proposition 4.2).
+ */
+export function placementQuantities(points) {
+  const tree = steinerTree3(points);
+  const [A, B, C] = points;
+  const wires = [dist(A, B), dist(B, C), dist(C, A)];
+  const perimeter = wires[0] + wires[1] + wires[2];
+  const {meanWidth} = meanWidth2D(points);
+  return {wires, perimeter, diam: Math.max(...wires), treeLength: tree.length, hub: tree.hub, hubVertex: tree.hubVertex, meanWidth, ratio: meanWidth > 0 ? perimeter / meanWidth : NaN};
+}
+
+/**
+ * Tripod configuration with arms alpha, beta, gamma >= 0 (spectral-flatness Definition 3.1): wires, perimeter, the range
+ * max(wires) <= D <= alpha+beta+gamma (Proposition 3.3), D* = sum - (sum of reciprocals)^{-1} with the reciprocal term
+ * taken as zero when an arm is zero (Proposition 4.1), and the bound 2(alpha+beta+gamma)/D of Proposition 3.4 at D = D*.
+ */
+export function tripodQuantities(arms) {
+  if (!Array.isArray(arms) || arms.length !== 3) throw new RangeError('Provide three arm lengths.');
+  const a = arms.map(Number);
+  if (a.some(x => !Number.isFinite(x) || x < 0)) throw new RangeError('Arm lengths must be finite and nonnegative.');
+  const [al, be, ga] = a;
+  const wires = [al + be, be + ga, ga + al];
+  const sum = al + be + ga;
+  const perimeter = 2 * sum;
+  const harmonicTerm = a.some(x => x === 0) ? 0 : 1 / (1 / al + 1 / be + 1 / ga);
+  const dStar = sum - harmonicTerm;
+  return {arms: a, wires, perimeter, lower: Math.max(...wires), upper: sum, dStar, ratioAtDStar: dStar > 0 ? perimeter / dStar : NaN, ratioAtUpper: sum > 0 ? perimeter / sum : NaN};
+}
+
+const gcdInt = (a, b) => { let x = Math.abs(a), y = Math.abs(b); while (y) [x, y] = [y, x % y]; return x; };
+
+/** Exact integer determinant by fraction-free (Bareiss) elimination. */
+function detInt(M) {
+  const n = M.length;
+  const A = M.map(r => r.slice());
+  let sign = 1, prev = 1;
+  for (let k = 0; k < n - 1; k++) {
+    if (A[k][k] === 0) {
+      const s = A.findIndex((r, i) => i > k && r[k] !== 0);
+      if (s < 0) return 0;
+      [A[k], A[s]] = [A[s], A[k]];
+      sign = -sign;
+    }
+    for (let i = k + 1; i < n; i++) {
+      for (let j = k + 1; j < n; j++) A[i][j] = (A[i][j] * A[k][k] - A[i][k] * A[k][j]) / prev;
+    }
+    prev = A[k][k];
+  }
+  return sign * A[n - 1][n - 1];
+}
+
+function combinations(n, k) {
+  const out = [];
+  const rec = (start, acc) => {
+    if (acc.length === k) { out.push(acc.slice()); return; }
+    for (let i = start; i < n; i++) { acc.push(i); rec(i + 1, acc); acc.pop(); }
+  };
+  rec(0, []);
+  return out;
+}
+
+function checkIntMatrix(matrix) {
+  if (!Array.isArray(matrix) || !matrix.length || !Array.isArray(matrix[0]) || !matrix[0].length) throw new RangeError('Provide a nonempty integer matrix.');
+  const cols = matrix[0].length;
+  if (matrix.length > 4 || cols > 4) throw new RangeError('Matrices up to 4 x 4 only.');
+  for (const row of matrix) {
+    if (!Array.isArray(row) || row.length !== cols) throw new RangeError('All rows must have the same length.');
+    for (const x of row) if (!Number.isSafeInteger(x) || Math.abs(x) > 1000) throw new RangeError('Entries must be integers of absolute value at most 1000.');
+  }
+  return cols;
+}
+
+/**
+ * Smith normal form of a small integer matrix through determinantal divisors (valuations Definition 4.2 and
+ * Corollary 4.4): Delta_j = gcd of the j x j minors, d_j = Delta_j / Delta_{j-1}; the rank q is the last j with Delta_j != 0.
+ */
+export function smithNormalForm(matrix) {
+  const cols = checkIntMatrix(matrix);
+  const rows = matrix.length;
+  const divisors = [];
+  for (let j = 1; j <= Math.min(rows, cols); j++) {
+    let g = 0;
+    for (const R of combinations(rows, j)) for (const C of combinations(cols, j)) g = gcdInt(g, detInt(R.map(r => C.map(c => matrix[r][c]))));
+    if (g === 0) break;
+    divisors.push(g);
+  }
+  const factors = divisors.map((D, i) => D / (i ? divisors[i - 1] : 1));
+  return {rows, cols, rank: divisors.length, divisors, factors};
+}
+
+/** Rank of an integer matrix modulo a prime p, by Gaussian elimination over F_p. */
+export function rankModP(matrix, p) {
+  checkIntMatrix(matrix);
+  if (!isPrime(p)) throw new RangeError('p must be prime.');
+  const mod = x => ((x % p) + p) % p;
+  const A = matrix.map(r => r.map(mod));
+  const inv = x => { for (let y = 1; y < p; y++) if ((x * y) % p === 1) return y; return 0; };
+  let rank = 0;
+  for (let c = 0; c < A[0].length && rank < A.length; c++) {
+    const s = A.findIndex((r, i) => i >= rank && r[c] !== 0);
+    if (s < 0) continue;
+    [A[rank], A[s]] = [A[s], A[rank]];
+    const iv = inv(A[rank][c]);
+    A[rank] = A[rank].map(x => (x * iv) % p);
+    for (let i = 0; i < A.length; i++) {
+      if (i !== rank && A[i][c]) { const f = A[i][c]; A[i] = A[i].map((x, j) => mod(x - f * A[rank][j])); }
+    }
+    rank++;
+  }
+  return rank;
+}
+
+/** Frobenius norm sqrt(sum of squared entries). */
+export const frobeniusNorm = matrix => Math.hypot(...matrix.flat());
+
+/** Second-order single-frequency gain I_2(x) = min{x, d, 2c - x} (spectral-height-def Definition 4.1). */
+export function gainI2(x, c, d) {
+  if (!(c >= 0) || d > c + 1e-12) throw new RangeError('Require c >= 0 and d <= c.');
+  return Math.min(x, d, 2 * c - x);
+}

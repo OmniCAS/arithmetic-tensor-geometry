@@ -281,6 +281,49 @@
   .depth-figure label, .depth-bars > div { font-size:12px; grid-template-columns: 6.5em minmax(50px,1fr) 7.5em; gap:6px; }
 }
 
+/* Interactive figures inside chapters (web/live-figures.js). */
+.live-fig svg { max-width: 600px; margin: 0 auto; }
+.live-fig .live-hit { fill: var(--accent); fill-opacity: 0; }
+.live-fig .live-ring { fill: none; stroke: transparent; stroke-width: 2.5; }
+.live-fig [data-handle] { cursor: grab; touch-action: none; outline: none; }
+.live-fig [data-handle].is-dragging { cursor: grabbing; }
+.live-fig [data-handle]:focus-visible .live-ring, .live-fig [data-handle].is-dragging .live-ring { stroke: var(--accent-2); }
+.live-fig .live-tree { stroke: var(--accent-2); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.live-fig .live-hub { fill: var(--accent-2); }
+.live-fig .live-arm { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.live-fig .live-track { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 2 4; }
+.live-fig .live-mark { stroke: var(--accent-2); stroke-width: 2.5; }
+.live-fig .live-graph { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
+.live-fig .live-window { fill: var(--accent-soft); fill-opacity: 0.75; stroke: var(--accent); stroke-dasharray: 4 3; }
+.live-fig .live-window-bad { fill: var(--accent-2-soft); fill-opacity: 0.85; stroke: var(--accent-2); stroke-dasharray: 4 3; }
+.live-fig .live-sub { font-size: 9px; }
+.live-fig .live-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 18px; margin: 10px 0 0; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.live-fig .live-readout > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--line); min-width: 0; }
+.live-fig .live-readout dt { color: var(--text); min-width: 0; }
+.live-fig .live-readout dd { margin: 0; text-align: right; white-space: nowrap; color: var(--accent); font-weight: 600; }
+.live-fig .live-ref { display: block; color: var(--muted); font-size: 11.5px; }
+.live-fig .live-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 10px; font-size: 14px; }
+.live-fig .live-controls + dl, .live-fig svg + .live-controls { margin-top: 10px; }
+.live-fig .live-controls label { display: inline-flex; gap: 6px; align-items: center; font-variant-numeric: tabular-nums; }
+.live-fig .live-controls input[type=range], .smith-lambda input { accent-color: var(--accent); width: 120px; }
+.live-fig output { min-width: 2.6em; display: inline-block; }
+.live-fig select, .smith-grid input { font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
+.live-fig .live-hint { color: var(--muted); font-size: 12.5px; margin: 6px 0; }
+.live-fig .live-table { display: table; table-layout: fixed; width: 100%; border-collapse: collapse; margin: 10px 0 0; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.live-fig .live-table th, .live-fig .live-table td { min-width: 0; overflow-wrap: break-word; padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.live-fig .live-table th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.live-fig .live-table th:first-child, .live-fig .live-table td:first-child { text-align: left; }
+.smith-input { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.smith-t { font-family: var(--serif); font-style: italic; }
+.smith-grid { display: grid; gap: 4px; padding: 4px 8px; border-left: 2px solid var(--edge); border-right: 2px solid var(--edge); border-radius: 4px; }
+.smith-grid input { width: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.smith-lambda { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+@media(max-width:600px) {
+  .live-fig .live-readout { grid-template-columns: minmax(0, 1fr); font-size: 12.5px; }
+  .live-fig .live-table { font-size: 12px; }
+  .smith-grid input { width: 3.6em; }
+}
+
 .home-statement { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(255px,1fr); align-items:center; gap:30px; padding:20px 26px; }
 .home-statement p + p { margin-top:14px; }
 .hero-bits { font-family:var(--sans); border-radius:8px; }
