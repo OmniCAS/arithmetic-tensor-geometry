@@ -36,6 +36,8 @@ The value $\widetilde R(T)$ is the asymptotic rank of $T$.
 
 This is a classical result (Bini 1980; Strassen 1987) and is not proved here. The point of the proof is that a degeneration can be written as a polynomial approximation, and the order of approximation only costs a factor of polynomial size, which disappears after taking $n$th roots. The second statement follows from Proposition 3.7 of Chapter 1 and Proposition 1.6 of this chapter.
 
+**Example 1.8.** Take $|S|=3$. By Lemma 4.3 of Chapter 1, $D_S(2)^{\otimes n}\simeq D_S(2^n)$ and $D_S(3)^{\otimes n}\simeq D_S(3^n)$. On each site take the projection that keeps the first $2^n$ basis vectors and sends the others to 0; this gives $D_S(2^n)≼ D_S(3^n)$. So $D_S(2)≲ D_S(3)$, and one may take $f=0$. Conversely, if $D_S(3)^{\otimes n}≼ D_S(2)^{\otimes(n+f(n))}$, then by Lemma 5.2 of Chapter 1 the first flattening rank gives $3^n\le2^{n+f(n)}$, that is, $f(n)\ge(\log_2 3-1)n\approx0.585n$, contradicting $f(n)/n\to0$. So $D_S(3)$ is not an asymptotic restriction of $D_S(2)$.
+
 ## Spectral points
 
 This section defines spectral points and proves that each spectral point bounds asymptotic rank from below and asymptotic subrank from above.
@@ -65,6 +67,8 @@ Hence $\widetilde Q(T)\le F(T)\le \widetilde R(T)$.
 
 *Proof.* By conditions 1 and 3, $F(T)^n\le F(T')^{n+f(n)}$. If $F(T')=0$ then $F(T)=0$. Otherwise take $n$th roots; since $F(T')^{f(n)/n}\to1$ we get $F(T)\le F(T')$. ∎
 
+**Example 2.5.** Let $|S|=3$ and $T=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_0$. Its flattening ranks are $r_1(T)=r_2(T)=2$ and $r_3(T)=1$, and $R(T)=2$ (second exercise of Chapter 1). By Lemma 5.2 of Chapter 1, $r_3(T^{\otimes k})=1$, so $Q(T^{\otimes k})\le1$ by Proposition 5.3 of Chapter 1; together with Lemma 1.4, $\widetilde Q(T)=1$. Also $2^k=r_1(T^{\otimes k})\le R(T^{\otimes k})\le R(T)^k=2^k$, so $\widetilde R(T)=2$. Proposition 2.3 therefore gives $1\le F(T)\le2$ for every spectral point $F$. The flattening ranks $r_1$ and $r_3$ are spectral points (Proposition 5.1) and take the values $2$ and $1$ on $T$, so both ends are attained.
+
 ## The Strassen duality theorem
 
 This section states the converses of Propositions 2.3 and 2.4.
@@ -81,6 +85,8 @@ This is Strassen's theorem of 1988 (*J. Reine Angew. Math.* 384); it holds over 
 *Proof.* By part 2 of Theorem 3.1. ∎
 
 **Remark 3.3.** The part on Euclidean tensor geometry works along the first sentence of Corollary 3.2: it constructs spectral points from metric geometry; see Chapter 8.
+
+**Example 3.4.** For the tensor $T$ of Example 2.5, part 2 of Theorem 3.1 says $\max_{F\inΔ_S}F(T)=\widetilde R(T)=2$ and $\min_{F\inΔ_S}F(T)=\widetilde Q(T)=1$. By Example 2.5 the maximum is attained by $r_1$ (or $r_2$) and the minimum by $r_3$. For $D_S(r)$, Lemma 2.2 says every spectral point takes the value $r$, so the maximum and the minimum coincide, in agreement with $\widetilde Q(D_S(r))=\widetilde R(D_S(r))=r$ from the fourth exercise of this chapter.
 
 ## The matrix multiplication tensor and the exponent ω
 
@@ -179,3 +185,19 @@ This is a theorem of [Christandl, Vrana and Zuiddam](https://arxiv.org/abs/1709.
 > Check: Use Proposition 2.3 to show $\widetilde Q(D_S(r))=\widetilde R(D_S(r))=r$.
 
 > Solution: $D_S(r)^{\otimes k}\simeq D_S(r^k)$, whose subrank and rank are both $r^k$; after $k$th roots both are $r$. Every spectral point also takes the value $r$ on $D_S(r)$, in agreement with Lemma 2.2.
+
+> Check: Find the three flattening ranks, the rank, the asymptotic rank and the asymptotic subrank of $M_{1,1,n}$.
+
+> Solution: $M_{1,1,n}=\sum_{k=1}^n e_{11}\otimes e_{1k}\otimes e_{k1}$, and the three factors have dimensions $1,n,n$. So $r_1=1$ and $r_2=r_3=n$. The $n$-term expression gives $R\le n$, and Proposition 5.3 of Chapter 1 gives $R\ge r_2=n$, so $R(M_{1,1,n})=n$. By Proposition 4.2, $M_{1,1,n}^{\otimes k}\simeq M_{1,1,n^k}$, of rank $n^k$, so $\widetilde R=n$. Also $Q(M_{1,1,n}^{\otimes k})\le r_1=1$, so $\widetilde Q=1$.
+
+> Check: Use Example 4.3, Proposition 4.2 and Proposition 4.7 to bound $R(M_4)$ from above and below.
+
+> Solution: $M_4\simeq M_2\otimes M_2$, so by Proposition 4.4 of Chapter 1, $R(M_4)\le7^2=49$, fewer than the $4^3=64$ multiplications of the definition. By Proposition 4.7, $r_1(M_4)=16$, and by Proposition 5.3 of Chapter 1, $R(M_4)\ge r_1(M_4)$. So $16\le R(M_4)\le49$.
+
+> Check: Run the proof of Lemma 1.1 on the sequence $a_k=\lceil k/2\rceil$, with block lengths $m=2$ and $m=3$.
+
+> Solution: $a_{k+l}\le a_k+a_l$ holds. For $m=2$: $a_2=1$ and $c_2=a_1=1$, so $a_k\le a+1$ for $k=2a+b$; dividing by $k$, the upper limit is at most $1/2$. For $m=3$: $a_3=2$ and $c_3=\max(a_1,a_2)=1$, so $a_k\le2a+1$ and the upper limit is at most $2/3$. The infimum is $1/2$ (attained at even $k$), so the limit is $1/2$, and block length $m=2$ already gives the best bound.
+
+> Check: Proposition 2.4 requires $f(n)/n\to0$. Without this condition, take $T=D_S(3)$, $T'=D_S(2)$ and $f(n)=n$. Does the conclusion still hold?
+
+> Solution: Since $3^n\le4^n$, a projection gives $D_S(3)^{\otimes n}≼ D_S(2)^{\otimes 2n}$. But every spectral point has $F(D_S(3))=3>2=F(D_S(2))$, so the conclusion fails. In the proof $F(T')^{f(n)/n}=2$ does not tend to $1$, and taking $n$th roots only gives $F(T)\le F(T')^2=4$.

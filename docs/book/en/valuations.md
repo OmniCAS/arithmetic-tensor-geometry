@@ -20,6 +20,8 @@ This section defines absolute values on a field and their equivalence classes, t
 
 This is a classical result (Ostrowski 1916) and is not proved here. Hence the places of $\mathbb{Q}$ correspond to the set $\{\infty\}\cup\{\text{primes}\}$; $\infty$ is the infinite place and the others are finite places.
 
+**Example 1.6.** $40=2^3\cdot5$, so $v_2(40)=3$, $|40|_2=1/8$, $|40|_5=1/5$, $|40|_3=1$ and $|40|_\infty=40$. The ultrametric inequality can be strict: $|8|_2=|24|_2=1/8$, while $|8+24|_2=|32|_2=1/32$. The usual absolute value is archimedean: $|1+1|_\infty=2>\max(|1|_\infty,|1|_\infty)=1$.
+
 ## p-adic valuations and the product formula
 
 This section defines the $p$-adic field and general additive valuations, and proves the product formula over the rationals.
@@ -64,13 +66,21 @@ $$\sum_{v\nmid \infty} n_v(-\ln |a|_v)=\sum_{v\mid \infty} n_v\ln |a|_v.$$
 
 **Remark 3.7.** Theorem 3.3 is equivalent to $‖a‖=1$ for $a\in K^\times$. Hence $‖\cdot‖$ is defined on $C_K$. Chapter 6 uses $C_K$ to define Hecke characters.
 
+**Example 3.8.** Take $K=\mathbb{Q}(i)$ and $a=1+2i$, with norm $a\bar{a}=5$. $K$ has a single infinite place, which is complex, with $n_v=2/2=1$ and $|a|_v=\sqrt{5}$. The prime $5=(1+2i)(1-2i)$ splits in $K$ into the two prime ideals $(1+2i)$ and $(1-2i)$, which are distinct and have ramification index and residue degree 1; the corresponding places $v,v'$ have $K_v=\mathbb{Q}_5$ and $n_v=n_{v'}=1/2$. By Remark 3.2, $\nu_v(a)=\ln 5$; since $(1-2i)/(1+2i)=(-3-4i)/5$ is not an algebraic integer, $a$ is not divisible by $1-2i$ and $\nu_{v'}(a)=0$. As $a$ has norm 5, it is a unit at all other finite places. Hence
+
+$$\sum_v n_v\ln|a|_v=1\cdot \ln \sqrt{5}+\frac{1}{2}(-\ln 5)+\frac{1}{2}\cdot0=0,$$
+
+in agreement with Theorem 3.3; both sides of Proposition 3.4 equal $\frac{1}{2}\ln 5$.
+
 ## The Smith normal form and determinantal divisors
 
 This section states the Smith normal form of an integer matrix and proves its uniqueness by determinantal divisors.
 
 **Theorem 4.1 (Smith normal form).** Let $T$ be an integer matrix of rank $q$. There are integer matrices $U,V$ of determinant $\pm1$ such that $UTV$ is diagonal, its first $q$ diagonal entries $d_1,\ldots,d_q$ are positive integers with $d_1\mid d_2\mid \cdots \mid d_q$, and all other entries vanish. $d_1,\ldots,d_q$ are the nonzero Smith invariant factors of $T$.
 
-Existence is a classical result (Smith 1861), obtained by elementary row and column operations over the integers, and is not proved here. Uniqueness follows from Corollary 4.4 below.
+Existence is a classical result (Smith 1861); a proof follows. Uniqueness follows from Corollary 4.4 below.
+
+*Proof (existence).* Elementary row and column operations over the integers (swapping two rows or columns; adding an integer multiple of one row or column to another; multiplying a row or column by $-1$) are left or right multiplications by integer matrices of determinant $\pm1$. Call a matrix obtained from $T$ by a sequence of such operations equivalent to $T$. We induct on the sum of the numbers of rows and columns; there is nothing to prove for $T=0$. Let $T\ne0$. Among the nonzero entries of all matrices equivalent to $T$ choose one of least absolute value $a$, move it to position $(1,1)$ and, if necessary, multiply by $-1$ so that this position equals $a$. (i) $a$ divides every entry of the first row: otherwise write $t_{1j}=ka+r$ with $0<r<a$ and add $-k$ times the first column to column $j$; position $(1,j)$ becomes $r$, contradicting the minimality of $a$. The same holds for the first column. Column and row operations then clear the rest of the first row and the first column, leaving $a$ at $(1,1)$. (ii) $a$ divides every other entry $t_{ij}$: otherwise add row $i$ to the first row, which then contains an entry not divisible by $a$, contradicting (i). (iii) Apply the induction hypothesis to the submatrix obtained by deleting the first row and column, using operations that involve only rows and columns from the second on. The entries of the submatrix are multiples of $a$ and remain so under integer operations, so all its diagonal entries are divisible by $a$. Putting $d_1=a$ gives a diagonal form with $d_1\mid d_2\mid \cdots$. Invertible integer operations do not change the rank, so there are exactly $q$ nonzero diagonal entries. ∎
 
 **Definition 4.2 (determinantal divisor).** For $1\le j\le q$, the greatest common divisor of all minors of order $j$ of $T$ is written $Δ_j(T)$, and $Δ_0(T)=1$.
 
@@ -86,7 +96,7 @@ Existence is a classical result (Smith 1861), obtained by elementary row and col
 
 **Theorem 4.6 (Hadamard's inequality).** The absolute value of the determinant of a real square matrix is at most the product of the Euclidean lengths of its rows.
 
-This is a classical result and is not proved here.
+*Proof.* Let the rows of the real square matrix $A$ be $a_1,\dots,a_n$. If they are linearly dependent, $\det A=0$. Otherwise apply Gram–Schmidt: let $b_i$ be the projection of $a_i$ onto the orthogonal complement of the span of $a_1,\dots,a_{i-1}$. Then $a_i=b_i+\sum_{j<i}c_{ij}b_j$ and $b_1,\dots,b_n$ are pairwise orthogonal. Hence $A=CB$, where $C$ is lower triangular with diagonal entries 1 and $B$ has rows $b_i$, so $\det A=\det B$. Moreover $BB^{\mathrm{T}}=\mathrm{diag}(‖b_1‖^2,\dots,‖b_n‖^2)$, so $|\det B|=\prod_i‖b_i‖$. By Pythagoras, $‖b_i‖\le‖a_i‖$. ∎
 
 ## Ranks of integer matrices at each prime
 
@@ -143,3 +153,19 @@ fig-smith-ranks
 > Check: Verify Proposition 2.3 place by place for $x=12/5$.
 
 > Solution: $|x|_\infty=12/5$, $|x|_2=1/4$, $|x|_3=1/3$, $|x|_5=5$, and all others are $1$. The product is $(12/5)\cdot(1/4)\cdot(1/3)\cdot5=1$.
+
+> Check: Show that if $|\cdot|$ is non-archimedean and $|x|\ne|y|$, then $|x+y|=\max(|x|,|y|)$. Test it with $p=2$ and $(x,y)=(12,2)$, $(12,20)$.
+
+> Solution: From $|-1|^2=|1|=1$ we get $|-x|=|x|$. Suppose $|x|<|y|$. Then $|y|=|(x+y)-x|\le \max(|x+y|,|x|)$; if the maximum were $|x|$ we would get $|y|\le|x|$, a contradiction, so $|y|\le|x+y|$. Also $|x+y|\le|y|$, so they are equal. $|12|_2=1/4$, $|2|_2=1/2$, $|14|_2=1/2$: equality. For $|12|_2=|20|_2=1/4$ the hypothesis fails, and $|32|_2=1/32$ is strictly smaller.
+
+> Check: Follow the steps of the existence proof of Theorem 4.1 to bring the matrix with rows $(2,4)$ and $(6,8)$ to Smith form, and compare with Example 4.5.
+
+> Solution: The nonzero entry of least absolute value is the $2$ at $(1,1)$. Since $2\mid4$, add $-2$ times the first column to the second; the rows become $(2,0)$ and $(6,-4)$. Since $2\mid6$, add $-3$ times the first row to the second, giving $(0,-4)$. Multiplying the second row by $-1$ gives $\mathrm{diag}(2,4)$. Since $2\mid4$, this agrees with the factors $2,4$ computed from determinantal divisors in Example 4.5.
+
+> Check: For $T=\mathrm{diag}(2,3)$ compute the Smith factors and $\sum_p L_p(1)$, and compare with the bounds of Propositions 5.5 and 5.6.
+
+> Solution: $Δ_1=\gcd(2,3)=1$ and $Δ_2=6$, so the Smith factors are $1,6$. $L_2(1)=\ln 2-\ln(1+\frac{1}{2})=\ln \frac{4}{3}$ and $L_3(1)=\ln 2-\ln(1+\frac{1}{3})=\ln \frac{3}{2}$, with sum $\ln 2\approx0.693$. The bound of Proposition 5.5 is $\frac{1}{2}\ln 6\approx0.896$; with $‖T‖_F=\sqrt{13}$ the bound of Proposition 5.6 is $\frac{1}{2}\ln 13\approx1.282$.
+
+> Check: The proof of Proposition 5.1 uses that $U,V$ have determinant $\pm1$. If $U$ is only required to be invertible over the rationals, does the conclusion still hold?
+
+> Solution: No. Take $U=\mathrm{diag}(1,2)$, invertible over $\mathbb{Q}$ with determinant $2$. The identity matrix $I$ has rank $2$ modulo $2$, while $UI=\mathrm{diag}(1,2)$ has rank $1$ modulo $2$. The reason is that $U$ is not invertible modulo $2$.

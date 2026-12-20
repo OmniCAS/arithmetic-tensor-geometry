@@ -10,13 +10,15 @@ This section defines algebraic numbers, algebraic independence and transcendence
 
 **Lemma 1.2.** If $K=k(x_1,\dots,x_m)$, then $\operatorname{trdeg}_kK\le m$, with equality if and only if $x_1,\dots,x_m$ are algebraically independent over $k$.
 
-This is a standard fact of field theory: every generating tuple contains a transcendence basis, and all transcendence bases have the same number of elements.
+This is a standard fact of field theory: every generating tuple contains a transcendence basis, and all transcendence bases have the same number of elements. For a proof see Lang, *Algebra*, Chapter VIII, §1.
 
 **Proposition 1.3.** $L$ and $T$ are linearly independent over $\mathbb{Q}$.
 
 *Proof.* Suppose $mL+nT=0$ with $m,n\in \mathbb{Q}$. $L$ is a nonzero real number and $T$ a nonzero purely imaginary number. Taking real parts gives $mL=0$, so $m=0$; taking imaginary parts gives $n\cdot 2\pi=0$, so $n=0$. ∎
 
 **Remark 1.4.** Linear independence is much weaker than algebraic independence. For example, $L$ is transcendental (Corollary 2.5), so $L$ and $L^2$ are linearly independent over $\mathbb{Q}$, yet they satisfy the nonzero polynomial relation $X^2-Y=0$.
+
+**Example 1.5.** Let $t$ be an indeterminate and $K=\mathbb{Q}(t)$ the field of rational functions. $t$ satisfies no nonzero polynomial with rational coefficients, so by Lemma 1.2 (with $m=1$), $\operatorname{trdeg}_{\mathbb{Q}}K=1$. The tuple $(t,t^2+1)$ also generates $K$, but the polynomial $P(X,Y)=Y-X^2-1$ satisfies $P(t,t^2+1)=0$, so these two elements are not algebraically independent, and Lemma 1.2 (with $m=2$) gives $\operatorname{trdeg}_{\mathbb{Q}}K<2$, consistent with the value 1 above. Also $\sqrt{2}$ is a root of $X^2-2$, so $\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(\sqrt{2})=0$.
 
 ## Classical transcendence theorems
 
@@ -63,6 +65,8 @@ that is, $L$ and $T$ are algebraically independent over $\mathbb{Q}$.
 *Proof.* Take $z=(L,T)$. By Proposition 1.3, $r(z)=2$. The exponentials are $e^L=2$ and $e^T=1$, both rational, so $\mathbb{Q}(z,e^z)=\mathbb{Q}(L,T)$. By Conjecture 2.8 its transcendence degree is at least 2; by Lemma 1.2 it is at most 2. ∎
 
 **Remark 2.10.** A single polynomial such as $L^2+LT+3T^2=0$ can be excluded by direct computation. Under Conjecture 2.8, Proposition 2.9 excludes all nonzero polynomial relations with rational coefficients at once. Chapter 18 returns to algebraic relations between $L$ and $T$.
+
+**Example 2.11.** We exclude $L^2+LT+3T^2=0$ as in Remark 2.10. Numerically $L\approx0.693147$ and $T=2\pi i\approx6.283185i$. Then $L^2\approx0.480453$, $LT\approx4.355172i$ and $3T^2=-12\pi^2\approx-118.435253$. The sum has real part about $-117.954800$ and imaginary part about $4.355172$, so it is not zero. Exactly, the imaginary part equals $2\pi L$, which is nonzero since $L\ne0$.
 
 ## Periods and period matrices
 
@@ -121,6 +125,8 @@ $$\gamma \mapsto \gamma+k\delta,\qquad \delta \mapsto \delta,\qquad L\mapsto L+k
 
 **Remark 4.5.** A polynomial relation holding for all $y$ in an open set still holds after continuation along loops, which yields further relations. A relation holding only at the single point $y=2$ is out of reach of the identity theorem. Passing from a numerical relation at one point to relations along a whole orbit needs arithmetic input; see Chapter 18.
 
+**Example 4.6.** Let the endpoint go once around the circle $y=\frac{3}{2}+\frac{1}{2}\exp(2\pi it)$, $0\le t\le1$. This circle starts at $y=2$ and winds once around the point 1 but not around the origin, so $k=0$ by the proof of Corollary 4.4: the path class, $L$ and the period matrix are unchanged, and $\ell(y)$ continued along the circle returns to $L$. If instead the endpoint goes once around $y=2\exp(-2\pi it)$, then $k=-1$, $L$ becomes $L-T\approx0.693147-6.283185i$, and the rows of the period matrix become $(1,L-T)$ and $(0,T)$.
+
 ## The Hodge filtration
 
 This section defines Hodge structures and mixed Hodge structures, states the Hodge filtration of the example, identifies the corresponding line in Betti coordinates, and checks Griffiths transversality in the two-step case.
@@ -153,6 +159,8 @@ This is classical (Deligne, *Théorie de Hodge II*) and is not proved here.
 
 **Remark 5.7.** General Griffiths transversality requires that differentiation along the flat connection lowers the filtration by at most one step. In this example $F^0$ is the whole space, so this condition by itself excludes no algebraic relation. For the origin of the filtration see the logarithmic complex in [Deligne, *Théorie de Hodge II*, §3.2](https://www.numdam.org/item/PMIHES_1971__40__5_0/).
 
+**Example 5.8.** At $y=2$, $F^1$ is the line $\mathbb{C}\cdot(L,T)\approx \mathbb{C}\cdot(0.693147,6.283185i)$. It contains no nonzero vector of $\mathbb{Q}^2$: if $\lambda(L,T)=(a,b)$ with rational $a,b$ not both zero, then for $b\ne0$ the ratio $L/T=a/b$ would be rational, contradicting Example 2.7; for $b=0$ we get $\lambda T=0$, so $\lambda=0$ and $a=0$, a contradiction. So the Hodge filtration of this example cannot be defined by rational equations in rational Betti coordinates.
+
 ## Exercises
 
 > Check: Would adjoining $\ln 4$ raise the Schanuel lower bound to 3? What about adjoining $\ln 3$ instead?
@@ -170,3 +178,19 @@ This is classical (Deligne, *Théorie de Hodge II*) and is not proved here.
 > Check: What is the determinant of the period matrix after the endpoint has turned $k$ times?
 
 > Solution: The new matrix has rows $(1,L+kT)$ and $(0,T)$, so the determinant is still $T$. Adding $k$ times the second row to the first does not change the determinant, in agreement with $T$ being fixed in Corollary 4.4.
+
+> Check: Compute the inverse of the period matrix $M$ and give the numerical values of its entries.
+
+> Solution: $M$ has rows $(1,L)$ and $(0,T)$, and $M^{-1}$ has rows $(1,-L/T)$ and $(0,1/T)$. Numerically $-L/T=iL/(2\pi)\approx0.110318i$ and $1/T=-i/(2\pi)\approx-0.159155i$. By the comment after Theorem 3.7, this is the matrix of the comparison map $c$ in the chosen bases.
+
+> Check: Following the proof of Proposition 5.3, decide which terms of the form $(u^{-2}+u^{-1}+u)\,du$ qualify.
+
+> Solution: $u^{-2}\,du$ has a pole of order two at 0 and does not qualify. $u\,du=-v^{-3}\,dv$ has a pole of order three at $\infty$ and does not qualify. $u^{-1}\,du=-v^{-1}\,dv$ has at most simple poles at both points and qualifies. So only the term $u^{-1}\,du$ survives, in agreement with Proposition 5.3.
+
+> Check: Theorem 2.3 requires $b$ not to be rational. Without this condition, take $a=4$ and $b=1/2$. Does the conclusion still hold?
+
+> Solution: No. The two values of $4^{1/2}$ are $2$ and $-2$, both algebraic. The proof of Corollary 2.6 deals with exactly this: it first excludes rational $b$ by unique factorization and only then applies Theorem 2.3 to algebraic irrational $b$.
+
+> Check: Theorem 2.1 requires $\alpha_1,\dots,\alpha_n$ to be linearly independent over $\mathbb{Q}$. Without this condition, take $\alpha_1=1$ and $\alpha_2=2$. Does the conclusion still hold?
+
+> Solution: No. $2\alpha_1-\alpha_2=0$, and $e^{\alpha_1}=e$, $e^{\alpha_2}=e^2$ satisfy the nonzero polynomial relation $Y-X^2=0$, so they are not algebraically independent. This is the same situation as $L$ and $L^2$ in Remark 1.4.

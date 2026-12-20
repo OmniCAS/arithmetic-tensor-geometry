@@ -20,6 +20,12 @@ More generally, for a nonempty subset $I$ of $S$ and an integer $q\ge1$ put $D_I
 
 **Remark 1.5.** $D_I(q)$ can be read as the sites of $I$ jointly holding one label $j$ that takes $q$ values. For $|I|=2$ and $q=2$ it is called a binary wire. Later parts place the sites in a metric space and assign prices to these tensors; see Chapter 8.
 
+**Example 1.6 (complex multiplication).** Regard $\mathbb{C}$ as a two-dimensional real vector space with basis $1,i$. Complex multiplication $B(x,y)=xy$ is a real bilinear map $\mathbb{R}^2\times \mathbb{R}^2\to \mathbb{R}^2$. Writing $x=x_0+x_1i$ and $y=y_0+y_1i$, we have $xy=(x_0y_0-x_1y_1)+(x_0y_1+x_1y_0)i$. By Example 1.3, among the eight coefficients of $T_B$ we have $T_{000}=1$, $T_{110}=-1$, $T_{011}=T_{101}=1$, and the other four are 0; the first index refers to the coordinates of $x$, the second to those of $y$, and the third to the real part (0) or imaginary part (1) of the output. Computing by the formula takes four multiplications. Rewriting it as
+
+$$xy=(x_0y_0-x_1y_1)+((x_0+x_1)(y_0+y_1)-x_0y_0-x_1y_1)i$$
+
+uses only the three products $x_0y_0$, $x_1y_1$, $(x_0+x_1)(y_0+y_1)$, and correspondingly writes $T_B$ as a sum of three rank-one tensors. For instance, for $x=1+2i$ and $y=3+4i$ the three products are $3$, $8$, $21$, giving $xy=(3-8)+(21-3-8)i=-5+10i$.
+
 ## Rank and border rank
 
 This section defines rank, shows that it equals the least number of multiplications in a bilinear algorithm, then defines border rank and gives an example where rank and border rank differ.
@@ -78,6 +84,12 @@ By Proposition 3.3, for a general set of sites $S$ the rank is defined as $R(T)=
 
 *Proof.* By Proposition 3.3 the restrictions of $D_r$ are exactly the tensors of rank at most $r$. $T⊴ D_r$ means that $T$ lies in the closure of this set, that is, $R̲(T)\le r$. ∎
 
+**Example 3.8.** The tensor $W$ of Example 2.6 satisfies $W≼ D_3$: let the linear maps $A_1,A_2,A_3:\mathbb{C}^3\to \mathbb{C}^2$ send $(e_1,e_2,e_3)$ to $(e_1,e_0,e_0)$, $(e_0,e_1,e_0)$ and $(e_0,e_0,e_1)$ respectively. Then
+
+$$(A_1\otimes A_2\otimes A_3)D_3=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+e_0\otimes e_0\otimes e_1=W.$$
+
+Also $D_2≼ D_3$: on each factor take the projection that keeps $e_1,e_2$ and sends $e_3$ to 0. By Example 2.6, $R(W)=3$, so $W⋠ D_2$ by Proposition 3.3; but $R̲(W)=2$, so $W⊴ D_2$ by Proposition 3.7. Restriction and degeneration are therefore different preorders.
+
 ## Direct sum and Kronecker product
 
 This section defines the two ways of combining tensors and proves that rank is compatible with them.
@@ -95,6 +107,8 @@ This section defines the two ways of combining tensors and proves that rank is c
 *Proof.* Let $T≼ D_S(r)$ and $T'≼ D_S(s)$. By Lemmas 4.3 and 3.2, $T\oplus T'≼ D_S(r)\oplus T'≼ D_S(r)\oplus D_S(s)\simeq D_S(r+s)$, and likewise for the product. The two statements on subrank reverse the direction of restriction and are proved the same way. ∎
 
 **Remark 4.5.** The inequalities of Proposition 4.4 can be strict. Rank can be strictly submultiplicative under the Kronecker product; this is why the next chapter takes powers of tensors and studies asymptotic rank.
+
+**Example 4.6.** Take $T=W\oplus D_1$, with $W$ from Example 2.6. By Proposition 4.4, $R(T)\le R(W)+R(D_1)=3+1=4$. The first flattening of $T$ is the block diagonal matrix formed by the first flattenings of $W$ and $D_1$, so by Lemma 5.2 and Example 5.4, $r_1(T)=2+1=3$. By Proposition 5.3, $3\le R(T)\le4$. For the Kronecker product, all three flattening ranks of $D_2\otimes W$ equal $2\cdot2=4$; Proposition 4.4 gives $R(D_2\otimes W)\le2\cdot3=6$ and Proposition 5.3 gives $R(D_2\otimes W)\ge4$.
 
 ## Flattenings and flattening rank
 
@@ -127,3 +141,19 @@ This section regards a tensor of order three as a matrix and uses matrix rank to
 > Check: In Example 2.6, why can one not deduce $R(W)=2$ directly from $R̲(W)=2$?
 
 > Solution: Border rank only requires $W$ to be a limit of tensors of rank at most $2$. The two-term expression in the example carries the coefficient $1/\epsilon$; as $\epsilon \to0$ each term diverges, and only their difference converges to $W$.
+
+> Check: What is the rank of $T=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1+e_0\otimes e_1\otimes e_1$?
+
+> Solution: Combining the last two terms, $T=e_0\otimes e_0\otimes e_0+(e_0+e_1)\otimes e_1\otimes e_1$, so $R(T)\le2$. The first flattening sends $e_0^*$ to $e_0\otimes e_0+e_1\otimes e_1$ and $e_1^*$ to $e_1\otimes e_1$; these are linearly independent, so $r_1(T)=2$. By Proposition 5.3, $R(T)\ge2$, hence $R(T)=2$.
+
+> Check: For $T=D_2\otimes S$ with $S=(e_0\otimes e_0+e_1\otimes e_1)\otimes e_0$, find the three flattening ranks and $R(T)$.
+
+> Solution: By the second exercise, the flattening ranks of $S$ are $2,2,1$ and $R(S)=2$. By Lemma 5.2 the flattening ranks of $T$ are $4,4,2$. Proposition 4.4 gives $R(T)\le R(D_2)R(S)=4$, and Proposition 5.3 gives $R(T)\ge r_1(T)=4$. So $R(T)=4$.
+
+> Check: Apply the argument proving $R(W)=3$ in Example 2.6 to the complex multiplication tensor $T_B$ of Example 1.6 and show that $R(T_B)=3$ over the real numbers. Why does the argument fail over the complex numbers?
+
+> Solution: Write $T_B=S_0\otimes e_0+S_1\otimes e_1$ along the output coordinate. From the coefficients in Example 1.6, $S_0$ has rows $(1,0)$ and $(0,-1)$, and $S_1$ has rows $(0,1)$ and $(1,0)$. If $T_B$ were a sum of two real rank-one tensors, then, as in Example 2.6, invertibility of $S_0$ would make $S_0^{-1}S_1$ diagonalizable over the reals. But $S_0^{-1}=S_0$, and $S_0^{-1}S_1$ has rows $(0,1)$ and $(-1,0)$, with characteristic polynomial $\lambda^2+1$ and no real eigenvalue, a contradiction. So $R(T_B)\ge3$, and with Example 1.6, $R(T_B)=3$. Over the complex numbers $S_0^{-1}S_1$ has two distinct eigenvalues $\pm i$ and is diagonalizable, so the argument yields no contradiction; indeed the complexification of complex multiplication has rank 2 over $\mathbb{C}$.
+
+> Check: The proof of Proposition 5.3 uses that the set of matrices of rank at most $r$ is closed. Is the set of tensors of order three with rank at most $2$ also closed?
+
+> Solution: No. By Example 2.6, the tensor $\frac{1}{\epsilon}((e_0+\epsilon e_1)^{\otimes 3}-e_0^{\otimes 3})$ has rank at most $2$ and converges to $W$, of rank $3$, as $\epsilon \to0$. So the set is not closed, which is exactly why border rank can be strictly smaller than rank; the flattening argument has to turn the tensor into a matrix first and then use the closedness for matrix rank.

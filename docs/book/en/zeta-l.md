@@ -26,6 +26,8 @@ Then $\zeta_K$ continues meromorphically to the whole plane with a single simple
 
 This is classical (Hecke 1917) and is not proved here. The zeros of $\zeta_K$ in the open strip $0<\sigma<1$ are its nontrivial zeros.
 
+**Example 1.5.** Keeping only the factors $p=2,3$ of the Euler product, at $s=2$ we get $(1-\frac{1}{4})^{-1}(1-\frac{1}{9})^{-1}=\frac{4}{3}\cdot \frac{9}{8}=\frac{3}{2}$. Expanding the two geometric series, this equals $\sum n^{-2}$ over the positive integers $n$ of the form $2^a3^b$. Those up to $10$ are $1,2,3,4,6,8,9$; the missing $5,7,10$ are exactly the numbers with a prime factor at least $5$. For comparison, $\sum_{n\le10}n^{-2}\approx1.5498$.
+
 ## The logarithmic derivative and the von Mangoldt function
 
 This section proves that the Dirichlet coefficients of $-\zeta'/\zeta$ are the von Mangoldt function, estimates the difference between counting prime powers and counting primes, and computes the contribution of an unramified prime to the logarithmic derivative in a number field.
@@ -42,7 +44,9 @@ $$F(s)=-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\sum_{k\ge 1}(\log p)p^{-ks}=\sum_{n\ge
 
 **Theorem 2.4 (Chebyshev's estimate).** $\theta(y)\ll y$.
 
-This is classical and is not proved here.
+This is classical (Chebyshev 1852). We prove $\theta(y)\le y\log 4$.
+
+*Proof.* First we prove $\theta(n)\le n\log 4$ for positive integers $n$. $\theta(1)=0$ and $\theta(2)=\log 2$. Let $n\ge3$ and assume the claim for smaller positive integers. If $n$ is even, it is not prime and $\theta(n)=\theta(n-1)\le(n-1)\log 4$. If $n=2m+1$ with $m\ge1$, put $C=\frac{(2m+1)!}{m!(m+1)!}$. Every prime $p$ with $m+2\le p\le2m+1$ divides $(2m+1)!$ but not $m!(m+1)!$, so the product of these primes divides $C$. $C$ occurs twice in $\sum_{k=0}^{2m+1}\frac{(2m+1)!}{k!(2m+1-k)!}=2^{2m+1}$ (at $k=m$ and $k=m+1$), so $C\le4^m$. Hence $\theta(2m+1)-\theta(m+1)\le m\log 4$; by the induction hypothesis $\theta(m+1)\le(m+1)\log 4$, and adding gives $\theta(2m+1)\le(2m+1)\log 4$. For real $y\ge1$, $\theta(y)=\theta(\lfloor y\rfloor)\le y\log 4$; for $y<2$, $\theta(y)=0$. ∎
 
 **Proposition 2.5.** For $x\ge2$,
 
@@ -84,11 +88,15 @@ $$K_T(y)=\frac{1}{2\pi i}∫_{c-iT}^{c+iT}\frac{y^s}{s}\,ds,\qquad \sum_{n\ge 1}
 
 **Lemma 3.2.** As $T\to \infty$, $K_T(y)$ tends to $1$ for $y>1$, to $0$ for $0<y<1$, and to $1/2$ for $y=1$.
 
-*Sketch of proof.* For $y>1$ close the contour to the left, crossing the simple pole at $s=0$ with residue $1$; for $0<y<1$ close to the right, where there is no pole, giving $0$. In both cases the integral over the added arc tends to zero as $T\to \infty$. For $y=1$ direct integration gives $\mathrm{arctan}(T/c)/\pi \to 1/2$. ∎
+*Proof.* Let $y>1$ and $U>0$, and take the counterclockwise rectangular contour with vertices $c-iT$, $c+iT$, $-U+iT$, $-U-iT$. The only pole of $y^s/s$ inside is $s=0$, with residue $1$. On the left vertical side $|y^s|=y^{-U}$, $|s|\ge U$ and the length is $2T$, so that integral is at most $2Ty^{-U}/U$ in absolute value and tends to zero as $U\to \infty$. On the two horizontal sides $|s|\ge T$, and each integral is at most $\frac{1}{T}∫_{-\infty}^{c}y^\sigma\,d\sigma=\frac{y^c}{T\log y}$ in absolute value. Hence
+
+$$|K_T(y)-1|\le \frac{y^c}{\pi T|\log y|}.$$
+
+Let $0<y<1$ and take instead the rectangle with vertices $c\pm iT$, $U\pm iT$, which contains no pole. The integral over the right vertical side is at most $2Ty^{U}/U$, which tends to zero as $U\to \infty$; each horizontal side contributes at most $\frac{1}{T}∫_{c}^{\infty}y^\sigma\,d\sigma=\frac{y^c}{T|\log y|}$. So the same bound holds for $|K_T(y)|$. In both cases the bound tends to zero as $T\to \infty$. If $y=1$, put $s=c+it$; then $K_T(1)=\frac{1}{2\pi}∫_{-T}^{T}\frac{dt}{c+it}$. The imaginary part of the integrand is odd and the real part is $c/(c^2+t^2)$, so $K_T(1)=\mathrm{arctan}(T/c)/\pi \to 1/2$. ∎
 
 **Corollary 3.3.** Let $\psi_0(x)$ be the average of the left and right limits of $\psi$ at $x$. As $T\to \infty$, the integral on the right of Definition 3.1 tends to $\psi_0(x)$.
 
-*Sketch of proof.* By Lemma 3.2 each term tends to $\Lambda(n)$ times $1$, $0$ or $1/2$, with half weight only for $n=x$. The uniform estimate needed to exchange sum and limit is in [Perron inversion](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/#tpf2). ∎
+*Proof.* Let $\delta(y)$ be $1$ for $y>1$, $0$ for $0<y<1$ and $1/2$ for $y=1$; then $\psi_0(x)=\sum_n\Lambda(n)\delta(x/n)$. On the segment $\mathrm{Re}\,s=c$ the series of $F(s)$ is dominated by the convergent series $\sum_n\Lambda(n)n^{-c}$ and can be integrated term by term, so the integral on the right of Definition 3.1 equals $\sum_n\Lambda(n)K_T(x/n)$. If $x$ is an integer, the term $n=x$ differs from its limit by $\Lambda(x)|K_T(1)-\frac{1}{2}|$, which tends to zero by Lemma 3.2. Let $\eta$ be the minimum of $|\log(x/n)|$ over $n\ne x$; apart from finitely many $n$ we have $|\log(x/n)|\ge \log 2$, so $\eta>0$. By the inequality in the proof of Lemma 3.2, the remaining differences sum to at most $\frac{x^c}{\pi T\eta}\sum_n\Lambda(n)n^{-c}$, which tends to zero as $T\to \infty$. See also [Perron inversion](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/#tpf2). ∎
 
 **Lemma 3.4 (residues).** The residue of $F$ at $s=1$ is $+1$. If $\rho$ is a zero of $\zeta$ of multiplicity $r$, the residue of $F$ at $\rho$ is $-r$. Hence the residues of $F(s)x^s/s$ at $1$ and $\rho$ are $x$ and $-rx^\rho/\rho$.
 
@@ -117,6 +125,8 @@ The zero sum is counted with multiplicity and converges absolutely.
 *Sketch of proof.* Inverting $F(1+z)M_W(z)X^z$ on $\mathrm{Re}(z)=1$ gives the left side. Move the line of integration to $\mathrm{Re}(z)=-3/2$; by the rapid decay of $M_W$ along vertical lines the horizontal sides contribute nothing in the limit. The residue at $z=0$ gives $M_W(0)$, Lemma 3.4 gives the zero terms at $z=\rho-1$, and the integral on the new vertical line is $O_W(X^{-1})$. ∎
 
 **Remark 3.10.** The weight $1/n$ makes the main term a fixed logarithmic area, and changes the power coming from zeros on the critical line from $X^{1/2}$ to $X^{-1/2}$.
+
+**Example 3.11.** Take $c=2$ and $T=2$. Then $K_T(1)=\mathrm{arctan}(1)/\pi=1/4$, still far from the limit $1/2$; for $T=200$, $K_T(1)=\mathrm{arctan}(100)/\pi \approx0.4968$. For $y=e$, $c=2$, $T=100$, the inequality in the proof of Lemma 3.2 gives $|K_T(e)-1|\le e^2/(100\pi)\approx0.0235$.
 
 ## The Riemann hypothesis and its error form
 
@@ -152,7 +162,7 @@ By the assumed estimate the integral converges absolutely and uniformly on compa
 
 $$\pi(x)=\frac{\theta(x)}{\log x}+∫_2^x\frac{\theta(t)}{t\log^2 t}\,dt.$$
 
-*Proof.* Multiply the weight $\log p$ of each prime by $1/\log p$ and sum by parts as a Riemann–Stieltjes integral. ∎
+*Proof.* For a prime $p\le x$, $\frac{1}{\log p}=\frac{1}{\log x}+∫_p^x\frac{dt}{t\log^2 t}$. Multiply by $\log p$ and sum over $p\le x$. The left side becomes $\pi(x)$, the first term on the right becomes $\theta(x)/\log x$, and after exchanging the finite sum with the integral the second term becomes $∫_2^x(\sum_{p\le t}\log p)\frac{dt}{t\log^2 t}$, which is the stated integral. ∎
 
 **Corollary 4.6.** Put $\mathrm{Li}(x)=∫_2^x dt/\log t$. Then RH holds if and only if $\pi(x)=\mathrm{Li}(x)+O(\sqrt{x}\log x)$.
 
@@ -167,6 +177,8 @@ A version with explicit constants is in [DLMF §27.12](https://dlmf.nist.gov/27.
 $$B(\sigma-\epsilon)=\sum_{k\ge0}\frac{(2\epsilon)^k}{k!}∫_0^\infty T^ke^{-(\sigma+\epsilon)T}U(T)\,dT=∫_0^\infty e^{-(\sigma-\epsilon)T}U(T)\,dT<\infty,$$
 
 contradicting the definition of $\sigma$. ∎
+
+**Example 4.8.** Numerical computation gives the first nontrivial zero of $\zeta$ as $\rho_1=\frac{1}{2}+i\gamma_1$ with $\gamma_1\approx14.134725$. Hence $|\rho_1|\approx14.1436$; in Lemma 4.3 this pair of zeros has amplitude $2/|\rho_1|\approx0.1414$ and period $2\pi/\gamma_1\approx0.4445$ in $\log x$. For example, at $x=10^6$ the contribution of this pair to $\psi(x)-x$ has absolute value at most $10^3\cdot0.1414\approx141$.
 
 ## L-functions of Hecke characters and Artin representations
 
@@ -228,6 +240,8 @@ and there is $c_0<1/2$ such that $\log F(s)=\sum_p\sum_{l\ge1}b_F(p^l)p^{-ls}$ f
 
 The Selberg class was introduced by Selberg in 1989. L-functions of primitive Dirichlet characters and Dedekind zeta functions belong to $S$. Definition 5.12 asks only for an Euler product, a functional equation and growth conditions; it does not ask that the function come from a Galois or automorphic representation.
 
+**Example 5.13.** Take $F=\mathbb{Q}$, $E=\mathbb{Q}(i)$, $G=\{1,g\}$ and $\mathrm{Irr}(G)=\{1,\eta\}$. By Lemma 5.5 (d), $\zeta_E(s)=\zeta(s)L(s,\eta)$. The prime $3$ is inert with $\eta(3)=-1$, and its Euler factor is $(1-9^{-s})^{-1}=(1-3^{-s})^{-1}(1+3^{-s})^{-1}$; the prime $5$ splits with $\eta(5)=1$, and its Euler factor is $(1-5^{-s})^{-2}$. In Proposition 5.8, $Θ=n_1+n_\eta \eta$ with $Θ(1)=n_1+n_\eta=m$ and $Θ(g)=n_1-n_\eta$, and the orthogonality relations give $n_1^2+n_\eta^2=\frac{1}{2}(Θ(1)^2+Θ(g)^2)$. Both $\zeta$ and $L(s,\eta)$ are holomorphic in the open strip (Theorems 1.2 and 5.3), so $n_1,n_\eta \ge0$ and $|Θ(g)|\le m$. For instance, $n_1=2$ and $n_\eta=1$ give $m=3$ and a left side $5\le9$.
+
 ## Exercises
 
 > Check: At $x=9$, how far is the symmetric limit of the integral in Corollary 3.3 from $\psi(9)$? What changes at $x=10$?
@@ -245,3 +259,19 @@ The Selberg class was introduced by Selberg in 1989. L-functions of primitive Di
 > Check: In $\mathbb{Q}(i)$ the group $G$ has order two. Use Lemma 5.5 (d) to check the coefficients of $3^{-s}$ and $5^{-s}$ in $\zeta_{\mathbb{Q}(i)}$.
 
 > Solution: $\zeta_{\mathbb{Q}(i)}=\zeta \cdot L(s,\eta)$ with $\eta$ the nontrivial character, $\eta(p)=1$ for $p\equiv1\pmod{4}$ and $\eta(p)=-1$ for $p\equiv3\pmod{4}$. The coefficient of $5^{-s}$ is $1+\eta(5)=2$, matching the two ideals of norm $5$; the coefficient of $3^{-s}$ is $1+\eta(3)=0$, and there is no ideal of norm $3$.
+
+> Check: Use the first equality of Proposition 2.5 to compute $\psi(30)-\theta(30)$, and check it by listing the prime powers.
+
+> Solution: $\theta(\sqrt{30})=\theta(5)=\log 30$, $\theta(30^{1/3})=\theta(3.10\ldots)=\log 6$, $\theta(30^{1/4})=\theta(2.34\ldots)=\log 2$, and $30^{1/5}<2$ for $k=5$. The sum is $\log 360$. Listing directly: $4,8,16$ each contribute $\log 2$, $9,27$ each contribute $\log 3$ and $25$ contributes $\log 5$, for a total of $\log(8\cdot9\cdot5)=\log 360$.
+
+> Check: Take $m=5$ in the proof of Theorem 2.4. Write down $C$ and check the two facts used.
+
+> Solution: $C=\frac{11!}{5!\,6!}=462=2\cdot3\cdot7\cdot11$. The primes with $7\le p\le11$ are $7,11$, and their product $77$ divides $462$. Also $462\le4^5=1024$. Hence $\theta(11)-\theta(6)\le \log 462$; in fact $\theta(11)-\theta(6)=\log 77$, and $\theta(11)=\log 2310\approx7.75\le11\log 4\approx15.25$.
+
+> Check: Lemma 4.7 requires $U\ge0$. Without this condition, take $U(T)=(-1)^{\lfloor T\rfloor}$. Does the conclusion still hold?
+
+> Solution: No. For $\mathrm{Re}\,z>0$, $B(z)=\frac{1-e^{-z}}{z}\sum_{k\ge0}(-1)^ke^{-kz}=\frac{1-e^{-z}}{z(1+e^{-z})}$. For real $z\le0$ the integral diverges, so the infimum of the abscissas of convergence is $0$. But the right side is holomorphic near $z=0$, with value tending to $1/2$, and its nearest singularities are $z=\pm i\pi$. The step in the proof where the Taylor coefficients are nonnegative depends on $U\ge0$.
+
+> Check: Proposition 2.9 requires $p$ to be unramified. In $\mathbb{Q}(i)$ the prime $2=-i(1+i)^2$ ramifies. What goes wrong if the formula is applied anyway?
+
+> Solution: There is a single prime ideal $(1+i)$ above $2$, of norm $2$, and by Proposition 2.7 its contribution is $\log 2\sum_k2^{-ks}$. Applying $d\log p\sum_kp^{-fks}$ with $d=2$, $f=1$ would give $2\log 2\sum_k2^{-ks}$, twice too much. The reason is that $e=2$, so $efg=d$ gives $g=1$ rather than $d/f=2$; moreover, the Frobenius element is not even defined at a ramified prime.

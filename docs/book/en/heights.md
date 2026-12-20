@@ -50,7 +50,11 @@ This is a classical result (Northcott 1949) and is not proved here.
 
 **Theorem 2.3 (Kronecker's theorem).** For $x\in \overline{\mathbb{Q}}^\times$, $h(x)=0$ if and only if $x$ is a root of unity.
 
-This is a classical result (Kronecker 1857) and is not proved here.
+This is a classical result (Kronecker 1857). The proof below relies on Theorem 2.1.
+
+*Proof.* By Definition 1.1, $h(x)=\sum_v n_v\ln \max(|x|_v,1)$, computed in a number field containing $x$. If $x^m=1$, then $|x|_v^m=1$ and $|x|_v=1$ at every place, so every term vanishes and $h(x)=0$. Conversely, suppose $h(x)=0$. For $n\ge1$, $\max(|x^n|_v,1)=\max(|x|_v,1)^n$, so $h(x^n)=nh(x)=0$; moreover $x^n\in \mathbb{Q}(x)$ has degree at most $D=[\mathbb{Q}(x):\mathbb{Q}]$. By Theorem 2.1 (with $B=0$) the set $\{x,x^2,x^3,\dots\}$ is finite, so $x^m=x^n$ for some $m<n$. Since $x\ne0$, $x^{n-m}=1$. ∎
+
+**Example 2.4.** Exactly 8 points $P\in \mathbb{P}^1(\mathbb{Q})$ satisfy $h(P)\le \ln 2$. By Lemma 1.3, with a coprime integer representative $[r:s]$ the condition is $\max(|r|,|s|)\le2$. Identifying $(r,s)$ with $(-r,-s)$, the coprime pairs satisfying it give $[0:1]$, $[1:0]$, $[1:1]$, $[1:-1]$, $[1:2]$, $[1:-2]$, $[2:1]$, $[2:-1]$. The first four have height 0; among their affine coordinates $0,\infty,1,-1$, the numbers $1$ and $-1$ are roots of unity, in agreement with Theorem 2.3, while $0$ and $\infty$ lie outside the scope of Theorem 2.3.
 
 ## The radical and the abc conjecture
 
@@ -166,6 +170,8 @@ $$\mathrm{rad}(x^i y^j z^k)=\mathrm{rad}(xyz)\le xyz\le M^s.$$
 
 When $1-(1+\epsilon)s>0$, Proposition 5.8 bounds $M$, and Proposition 2.2 leaves only finitely many candidates; otherwise it gives no information.
 
+**Example 5.9.** Take $7^3+13^2=2^9$ from Conjecture 5.4, that is, $343+169=512$. The three terms are pairwise coprime, and as an abc triple $\mathrm{rad}(343\cdot169\cdot512)=7\cdot13\cdot2=182<512$. It contains the exponent 2 and is not a counterexample in the sense of Conjecture 5.5, but the proof of Lemma 5.7 uses only that the three terms are pairwise coprime and that $x^i,y^j<M$, so it applies here as well: $s=\frac{1}{3}+\frac{1}{2}+\frac{1}{9}=\frac{17}{18}$ and $xyz=182\le512^{17/18}=2^{8.5}\approx362$. The exponent $1-(1+\epsilon)s$ of Proposition 5.8 is positive for $\epsilon<1/17$.
+
 ## Exercises
 
 > Check: Recompute the local contributions using $[5:45]$. Can we deduce from this pair that the point meets $0$ modulo $5$?
@@ -183,3 +189,19 @@ When $1-(1+\epsilon)s>0$, Proposition 5.8 bounds $M$, and Proposition 2.2 leaves
 > Check: Compute the two counting functions for the abc triple $(5,27,32)$ and compare them with the height.
 
 > Solution: $abc=4320$, so $N(D,P)=\ln 4320$. The distinct primes are $2,3,5$, so $N^{(1)}(D,P)=\ln 30$. The height is $\ln 32$, which exceeds the truncated count by $\ln(16/15)$.
+
+> Check: Compute $h([6:4])$ and $h_2(2/3)$ and test the inequality of Proposition 1.7.
+
+> Solution: $[6:4]=[3:2]$, so by Lemma 1.3, $h([6:4])=\ln 3$. By Proposition 1.7, $h_2(2/3)=\frac{1}{2}\ln(4+9)=\frac{1}{2}\ln 13$. The difference is $\frac{1}{2}\ln \frac{13}{9}\approx0.184$, between $0$ and $\frac{1}{2}\ln 2\approx0.347$.
+
+> Check: For the abc triple $(5,27,32)$, list via Lemma 4.2 the marked point hit by $P=[5:32]$ at each prime and the contact multiplicity, and check Lemma 4.6.
+
+> Solution: $5\mid a$, so at $5$ it hits $0$ with multiplicity $v_5(5)=1$; $3\mid b=27$, so at $3$ it hits $1$ with multiplicity $3$; $2\mid c=32$, so at $2$ it hits $\infty$ with multiplicity $5$. No other prime is hit. $N(D,P)=\ln 5+3\ln 3+5\ln 2=\ln 4320=\ln(abc)$ and $N^{(1)}(D,P)=\ln 5+\ln 3+\ln 2=\ln 30$.
+
+> Check: Theorem 2.1 requires bounded degree. Without this condition, are there only finitely many algebraic numbers of height 0?
+
+> Solution: No. For each $n$, $e^{2\pi i/n}$ is a root of unity, of height $0$ by Theorem 2.3; these are pairwise distinct, so there are infinitely many, and their degrees $[\mathbb{Q}(e^{2\pi i/n}):\mathbb{Q}]$ are unbounded. So a height bound without a degree bound does not give finiteness.
+
+> Check: Lemma 4.2 requires $\gcd(a,b)=1$. What wrong conclusion does the table give for $2+6=8$?
+
+> Solution: The table would say that $p=2$ divides $a$, so $P=[2:8]$ hits $0$ at $2$. But $[2:8]=[1:4]$, whose coprime representative reduces modulo $2$ to $[1:0]$, so it hits $\infty$; moreover $2$ divides all of $a,b,c$, and the argument that at most one marked point is hit breaks down. Definition 4.1 requires a coprime representative first.

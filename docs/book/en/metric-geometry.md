@@ -20,6 +20,8 @@ $$‖x-m‖^2=\frac{1}{2}‖x-y‖^2+\frac{1}{2}‖x-z‖^2-\frac{1}{4}‖y-z‖
 
 **Example 1.5 (metric graph).** Give each edge of a finite connected graph a positive length, regard each edge as a segment of that length, and let the distance between two points be the infimum of the lengths of paths joining them. The resulting space is a geodesic space.
 
+**Example 1.6.** In $\mathbb{R}^2$ take $x=(0,0)$, $y=(2,0)$, $z=(0,2)$, so $m=(1,1)$. The left side is $‖x-m‖^2=2$; the right side is $\frac{1}{2}\cdot4+\frac{1}{2}\cdot4-\frac{1}{4}\cdot8=2$, and Lemma 1.4 holds with equality. On the cycle of length 4 (Example 1.5, four edges of unit length forming a square), take two antipodal points $y,z$; then $d(y,z)=2$ and both half-circles joining them are geodesics, so this metric graph is not uniquely geodesic.
+
 ## Metric trees and tripods
 
 This section defines tree pseudometrics on finite sets and general metric trees, and shows that the simplest metric tree, the tripod, does not fit in a Euclidean space.
@@ -82,6 +84,8 @@ $$‖\bar{p}-\bar{q}‖^2-(s+t)^2=2(1-\kappa)\alpha(\alpha+s+t)-2(1+\kappa)st.$$
 
 For $s=\beta$ and $t=\gamma$ we have $\bar{p}=\bar{y}$ and $\bar{q}=\bar{z}$, so the left side is $C^2-C^2=0$ and $(1-\kappa)\alpha(\alpha+\beta+\gamma)=(1+\kappa)\beta \gamma$. If $(1-\kappa)\alpha=0$, then $(1+\kappa)\beta \gamma=0$, hence $(1+\kappa)st=0$ (when $\beta \gamma=0$ one of the ranges of $s,t$ is empty), and the right side is 0. Otherwise put $L=(1+\kappa)/((1-\kappa)\alpha)$; the right side is $2(1-\kappa)\alpha$ times $g(s,t)=\alpha+s+t-Lst$, and $g(\beta,\gamma)=0$. For fixed $s$, $g$ is linear in $t$. If the slope $1-Ls\ge0$, then $g\ge g(s,0)=\alpha+s>0$. Otherwise $g\ge g(s,\gamma)$, which is linear in $s$, equals $\alpha+\gamma>0$ at $s=0$ and 0 at $s=\beta$, hence is nonnegative on $[0,\beta]$. In all cases $‖\bar{p}-\bar{q}‖\ge s+t=a+b-2\alpha \ge d(p,q)$. ∎
 
+**Example 3.7.** For the four vertices $x_1,x_2,x_3,x_4$ of the unit square in order, the two sides of Lemma 3.5 are $2+2=4$ and $1+1+1+1=4$, with equality. Placing the four points at the ends of a star-shaped metric tree with four unit arms, all pairwise distances are 2, and the two sides are $4+4=8$ and $4\cdot4=16$. Next take three points $x,y,z$ with distances $3,4,5$ ($d(x,y)=3$, $d(x,z)=4$, $d(y,z)=5$). By Lemma 2.4 they are the ends of a tripod with arms $\alpha=1$, $\beta=2$, $\gamma=3$. Take $p\in[x,y]$ with $d(x,p)=2$ and $q\in[x,z]$ with $d(x,q)=3$; in the tripod $d(p,q)=(2-1)+(3-1)=3$. The comparison triangle has a right angle at $\bar{x}$, and $‖\bar{p}-\bar{q}‖=\sqrt{2^2+3^2}=\sqrt{13}\approx3.61$, in agreement with Theorem 3.6.
+
 ## Gaussian mean width
 
 This section defines the Gaussian mean width of a finite set, computes it for a point and a segment, and proves that in the plane it equals half the perimeter of the convex hull.
@@ -142,7 +146,15 @@ $$\mathrm{CM}(D)=\det B,\qquad B_{00}=0,\quad B_{0j}=B_{j0}=1,\quad B_{ij}=d_{ij
 
 **Theorem 5.5 (Schoenberg criterion and volume formula).** The distances $d_{ij}$ are realized by points of some Euclidean space if and only if $q_D$ is positive semidefinite on the hyperplane $\sum_i\lambda_i=0$. If $P_0,\dots,P_m\in \mathbb R^m$, then $\mathrm{CM}(D)=(-1)^{m+1}2^m(m!)^2\mathrm{Vol}_m(P_0,\dots,P_m)^2$, where $\mathrm{Vol}_m$ is the volume of the simplex they span.
 
-This is a classical result (Schoenberg 1935; the volume formula goes back to Cayley and Menger) and is not proved here. For $m=1$ the volume formula gives $2d_{01}^2$, and for $m=2$ it gives $-16$ times the squared area of the triangle.
+This is a classical result (Schoenberg 1935; the volume formula goes back to Cayley and Menger). We prove the criterion below; the volume formula is not proved here. For $m=1$ the volume formula gives $2d_{01}^2$, and for $m=2$ it gives $-16$ times the squared area of the triangle.
+
+*Proof (criterion).* Suppose $d_{ij}=‖x_i-x_j‖$ with the $x_i$ in some Euclidean space. After a translation we may assume $x_{m+1}=0$. From $d_{ij}^2=‖x_i‖^2+‖x_j‖^2-2⟨x_i,x_j⟩$, for $\lambda$ with $\sum_i\lambda_i=0$ the two parts containing $‖x_i‖^2$ and $‖x_j‖^2$ each carry the factor $\sum_i\lambda_i=0$ after summation, so $\lambda^{\mathrm{T}}D\lambda=-2‖\sum_i\lambda_ix_i‖^2$, that is, $q_D(\lambda)=‖\sum_i\lambda_ix_i‖^2\ge0$.
+
+Conversely, suppose $q_D$ is positive semidefinite on the hyperplane. For $1\le i,j\le m$ put
+
+$$G_{ij}=\frac{1}{2}(d_{i,m+1}^2+d_{j,m+1}^2-d_{ij}^2).$$
+
+For $\mu \in \mathbb{R}^m$ take $\lambda=(\mu_1,\dots,\mu_m,-\sum_j\mu_j)$, which lies on the hyperplane. Expanding $-\frac{1}{2}\lambda^{\mathrm{T}}D\lambda$ and using $d_{m+1,m+1}=0$ gives $q_D(\lambda)=\sum_{i,j\le m}\mu_i\mu_j(d_{i,m+1}^2-\frac{1}{2}d_{ij}^2)=\sum_{i,j\le m}G_{ij}\mu_i\mu_j$, where the last step replaces $d_{i,m+1}^2$ by its symmetrization in $i,j$. So the real symmetric matrix $G$ is positive semidefinite, and by the spectral theorem $G=XX^{\mathrm{T}}$ for a real matrix $X$. Let $x_i$ be the $i$th row of $X$ ($i\le m$) and $x_{m+1}=0$. Then $‖x_i-x_{m+1}‖^2=G_{ii}=d_{i,m+1}^2$ and $‖x_i-x_j‖^2=G_{ii}+G_{jj}-2G_{ij}=d_{ij}^2$. ∎
 
 **Example 5.6.** Expanding in $\lambda$ gives $q_D(\lambda)=-\sum_{i<j}\lambda_i\lambda_jd_{ij}^2$.
 
@@ -165,3 +177,15 @@ This is a classical result (Schoenberg 1935; the volume formula goes back to Cay
 > Check: In the plane take $S=\{(0,0),(1,0),(0,1)\}$. Compute $W(S)$ and say what happens when the point $(1/3,1/3)$ is added.
 
 > Solution: The perimeter is $2+\sqrt{2}$, so $W(S)=1+\sqrt{2}/2$. The new point lies in the convex hull, so by Proposition 4.2 (d) the value does not change.
+
+> Check: Use Theorem 2.2 to decide whether the distances between the four vertices of the unit square form a tree pseudometric.
+
+> Solution: Label the vertices $1,2,3,4$ in order. The three sums are $d_{12}+d_{34}=2$, $d_{13}+d_{24}=2\sqrt{2}$ and $d_{14}+d_{23}=2$. The two largest are $2\sqrt{2}$ and $2$, which differ, so it is not a tree pseudometric. For the three ends of the unit-arm tripod together with the center, all three sums equal $2+1=3$, and the four-point condition holds.
+
+> Check: For the tripod with $d(x,y)=3$, $d(x,z)=4$, $d(y,z)=5$, take $p\in[x,y]$ with $d(x,p)=2$ and $q\in[x,z]$ with $d(x,q)=3$. Compute $s,t,\kappa$ in the notation of the proof of Theorem 3.6 and check the law-of-cosines identity there.
+
+> Solution: By Example 3.7, $\alpha=1$, $\beta=2$, $\gamma=3$, so $s=1$ and $t=2$. The comparison triangle has sides $3,4,5$ and a right angle at $\bar{x}$, so $\kappa=0$. The left side of the identity is $13-9=4$ and the right side is $2\cdot1\cdot(1+3)-2\cdot2=4$. Check of $(1-\kappa)\alpha(\alpha+\beta+\gamma)=(1+\kappa)\beta \gamma$: both sides equal $6$.
+
+> Check: Theorem 3.6 requires the space to be a metric tree. Without this condition, does the cycle of length 4 (Example 1.6) satisfy the CN inequality?
+
+> Solution: No. Take antipodal points $y,z$, let $m$ be the midpoint of one half-circle and $x$ the midpoint of the other. Then $d(x,y)=d(x,z)=1$, $d(y,z)=2$ and $d(x,m)=2$. The CN inequality would require $4\le \frac{1}{2}+\frac{1}{2}-\frac{1}{4}\cdot4=0$, which is false. By Theorem 3.4 the cycle is not a CAT(0) space; it is not uniquely geodesic either, in line with Proposition 3.3.

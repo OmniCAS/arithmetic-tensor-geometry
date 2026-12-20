@@ -26,6 +26,8 @@ $$\Lambda_K(s)=|d_K|^{s/2}\Gamma_{\mathbb{R}}(s)^{r_1}\Gamma_{\mathbb{C}}(s)^{r_
 
 这是经典结论（Hecke 1917），本章不证。$\zeta_K$ 在开带 $0<\sigma<1$ 内的零点称为它的非平凡零点。
 
+**例 1.5。** 只保留 Euler 乘积中 $p=2,3$ 两个因子，在 $s=2$ 处得 $(1-\frac{1}{4})^{-1}(1-\frac{1}{9})^{-1}=\frac{4}{3}\cdot \frac{9}{8}=\frac{3}{2}$。展开两个几何级数，它等于 $\sum n^{-2}$，$n$ 取遍形如 $2^a3^b$ 的正整数。不超过 $10$ 的这种 $n$ 是 $1,2,3,4,6,8,9$；缺少的 $5,7,10$ 恰是含不小于 $5$ 的素因子的数。作为比较，$\sum_{n\le10}n^{-2}\approx1.5498$。
+
 ## 对数导数与 von Mangoldt 函数
 
 本节证明 $-\zeta'/\zeta$ 的 Dirichlet 系数是 von Mangoldt 函数，估计素数幂与素数两种计数的差，并计算数域中一个未分歧素数在对数导数中的贡献。
@@ -42,7 +44,9 @@ $$F(s)=-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\sum_{k\ge 1}(\log p)p^{-ks}=\sum_{n\ge
 
 **定理 2.4（Chebyshev 估计）。** $\theta(y)\ll y$。
 
-这是经典结论，本章不证。
+这是经典结论（Chebyshev 1852）。下面证明 $\theta(y)\le y\log 4$。
+
+*证明。* 先对正整数 $n$ 证明 $\theta(n)\le n\log 4$。$\theta(1)=0$，$\theta(2)=\log 2$。设 $n\ge3$，结论对更小的正整数成立。若 $n$ 是偶数，它不是素数，$\theta(n)=\theta(n-1)\le(n-1)\log 4$。若 $n=2m+1$，$m\ge1$，令 $C=\frac{(2m+1)!}{m!(m+1)!}$。满足 $m+2\le p\le2m+1$ 的素数 $p$ 整除 $(2m+1)!$，不整除 $m!(m+1)!$，所以它们的乘积整除 $C$。$C$ 在 $\sum_{k=0}^{2m+1}\frac{(2m+1)!}{k!(2m+1-k)!}=2^{2m+1}$ 中出现两次（$k=m$ 与 $k=m+1$），故 $C\le4^m$。于是 $\theta(2m+1)-\theta(m+1)\le m\log 4$；由归纳假设 $\theta(m+1)\le(m+1)\log 4$，相加得 $\theta(2m+1)\le(2m+1)\log 4$。对实数 $y\ge1$，$\theta(y)=\theta(\lfloor y\rfloor)\le y\log 4$；$y<2$ 时 $\theta(y)=0$。∎
 
 **命题 2.5。** 对 $x\ge2$，
 
@@ -84,11 +88,15 @@ $$K_T(y)=\frac{1}{2\pi i}∫_{c-iT}^{c+iT}\frac{y^s}{s}\,ds,\qquad \sum_{n\ge 1}
 
 **引理 3.2。** 当 $T\to \infty$ 时，$K_T(y)$ 在 $y>1$ 时趋于 $1$，在 $0<y<1$ 时趋于 $0$，在 $y=1$ 时趋于 $1/2$。
 
-*证明思路。* $y>1$ 时向左闭合围道，跨过 $s=0$ 处的单极点，留数为 $1$；$0<y<1$ 时向右闭合，围道内无极点，得 $0$。两种情形中补上的弧上的积分随 $T\to \infty$ 趋于零。若 $y=1$，直接积分得 $\mathrm{arctan}(T/c)/\pi \to 1/2$。∎
+*证明。* 设 $y>1$，$U>0$，取以 $c-iT$、$c+iT$、$-U+iT$、$-U-iT$ 为顶点的逆时针长方形围道。$y^s/s$ 在其中唯一的极点是 $s=0$，留数为 $1$。左边竖线上 $|y^s|=y^{-U}$，$|s|\ge U$，长为 $2T$，积分绝对值不超过 $2Ty^{-U}/U$，$U\to \infty$ 时趋于零。两条水平边上 $|s|\ge T$，积分绝对值各不超过 $\frac{1}{T}∫_{-\infty}^{c}y^\sigma\,d\sigma=\frac{y^c}{T\log y}$。所以
+
+$$|K_T(y)-1|\le \frac{y^c}{\pi T|\log y|}.$$
+
+设 $0<y<1$，改取以 $c\pm iT$、$U\pm iT$ 为顶点的长方形，其中没有极点。右边竖线上的积分不超过 $2Ty^{U}/U$，$U\to \infty$ 时趋于零；水平边各不超过 $\frac{1}{T}∫_{c}^{\infty}y^\sigma\,d\sigma=\frac{y^c}{T|\log y|}$。所以同一个上界对 $|K_T(y)|$ 成立。两种情形的上界都随 $T\to \infty$ 趋于零。若 $y=1$，令 $s=c+it$，则 $K_T(1)=\frac{1}{2\pi}∫_{-T}^{T}\frac{dt}{c+it}$；被积函数的虚部是奇函数，实部为 $c/(c^2+t^2)$，所以 $K_T(1)=\mathrm{arctan}(T/c)/\pi \to 1/2$。∎
 
 **推论 3.3。** 记 $\psi_0(x)$ 为 $\psi$ 在 $x$ 处左右极限的平均值。则当 $T\to \infty$ 时，定义 3.1 右边的积分趋于 $\psi_0(x)$。
 
-*证明思路。* 由引理 3.2，每一项的极限为 $\Lambda(n)$ 乘以 $1$、$0$ 或 $1/2$，只有 $n=x$ 取半权。交换求和与极限所需的一致估计见 [Perron 反演](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/#tpf2)。∎
+*证明。* 记 $\delta(y)$ 在 $y>1$ 时为 $1$，在 $0<y<1$ 时为 $0$，在 $y=1$ 时为 $1/2$，则 $\psi_0(x)=\sum_n\Lambda(n)\delta(x/n)$。在线段 $\mathrm{Re}\,s=c$ 上，$F(s)$ 的级数被收敛级数 $\sum_n\Lambda(n)n^{-c}$ 控制，可以逐项积分，所以定义 3.1 右边的积分等于 $\sum_n\Lambda(n)K_T(x/n)$。若 $x$ 是整数，$n=x$ 一项与极限之差为 $\Lambda(x)|K_T(1)-\frac{1}{2}|$，由引理 3.2 趋于零。令 $\eta$ 为 $|\log(x/n)|$ 在 $n\ne x$ 上的最小值；除有限个 $n$ 外 $|\log(x/n)|\ge \log 2$，所以 $\eta>0$。由引理 3.2 证明中的不等式，其余各项之差的和不超过 $\frac{x^c}{\pi T\eta}\sum_n\Lambda(n)n^{-c}$，随 $T\to \infty$ 趋于零。另见 [Perron 反演](https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/#tpf2)。∎
 
 **引理 3.4（留数）。** $F$ 在 $s=1$ 处的留数为 $+1$。若 $\rho$ 是 $\zeta$ 的 $r$ 重零点，则 $F$ 在 $\rho$ 处的留数为 $-r$。因此 $F(s)x^s/s$ 在 $1$ 与 $\rho$ 处的留数分别为 $x$ 与 $-rx^\rho/\rho$。
 
@@ -117,6 +125,8 @@ $$\sum_{n\ge 1}\frac{\Lambda(n)}{n}W(\log(n/X))=M_W(0)-\sum_\rho M_W(\rho-1)X^{\
 *证明思路。* 在 $\mathrm{Re}(z)=1$ 上反演 $F(1+z)M_W(z)X^z$ 得到左端。把积分线移到 $\mathrm{Re}(z)=-3/2$，由 $M_W$ 沿竖线快速衰减，水平边的贡献趋于零。$z=0$ 处的留数给出 $M_W(0)$，$z=\rho-1$ 处由引理 3.4 给出零点项，新竖线上的积分为 $O_W(X^{-1})$。∎
 
 **注 3.10。** 权重 $1/n$ 使主项成为固定的对数面积，临界线零点的幂次也从 $X^{1/2}$ 变成 $X^{-1/2}$。
+
+**例 3.11。** 取 $c=2$，$T=2$，则 $K_T(1)=\mathrm{arctan}(1)/\pi=1/4$，离极限 $1/2$ 还很远；$T=200$ 时 $K_T(1)=\mathrm{arctan}(100)/\pi \approx0.4968$。对 $y=e$，$c=2$，$T=100$，引理 3.2 证明中的不等式给出 $|K_T(e)-1|\le e^2/(100\pi)\approx0.0235$。
 
 ## Riemann 猜想及其误差形式
 
@@ -152,7 +162,7 @@ $$F(s)-\frac{s}{s-1}=s∫_1^\infty(\psi(t)-t)t^{-s-1}\,dt.$$
 
 $$\pi(x)=\frac{\theta(x)}{\log x}+∫_2^x\frac{\theta(t)}{t\log^2 t}\,dt.$$
 
-*证明。* 对每个素数的权重 $\log p$ 乘以 $1/\log p$，按 Riemann–Stieltjes 积分分部求和即得。∎
+*证明。* 对素数 $p\le x$，$\frac{1}{\log p}=\frac{1}{\log x}+∫_p^x\frac{dt}{t\log^2 t}$。两边乘以 $\log p$ 并对 $p\le x$ 求和，左边为 $\pi(x)$，右边第一项为 $\theta(x)/\log x$，第二项交换有限和与积分后为 $∫_2^x(\sum_{p\le t}\log p)\frac{dt}{t\log^2 t}$，即所列积分。∎
 
 **推论 4.6。** 记 $\mathrm{Li}(x)=∫_2^x dt/\log t$。则 RH 成立当且仅当 $\pi(x)=\mathrm{Li}(x)+O(\sqrt{x}\log x)$。
 
@@ -167,6 +177,8 @@ $$\pi(x)=\frac{\theta(x)}{\log x}+∫_2^x\frac{\theta(t)}{t\log^2 t}\,dt.$$
 $$B(\sigma-\epsilon)=\sum_{k\ge0}\frac{(2\epsilon)^k}{k!}∫_0^\infty T^ke^{-(\sigma+\epsilon)T}U(T)\,dT=∫_0^\infty e^{-(\sigma-\epsilon)T}U(T)\,dT<\infty,$$
 
 与 $\sigma$ 的定义矛盾。∎
+
+**例 4.8。** 数值计算给出 $\zeta$ 的第一个非平凡零点 $\rho_1=\frac{1}{2}+i\gamma_1$，$\gamma_1\approx14.134725$。于是 $|\rho_1|\approx14.1436$，引理 4.3 中这对零点的振幅为 $2/|\rho_1|\approx0.1414$，在 $\log x$ 上的周期为 $2\pi/\gamma_1\approx0.4445$。例如 $x=10^6$ 时，这对零点对 $\psi(x)-x$ 的贡献绝对值不超过 $10^3\cdot0.1414\approx141$。
 
 ## Hecke 特征与 Artin 表示的 L 函数
 
@@ -228,6 +240,8 @@ $$\Lambda_F(s)=Q_F^{s}F(s)\prod_{j=1}^{r}\Gamma(\lambda_js+\mu_j),\qquad \Lambda
 
 Selberg 类由 Selberg 1989 年引入。本原 Dirichlet 特征的 L 函数和 Dedekind ζ 函数属于 $S$。定义 5.12 只要求 Euler 乘积、函数方程和增长条件，不要求函数来自 Galois 表示或自守表示。
 
+**例 5.13。** 取 $F=\mathbb{Q}$，$E=\mathbb{Q}(i)$，$G=\{1,g\}$，$\mathrm{Irr}(G)=\{1,\eta\}$。由引理 5.5 (d)，$\zeta_E(s)=\zeta(s)L(s,\eta)$。$3$ 惰性，$\eta(3)=-1$，Euler 因子为 $(1-9^{-s})^{-1}=(1-3^{-s})^{-1}(1+3^{-s})^{-1}$；$5$ 分裂，$\eta(5)=1$，Euler 因子为 $(1-5^{-s})^{-2}$。命题 5.8 中 $Θ=n_1+n_\eta \eta$，$Θ(1)=n_1+n_\eta=m$，$Θ(g)=n_1-n_\eta$，正交关系给出 $n_1^2+n_\eta^2=\frac{1}{2}(Θ(1)^2+Θ(g)^2)$。$\zeta$ 与 $L(s,\eta)$ 在开带内都全纯（定理 1.2、定理 5.3），所以 $n_1,n_\eta \ge0$，$|Θ(g)|\le m$。例如 $n_1=2$，$n_\eta=1$ 时 $m=3$，左边 $5\le9$。
+
 ## 习题
 
 > 自测：对 $x=9$，推论 3.3 中积分的对称极限与 $\psi(9)$ 相差多少？改成 $x=10$ 呢？
@@ -245,3 +259,19 @@ Selberg 类由 Selberg 1989 年引入。本原 Dirichlet 特征的 L 函数和 D
 > 自测：在 $\mathbb{Q}(i)$ 中，$G$ 是二阶群。用引理 5.5 (d) 核对 $\zeta_{\mathbb{Q}(i)}$ 中 $3^{-s}$ 与 $5^{-s}$ 的系数。
 
 > 解答：$\zeta_{\mathbb{Q}(i)}=\zeta \cdot L(s,\eta)$，$\eta$ 是非平凡特征，$p\equiv1\pmod{4}$ 时 $\eta(p)=1$，$p\equiv3\pmod{4}$ 时 $\eta(p)=-1$。$5^{-s}$ 的系数为 $1+\eta(5)=2$，对应两个范数为 $5$ 的理想；$3^{-s}$ 的系数为 $1+\eta(3)=0$，没有范数为 $3$ 的理想。
+
+> 自测：用命题 2.5 的第一个等号计算 $\psi(30)-\theta(30)$，再直接列出素数幂核对。
+
+> 解答：$\theta(\sqrt{30})=\theta(5)=\log 30$，$\theta(30^{1/3})=\theta(3.10\ldots)=\log 6$，$\theta(30^{1/4})=\theta(2.34\ldots)=\log 2$，$k=5$ 时 $30^{1/5}<2$。和为 $\log 360$。直接列出：$4,8,16$ 各贡献 $\log 2$，$9,27$ 各贡献 $\log 3$，$25$ 贡献 $\log 5$，和为 $\log(8\cdot9\cdot5)=\log 360$。
+
+> 自测：在定理 2.4 的证明中取 $m=5$，写出 $C$ 并检验所用的两个事实。
+
+> 解答：$C=\frac{11!}{5!\,6!}=462=2\cdot3\cdot7\cdot11$。满足 $7\le p\le11$ 的素数是 $7,11$，乘积 $77$ 整除 $462$。$462\le4^5=1024$。由此 $\theta(11)-\theta(6)\le \log 462$；实际上 $\theta(11)-\theta(6)=\log 77$，$\theta(11)=\log 2310\approx7.75\le11\log 4\approx15.25$。
+
+> 自测：引理 4.7 要求 $U\ge0$。去掉这一条件，取 $U(T)=(-1)^{\lfloor T\rfloor}$，结论还成立吗？
+
+> 解答：不成立。对 $\mathrm{Re}\,z>0$，$B(z)=\frac{1-e^{-z}}{z}\sum_{k\ge0}(-1)^ke^{-kz}=\frac{1-e^{-z}}{z(1+e^{-z})}$。实数 $z\le0$ 时积分不收敛，所以收敛横坐标的下确界是 $0$。但右端在 $z=0$ 附近全纯，取值趋于 $1/2$，最近的奇点是 $z=\pm i\pi$。证明中 Taylor 系数非负这一步依赖 $U\ge0$。
+
+> 自测：命题 2.9 要求 $p$ 未分歧。在 $\mathbb{Q}(i)$ 中 $2=-i(1+i)^2$ 分歧，照搬公式会错在哪里？
+
+> 解答：$2$ 上只有一个素理想 $(1+i)$，范数为 $2$，由命题 2.7 它的贡献是 $\log 2\sum_k2^{-ks}$。照搬 $d\log p\sum_kp^{-fks}$（$d=2$，$f=1$）得到 $2\log 2\sum_k2^{-ks}$，多了一倍。原因是 $e=2$，$efg=d$ 给出 $g=1$ 而不是 $d/f=2$；而且分歧时 Frobenius 元素本身没有定义。
